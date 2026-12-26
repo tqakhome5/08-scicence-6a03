@@ -13,7 +13,7 @@ window.SUBJECT_ATLAS_CONFIG = {
   storagePrefix: 'science6',
   homeLabel: '🏠 Bản đồ tổng Science 6',
   sectionLabel: 'Cây Tri Thức Science 6',
-  searchPlaceholder: 'Tìm Unit, Lesson, thuật ngữ EN/VI...',
+  searchPlaceholder: 'Tìm Unit, bài, thuật ngữ...',
   searchModalPlaceholder: 'Gõ tên Unit, bài 5Aa–5Fe hoặc thuật ngữ khoa học Anh–Việt...',
   searchFootHint: 'Cây Tri Thức & 30 Lessons Science 6 (NSHM)',
   searchFilters: [

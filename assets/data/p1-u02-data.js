@@ -895,11 +895,12 @@
           '<ellipse cx="210" cy="76" rx="' + (isFruit ? '12' : '22') + '" ry="' + (isFruit ? '5' : '9') + '" fill="var(--sci-part1)" stroke="' + hiS('carpel', 'var(--sci-part1)') + '" stroke-width="' + hiW('carpel', 2) + '"/>' +
         '</g>' +
         ovaryBody + pollenFlow + tubeHtml +
-        '<text x="20" y="68" font-size="11.5" font-weight="800" fill="var(--sci-lab)">Petal (Cánh hoa)</text>' +
-        '<text x="20" y="104" font-size="11.5" font-weight="800" fill="var(--sci-exam)">Stamen: Anther + Filament</text>' +
-        '<text x="20" y="238" font-size="11.5" font-weight="800" fill="var(--sci-part2)">Sepal (Lá đài)</text>' +
-        '<text x="286" y="72" font-size="11.5" font-weight="800" fill="var(--sci-part1)">' + (isFruit ? 'Dry stigma &amp; style' : 'Carpel: Stigma + Style') + '</text>' +
-        '<text x="286" y="186" font-size="11.5" font-weight="800" fill="var(--sci-part1)">' + (isFruit ? 'Fruit + Seeds' : 'Ovary + Ovum') + '</text>' +
+        '<text x="12" y="34" font-size="11" font-weight="800" fill="var(--sci-lab)">Petal (Cánh hoa)</text>' +
+        '<text x="12" y="138" font-size="11" font-weight="800" fill="var(--sci-exam)">Stamen:</text>' +
+        '<text x="12" y="152" font-size="10.5" font-weight="700" fill="var(--sci-exam)">Anther + Filament</text>' +
+        '<text x="12" y="246" font-size="11" font-weight="800" fill="var(--sci-part2)">Sepal (Lá đài)</text>' +
+        '<text x="408" y="34" text-anchor="end" font-size="11" font-weight="800" fill="var(--sci-part1)">' + (isFruit ? 'Dry stigma &amp; style' : 'Carpel: Stigma + Style') + '</text>' +
+        '<text x="408" y="186" text-anchor="end" font-size="11" font-weight="800" fill="var(--sci-part1)">' + (isFruit ? 'Fruit + Seeds' : 'Ovary + Ovum') + '</text>' +
         '</svg>'
       );
     },
@@ -936,10 +937,10 @@
         '<ellipse cx="210" cy="196" rx="146" ry="42" fill="' + baseFill + '" stroke="var(--sci-part1)" stroke-width="2.2"/>' +
         '<ellipse cx="210" cy="186" rx="146" ry="34" fill="none" stroke="var(--sci-part1)" stroke-width="1.6" stroke-dasharray="6 4"/>' +
         seedsHtml +
-        '<text x="210" y="252" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (ok ? 'var(--sci-part2)' : '#C83E2B') + '">' +
-          (ok ? '✅ GERMINATED! (Water + Warmth = Roots &amp; Shoots grow!)' : '⏸️ NO GERMINATION — Cần đủ cả Water và Warmth!') +
+        '<text x="24" y="148" font-size="11" font-weight="800" fill="var(--muted)">Đế: ' + (s.soil ? 'Soil (Đất)' : 'Cotton wool') + '</text>' +
+        '<text x="210" y="254" text-anchor="middle" font-size="12" font-weight="800" fill="' + (ok ? 'var(--sci-part2)' : '#C83E2B') + '">' +
+          (ok ? '✅ GERMINATED! (Water + Warmth = Sprouts!)' : '⏸️ NO GERMINATION — Cần đủ Water + Warmth!') +
         '</text>' +
-        '<text x="24" y="252" font-size="11" font-weight="700" fill="var(--muted)">' + (s.soil ? 'Soil' : 'Cotton') + '</text>' +
         '</svg>'
       );
     }

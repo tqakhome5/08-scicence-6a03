@@ -664,8 +664,8 @@
 
       svgEl.innerHTML =
         '<rect x="4" y="4" width="464" height="212" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
-        '<text x="22" y="28" font-size="14" font-weight="800" fill="var(--ink)">Syringe Test · Volume: ' + volMl + ' cm³</text>' +
-        '<text x="248" y="28" text-anchor="end" font-size="13" font-weight="700" fill="' + strokeCol + '">' + (pushPct > 0 ? ('Push Force: ' + pushPct + '%') : 'Chưa ấn lực') + '</text>' +
+        '<text x="18" y="28" font-size="13" font-weight="800" fill="var(--ink)">Syringe · Vol: ' + volMl + ' cm³</text>' +
+        '<text x="250" y="28" text-anchor="end" font-size="12" font-weight="700" fill="' + strokeCol + '">' + (pushPct > 0 ? ('Force: ' + pushPct + '%') : 'Chưa ấn lực') + '</text>' +
         /* Plunger rod & handle */
         '<rect x="16" y="64" width="14" height="42" rx="5" fill="var(--ink)"/>' +
         '<rect x="30" y="79" width="' + (plungerX - 30) + '" height="12" rx="3" fill="var(--muted)"/>' +
@@ -675,7 +675,7 @@
         /* Plunger stopper */
         '<rect x="' + (plungerX - 8) + '" y="52" width="12" height="66" rx="4" fill="var(--ink)"/>' +
         /* Force warning if solid/liquid pushed */
-        ((!isGas && pushPct > 15) ? '<text x="162" y="144" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626">⛔ Không nén được! (Cannot be squashed)</text>' : '<text x="162" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">' + (isGas ? '✅ Nén giảm thể tích như bình thợ lặn!' : 'Kéo thanh lực ấn thử pít-tông!') + '</text>') +
+        ((!isGas && pushPct > 15) ? '<text x="148" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">⛔ Không nén được! (No squash)</text>' : '<text x="148" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">' + (isGas ? '✅ Nén giảm thể tích (bình khí)!' : 'Kéo thanh lực ấn thử pít-tông!') + '</text>') +
         /* Scale ticks */
         '<line x1="86" y1="168" x2="244" y2="168" stroke="var(--border)" stroke-width="2"/>' +
         '<text x="86" y="186" font-size="12" font-weight="700" fill="var(--muted)">100 cm³</text>' +
