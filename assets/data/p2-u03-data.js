@@ -18,6 +18,8 @@
       num: 'Lesson 1',
       name: '5Fa: Making sounds & Animal sounds (Dao động tạo âm & Dây thanh âm)',
       pages: 'tr. 66–67',
+      thumbImg: 'assets/img/u5f-l1-making-sounds.jpg',
+      heroImg: 'assets/img/u5f-l1-making-sounds.jpg',
       teaser: 'Đặt tay lên cổ họng khi hát, Khải có thấy cổ mình rung lên không? Xem mọi âm thanh quanh ta sinh ra từ đâu!',
       core: 'Mọi âm thanh đều sinh ra khi vật <strong>dao động (<span class="sci-term">vibrates</span></strong> — chuyển động qua lại nhanh). Người và nhiều thú tạo âm nhờ <strong>thanh quản (<span class="sci-term">larynx</span>)</strong> và <strong>dây thanh âm (<span class="sci-term">vocal cords</span>)</strong>; động vật khác có cơ chế riêng như cọ chân hay vỗ cánh.',
       example: 'Đặt tay lên cổ họng khi nói sẽ cảm nhận rung động; rắc cát lên màng loa (<span class="sci-term">loudspeaker</span>) sẽ thấy hạt cát bật nảy; châu chấu (<span class="sci-term">grasshopper</span>) cọ chân sau có gai nhỏ (<span class="sci-term">little pegs</span>) vào cánh để kêu.',
@@ -31,29 +33,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Cơ chế dao động màng loa làm cát nảy và thanh quản dây thanh âm"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="18" y="16" width="136" height="122" rx="10" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><text x="86" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">Loudspeaker + Sand</text><path d="M36 86 L58 86 L106 58 L106 114 L58 86 Z" fill="var(--sci-part2)" opacity="0.82"/><circle cx="118" cy="68" r="3.5" fill="var(--sci-exam)"/><circle cx="128" cy="80" r="3.5" fill="var(--sci-exam)"/><circle cx="116" cy="92" r="3.5" fill="var(--sci-exam)"/><circle cx="132" cy="102" r="3.5" fill="var(--sci-exam)"/><path d="M114 60 Q122 50 130 60" fill="none" stroke="var(--sci-lab)" stroke-width="2"/><text x="86" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sci-part2)">Sand jumps = Vibrates!</text><rect x="166" y="16" width="136" height="122" rx="10" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><text x="234" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">Larynx &amp; Animals</text><ellipse cx="204" cy="78" rx="17" ry="22" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="2"/><path d="M196 63 Q204 78 196 93" fill="none" stroke="var(--sci-lab)" stroke-width="2.5"/><path d="M212 63 Q204 78 212 93" fill="none" stroke="var(--sci-lab)" stroke-width="2.5"/><text x="204" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Vocal cords</text><text x="265" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sci-part2)">Grasshopper</text><text x="265" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sci-part1)">Whale leap</text><text x="265" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sci-exam)">Hummingbird</text><text x="160" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Vibration = Backwards &amp; forwards quickly</text></svg>',
       hotspots: [
         {
-          x: 23,
-          y: 48,
+          x: 16,
+          y: 49,
           label: 'Màng loa dao động (Loudspeaker)',
           text: 'Chiếc <span class="sci-term">loudspeaker</span> biến điện năng thành âm thanh bằng cách làm màng loa rung qua lại rất nhanh.',
           ttsEn: 'A loudspeaker changes electricity into sound by making its cone vibrate quickly.'
         },
         {
-          x: 39,
-          y: 46,
+          x: 24,
+          y: 51,
           label: 'Hạt cát bật nhảy chứng minh rung',
           text: 'Mắt không thấy màng loa rung, nhưng chỉ cần rắc ít cát lên mặt loa là thấy ngay hạt cát nhảy tưng tưng.',
           ttsEn: 'Sprinkling sand on a loudspeaker proves it is vibrating because the sand jumps about.'
         },
         {
-          x: 64,
-          y: 44,
+          x: 52,
+          y: 62,
           label: 'Thanh quản & Dây thanh âm',
           text: 'Người, chó và bò đều có <span class="sci-term">larynx</span> trong cổ họng chứa các dải <span class="sci-term">vocal cords</span> rung lên khi nói hát.',
           ttsEn: 'Humans use vocal cords inside the larynx that vibrate when we talk or sing.'
         },
         {
-          x: 83,
-          y: 47,
+          x: 82,
+          y: 48,
           label: 'Chiêu phát âm của 3 loài vật',
           text: 'Châu chấu cọ gai chân sau vào cánh; cá voi nhảy đập nước; còn chim ruồi vỗ cánh siêu nhanh tạo tiếng vo ve ngoài chủ ý.',
           ttsEn: 'Grasshoppers rub pegs on their legs, whales splash the sea, and hummingbirds hum by flapping wings fast.'
@@ -150,6 +152,8 @@
       num: 'Lesson 2',
       name: '5Fb: Moving sounds (Truyền âm qua Rắn, Lỏng, Khí & Chân không)',
       pages: 'tr. 68–69',
+      thumbImg: 'assets/img/u5f-l2-moving-sounds.jpg',
+      heroImg: 'assets/img/u5f-l2-moving-sounds.jpg',
       teaser: 'Trong phim tàu vũ trụ nổ ầm ầm ngoài không gian, nhưng ngoài đời thật thì sao? Xem cuộc đua tốc độ âm thanh!',
       core: 'Ta nghe thấy âm khi rung động truyền tới tai. Âm thanh <strong>cần vật chất (<span class="sci-term">material</span>)</strong> để truyền đi: truyền được qua <strong>rắn (<span class="sci-term">solids</span>)</strong>, <strong>lỏng (<span class="sci-term">liquids</span>)</strong> và <strong>khí (<span class="sci-term">gases</span>)</strong>, nhanh nhất trong chất rắn và <strong>KHÔNG truyền trong vũ trụ (<span class="sci-term">space</span>)</strong> vì không có không khí.',
       example: 'Tốc độ truyền âm chuẩn SGK: <strong>Metal 6000 m/s</strong> · <strong>Brick 3000 m/s</strong> · <strong>Water 1500 m/s</strong> · <strong>Air 330 m/s</strong> · <strong>Space 0 m/s</strong>. Súng lệnh đường chạy <strong>100 m</strong> mất <strong>1/3 giây</strong> để tới đích!',
@@ -163,29 +167,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Biểu đồ tốc độ truyền âm qua kim loại gạch nước không khí và chân không"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><text x="160" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Speed of Sound (m/s · SGK tr. 69)</text><text x="20" y="54" font-size="12" font-weight="700" fill="var(--ink)">Metal (Solid)</text><rect x="116" y="42" width="142" height="16" rx="5" fill="var(--sci-part2)"/><text x="264" y="54" font-size="12" font-weight="800" fill="var(--sci-part2)">6000</text><text x="20" y="80" font-size="12" font-weight="700" fill="var(--ink)">Brick (Solid)</text><rect x="116" y="68" width="76" height="16" rx="5" fill="var(--sci-part2)" opacity="0.72"/><text x="198" y="80" font-size="12" font-weight="800" fill="var(--sci-part2)">3000</text><text x="20" y="106" font-size="12" font-weight="700" fill="var(--ink)">Water (Liquid)</text><rect x="116" y="94" width="44" height="16" rx="5" fill="var(--sci-part1)"/><text x="166" y="106" font-size="12" font-weight="800" fill="var(--sci-part1)">1500</text><text x="20" y="132" font-size="12" font-weight="700" fill="var(--ink)">Air (Gas)</text><rect x="116" y="120" width="18" height="16" rx="5" fill="var(--sci-lab)"/><text x="140" y="132" font-size="12" font-weight="800" fill="var(--sci-lab)">330</text><text x="20" y="158" font-size="12" font-weight="700" fill="#DC2626">Space (No air)</text><rect x="116" y="146" width="4" height="16" rx="2" fill="#DC2626"/><text x="128" y="158" font-size="12" font-weight="800" fill="#DC2626">0 m/s (Silent!)</text></svg>',
       hotspots: [
         {
-          x: 62,
-          y: 28,
+          x: 50,
+          y: 14,
           label: 'Chất rắn nhanh nhất (Metal 6000 m/s)',
           text: 'Trong kim loại (6000 m/s) và gạch (3000 m/s), rung động truyền vèo qua <span class="sci-term">solids</span> nhanh gấp nhiều lần không khí.',
           ttsEn: 'Sound travels fastest through solids, reaching 6000 metres per second in metal.'
         },
         {
-          x: 48,
-          y: 57,
+          x: 50,
+          y: 37,
           label: 'Chất lỏng: Nước 1500 m/s',
           text: 'Âm thanh đi trong nước nhanh gần gấp 5 lần không khí, giúp tiếng hát cá voi dưới đại dương vang xa 160 km.',
           ttsEn: 'Sound travels through water at 1500 metres per second, so whale songs reach up to 160 kilometres.'
         },
         {
-          x: 43,
-          y: 71,
+          x: 50,
+          y: 62,
           label: 'Chất khí: Không khí 330 m/s',
           text: 'Trong <span class="sci-term">air</span> âm chỉ đi 330 m/s nên tiếng súng xuất phát chạy hết đường đua 100 m mất khoảng 1/3 giây.',
           ttsEn: 'In air, sound moves at 330 metres per second, taking one-third of a second to travel 100 metres.'
         },
         {
-          x: 43,
-          y: 84,
+          x: 50,
+          y: 87,
           label: 'Vũ trụ chân không: 0 m/s',
           text: 'Ngoài <span class="sci-term">space</span> không có không khí hay vật chất để truyền rung động, nên phi hành gia không nghe trực tiếp tiếng nhau.',
           ttsEn: 'There is no air in space, so sound vibrations cannot travel there at all.'
@@ -281,6 +285,8 @@
       num: 'Lesson 3',
       name: '5Fc: Controlling noise, Soundproofing & Ears (Chống ồn & Cấu tạo tai)',
       pages: 'tr. 70–73',
+      thumbImg: 'assets/img/u5f-l3-ears-soundproofing.jpg',
+      heroImg: 'assets/img/u5f-l3-ears-soundproofing.jpg',
       teaser: 'Vì sao phòng chiếu phim trải đầy thảm dày và rèm vải? Cùng theo chân sóng âm đi xuyên qua 6 chặng bên trong tai!',
       core: 'Vật liệu mềm (<span class="sci-term">soft materials</span> như thảm, rèm, xốp, lông) <strong>hấp thụ (<span class="sci-term">absorb</span>)</strong> rung động giúp giảm ồn; ở nơi ồn cần đeo <span class="sci-term">ear plugs</span> hoặc <span class="sci-term">ear defenders</span>. Tai người nhận âm theo đúng chuỗi <strong>6 chặng</strong> từ <span class="sci-term">pinna</span> đến <span class="sci-term">auditory nerve</span>.',
       example: 'Chuỗi 6 chặng tai người: <strong>1. Pinna → 2. Ear canal → 3. Eardrum → 4. Ear bones → 5. Cochlea (tạo impulses) → 6. Auditory nerve → Brain</strong>. Ngoài ra có <strong>semi-circular canals</strong> giữ thăng bằng!',
@@ -294,29 +300,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Sơ đồ 6 chặng đường đi của âm thanh trong tai người"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><text x="160" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">6 Stages Inside the Ear (SGK tr. 73)</text><rect x="14" y="42" width="88" height="36" rx="8" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><text x="58" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part2)">1. Pinna</text><text x="58" y="71" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Funnels sound</text><path d="M104 60 L114 60" stroke="var(--ink)" stroke-width="2"/><rect x="116" y="42" width="88" height="36" rx="8" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><text x="160" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part1)">2. Ear canal</text><text x="160" y="71" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Air tube</text><path d="M206 60 L216 60" stroke="var(--ink)" stroke-width="2"/><rect x="218" y="42" width="88" height="36" rx="8" fill="var(--sci-exam-soft)" stroke="var(--sci-exam)" stroke-width="1.5"/><text x="262" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-exam)">3. Eardrum</text><text x="262" y="71" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Vibrates</text><path d="M262 80 L262 94" stroke="var(--ink)" stroke-width="2"/><rect x="218" y="96" width="88" height="38" rx="8" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><text x="262" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-lab)">4. Ear bones</text><text x="262" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Pass vibration</text><path d="M216 115 L206 115" stroke="var(--ink)" stroke-width="2"/><rect x="116" y="96" width="88" height="38" rx="8" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><text x="160" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-lab)">5. Cochlea</text><text x="160" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">Makes impulses</text><path d="M114 115 L104 115" stroke="var(--ink)" stroke-width="2"/><rect x="14" y="96" width="88" height="38" rx="8" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><text x="58" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part2)">6. Aud. nerve</text><text x="58" y="126" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">To the brain</text><text x="160" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Sudden loud → Eardrum · Constant loud → Cochlea!</text></svg>',
       hotspots: [
         {
-          x: 20,
-          y: 33,
+          x: 26,
+          y: 49,
           label: '1–2. Vành tai (Pinna) & Ống tai',
           text: 'Vành tai <span class="sci-term">pinna</span> giống chiếc phễu gom sóng âm từ không khí dẫn dọc qua ống tai vào trong.',
           ttsEn: 'The pinna funnels sound vibrations from the air down the ear canal.'
         },
         {
-          x: 82,
-          y: 33,
+          x: 49,
+          y: 49,
           label: '3. Màng nhĩ (Eardrum)',
           text: 'Sóng âm đập vào màng da mỏng <span class="sci-term">eardrum</span> làm nó rung lên. Tiếng nổ lớn đột ngột rất dễ làm hại màng nhĩ!',
           ttsEn: 'Vibrations hit the eardrum and make it vibrate; sudden loud noises can damage the eardrum.'
         },
         {
-          x: 52,
-          y: 64,
+          x: 62,
+          y: 50,
           label: '4–5. Xương tai & Ốc tai (Cochlea)',
           text: 'Chuỗi xương tai truyền rung vào <span class="sci-term">cochlea</span> để đổi thành xung điện. Tiếng ồn lớn kéo dài sẽ làm hỏng vĩnh viễn ốc tai!',
           ttsEn: 'Ear bones pass vibrations to the cochlea to create electrical impulses; constant loud noise damages the cochlea.'
         },
         {
-          x: 18,
-          y: 64,
+          x: 77,
+          y: 52,
           label: '6. Dây thần kinh thính giác',
           text: 'Dây <span class="sci-term">auditory nerve</span> mang các xung điện <span class="sci-term">impulses</span> lên não để mình nhận ra giọng nói và tiếng nhạc.',
           ttsEn: 'The auditory nerve carries electrical impulses from the cochlea to the brain.'
@@ -413,6 +419,8 @@
       num: 'Lesson 4',
       name: '5Fd: Changing sounds (Độ cao Pitch vs Độ to Loudness trên dây & trống)',
       pages: 'tr. 74–75',
+      thumbImg: 'assets/img/u5f-l4-changing-sounds.jpg',
+      heroImg: 'assets/img/u5f-l4-changing-sounds.jpg',
       teaser: 'Gảy dây guitar mạnh hơn liệu nốt nhạc có cao hơn không? Bóc tách rạch ròi độ cao Pitch với độ to Loudness!',
       core: '<strong>Độ cao (<span class="sci-term">pitch</span>)</strong> là âm cao hay trầm; <strong>độ to (<span class="sci-term">loudness</span>)</strong> là âm to hay nhỏ. Gõ/gảy mạnh làm tăng <strong>loudness</strong> (KHÔNG đổi pitch). Trên nhạc cụ gõ và dây: <strong>Ngắn hơn · Căng hơn · Mảnh hơn · Nhỏ hơn → Pitch CAO hơn</strong>!',
       example: 'Đàn phiến (<span class="sci-term">xylophone</span>) &amp; chuông ống (<span class="sci-term">tubular bells</span>): thanh ngắn <span class="sci-term">Y</span> cao hơn thanh dài <span class="sci-term">X</span>. Trống định âm (<span class="sci-term">kettledrum</span>): vặn ốc căng mặt trống → âm cao. Guitar: bấm ngón tay làm ngắn dây, vặn khóa <span class="sci-term">pegs</span> căng dây, chọn dây mảnh → âm cao!',
@@ -426,29 +434,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="3 yếu tố tăng Pitch ngắn căng mảnh và lực gảy tăng Loudness"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><text x="160" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Pitch (Cao–Trầm) vs Loudness (To–Nhỏ)</text><rect x="16" y="38" width="184" height="96" rx="10" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><text x="108" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-part2)">HIGH PITCH = 3 Chữ Vàng</text><line x1="30" y1="74" x2="102" y2="74" stroke="var(--sci-lab)" stroke-width="2"/><text x="112" y="78" font-size="11" font-weight="700" fill="var(--ink)">1. Short (Ngắn)</text><line x1="30" y1="98" x2="102" y2="98" stroke="var(--sci-part2)" stroke-width="2.5"/><text x="112" y="102" font-size="11" font-weight="700" fill="var(--ink)">2. Tight (Căng)</text><line x1="30" y1="122" x2="102" y2="122" stroke="var(--sci-part1)" stroke-width="1.3"/><text x="112" y="126" font-size="11" font-weight="700" fill="var(--ink)">3. Thin (Mảnh)</text><rect x="208" y="38" width="96" height="96" rx="10" fill="var(--sci-exam-soft)" stroke="var(--sci-exam)" stroke-width="1.5"/><text x="256" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-exam)">LOUDNESS</text><path d="M222 86 Q239 66 256 86 T290 86" fill="none" stroke="var(--sci-exam)" stroke-width="2.5"/><text x="256" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Hit / Pluck</text><text x="256" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-exam)">HARDER!</text><text x="160" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Small drum &amp; short bar (Y) = High pitch</text></svg>',
       hotspots: [
         {
-          x: 25,
-          y: 41,
+          x: 29,
+          y: 36,
           label: '1. Ngắn hơn (Short) → Pitch cao',
           text: 'Bấm ngón tay làm ngắn dây đàn, hoặc gõ thanh xylophone và chuông ống Y ngắn nhất đều cho <span class="sci-term">pitch</span> cao hơn.',
           ttsEn: 'Shorter strings, xylophone bars and tubular bells make higher-pitched sounds.'
         },
         {
-          x: 25,
-          y: 54,
+          x: 24,
+          y: 49,
           label: '2. Căng hơn (Tight) → Pitch cao',
           text: 'Vặn khóa <span class="sci-term">pegs</span> trên guitar hay siết ốc trống <span class="sci-term">kettledrum</span> cho căng hơn sẽ nâng cao độ âm thanh.',
           ttsEn: 'Tightening a guitar string or a kettledrum skin makes the pitch higher.'
         },
         {
-          x: 25,
-          y: 68,
+          x: 19,
+          y: 61,
           label: '3. Mảnh hơn (Thin) → Pitch cao',
           text: 'Dây mảnh rung nhanh hơn dây dày nên tạo nốt cao hơn; còn trống kích thước nhỏ cũng cao hơn trống lớn.',
           ttsEn: 'Thinner strings and smaller drums produce higher-pitched notes.'
         },
         {
-          x: 80,
-          y: 48,
+          x: 76,
+          y: 56,
           label: 'Độ to (Loudness) = Đánh mạnh hơn',
           text: 'Gõ trống hay gảy dây mạnh hơn chỉ làm âm to hơn (<span class="sci-term">louder</span>), hoàn toàn không đổi độ cao nốt nhạc!',
           ttsEn: 'Hitting or plucking harder increases loudness without changing the pitch.'
@@ -543,6 +551,8 @@
       num: 'Lesson 5',
       name: '5Fe: Air sounds & Wind instruments (Cột không khí & Nhạc cụ hơi)',
       pages: 'tr. 76–77',
+      thumbImg: 'assets/img/u5f-l5-wind-instruments.jpg',
+      heroImg: 'assets/img/u5f-l5-wind-instruments.jpg',
       teaser: 'Xếp 5 chai nước đầy vơi khác nhau rồi thổi ngang miệng chai: chai nào hát nốt cao nhất? Cẩn thận kẻo dính bẫy!',
       core: '<strong>Nhạc cụ hơi (<span class="sci-term">wind instruments</span>)</strong> tạo âm bằng cách làm rung <strong>cột không khí (<span class="sci-term">air column</span>)</strong> bên trong ống. Quy luật bất biến: <strong>Cột không khí NGẮN → Pitch CAO; Cột không khí DÀI → Pitch TRẦM</strong>.',
       example: 'Thổi ngang miệng <strong>5 chai nước</strong>: chai <strong>nhiều nước nhất</strong> có <span class="sci-term">air column</span> ngắn nhất → âm <strong>CAO nhất</strong>! Sáo <span class="sci-term">recorder</span> bịt kín mọi lỗ → cột khí dài nhất → âm trầm nhất. Kèn <span class="sci-term">trombone</span> kéo <span class="sci-term">slide</span> ra → âm trầm. Sáo <span class="sci-term">piccolo</span> nhỏ hơn <span class="sci-term">flute</span> → âm cao hơn.',
@@ -556,29 +566,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="5 chai nước minh họa cột không khí ngắn cho âm cao khi thổi"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><text x="160" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Blow Across Bottles → Air Column Vibrates!</text><rect x="28" y="34" width="36" height="82" rx="6" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.8"/><rect x="30" y="102" width="32" height="12" rx="3" fill="var(--sci-part1)"/><text x="46" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">Long air</text><rect x="82" y="34" width="36" height="82" rx="6" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><rect x="84" y="90" width="32" height="24" rx="3" fill="var(--sci-part1)"/><rect x="136" y="34" width="36" height="82" rx="6" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><rect x="138" y="76" width="32" height="38" rx="3" fill="var(--sci-part1)"/><rect x="190" y="34" width="36" height="82" rx="6" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><rect x="192" y="62" width="32" height="52" rx="3" fill="var(--sci-part1)"/><rect x="244" y="34" width="36" height="82" rx="6" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="2.2"/><rect x="246" y="48" width="32" height="66" rx="3" fill="var(--sci-part1)"/><text x="262" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--sci-part2)">Short = HIGH!</text><path d="M58 148 L256 148" stroke="var(--sci-part2)" stroke-width="2"/><polygon points="256,143 266,148 256,153" fill="var(--sci-part2)"/><text x="160" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Higher Pitch (khi THỔI ngang miệng)</text></svg>',
       hotspots: [
         {
-          x: 16,
-          y: 38,
+          x: 11,
+          y: 36,
           label: 'Chai ít nước: Cột khí dài → Trầm nhất',
           text: 'Chai gần rỗng có cột không khí phía trên mặt nước dài nhất nên khi thổi ngang miệng phát ra âm trầm nhất.',
           ttsEn: 'The bottle with the least water has the longest air column and makes the lowest pitch when blown.'
         },
         {
-          x: 48,
-          y: 34,
+          x: 50,
+          y: 28,
           label: 'Thứ rung là Cột không khí (Air column)',
           text: 'Khi thổi ngang miệng chai hoặc thổi sáo, phần dao động tạo nhạc chính là <span class="sci-term">air column</span> bên trong.',
           ttsEn: 'In wind instruments and blown bottles, the vibrating air column makes the sound.'
         },
         {
-          x: 82,
+          x: 89,
           y: 26,
           label: 'Chai nhiều nước nhất: Cột khí ngắn → CAO nhất',
           text: 'Nước càng nhiều thì khoảng khí ở trên càng ngắn lại, giúp cột khí rung nhanh và phát ra <span class="sci-term">pitch</span> cao nhất!',
           ttsEn: 'The bottle with the most water leaves the shortest air column, producing the highest pitch when blown.'
         },
         {
-          x: 50,
-          y: 80,
+          x: 52,
+          y: 81,
           label: 'Sáo Recorder, Trombone & Piccolo',
           text: 'Bịt kín mọi lỗ sáo <span class="sci-term">recorder</span> làm cột khí dài nhất (trầm nhất); đẩy ống trượt <span class="sci-term">trombone</span> vào giúp cột khí ngắn (cao hơn).',
           ttsEn: 'Covering all recorder holes makes the longest air column, while pushing a trombone slide in shortens it for higher notes.'

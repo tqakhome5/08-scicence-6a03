@@ -18,6 +18,8 @@
       num: 'Lesson 1',
       name: '5Ea: The shape of the Earth (Bằng chứng Trái Đất hình cầu)',
       pages: 'tr. 54–55',
+      thumbImg: 'assets/img/u5e-l1-earth-shape.jpg',
+      heroImg: 'assets/img/u5e-l1-earth-shape.jpg',
       teaser: 'Hơn 2000 năm trước chưa có tên lửa hay ảnh vệ tinh, làm sao con người đã biết Trái Đất tròn như quả bóng?',
       core: 'Trái Đất (<span class="sci-term">Earth</span>), Mặt Trăng và Mặt Trời đều có dạng <strong>hình cầu (<span class="sci-term">sphere</span>)</strong> như quả bóng đá. Dù trước năm 1961 chưa ai bay vào vũ trụ, con người đã biết điều này hơn 2000 năm nhờ các <strong>quan sát (<span class="sci-term">observations</span>)</strong> làm <strong>bằng chứng (<span class="sci-term">evidence</span>)</strong>.',
       example: 'Tàu buồm đi xa khuất phần thân trước, chóp buồm khuất sau cùng; bóng của hai chiếc cọc giống nhau ở hai nơi khác nhau có chiều dài khác nhau; tàu <strong>Victoria</strong> (1519) đi vòng quanh thế giới; <strong>Yuri Gagarin</strong> (1961) là người đầu tiên nhìn Trái Đất từ vũ trụ.',
@@ -31,15 +33,15 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Bằng chứng Trái Đất hình cầu: thuyền khuất chân trời và bóng cọc khác nhau"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="16" y="20" width="138" height="118" rx="10" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><text x="85" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Ship over Horizon</text><path d="M22 124 Q85 90 148 124 L148 134 L22 134 Z" fill="var(--sci-part1)" opacity="0.72"/><polygon points="44,104 66,104 61,111 49,111" fill="var(--ink)"/><polygon points="55,82 55,103 68,100" fill="#FFFFFF" stroke="var(--ink)" stroke-width="1"/><polygon points="106,96 106,108 117,106" fill="#FFFFFF" stroke="var(--ink)" stroke-width="1"/><text x="55" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sci-part1)">Near</text><text x="112" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Hull hidden</text><rect x="166" y="20" width="138" height="118" rx="10" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><text x="235" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Different Shadows</text><line x1="176" y1="62" x2="218" y2="62" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/><line x1="176" y1="92" x2="214" y2="92" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/><path d="M294 52 A56 56 0 0 0 248 132 L294 132 Z" fill="var(--sci-part2)" opacity="0.75"/><line x1="254" y1="92" x2="232" y2="92" stroke="var(--ink)" stroke-width="2.5"/><text x="228" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sci-part2)">No shadow</text><line x1="274" y1="62" x2="264" y2="46" stroke="var(--ink)" stroke-width="2.5"/><line x1="274" y1="62" x2="288" y2="54" stroke="#DC2626" stroke-width="3"/><text x="242" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Shadow!</text><text x="160" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Earth, Moon &amp; Sun are spheres · Yuri Gagarin (1961)</text></svg>',
       hotspots: [
         {
-          x: 18,
-          y: 54,
+          x: 11,
+          y: 44,
           label: 'Tàu buồm gần bờ',
           text: 'Khi tàu còn gần, mình nhìn rõ cả thân tàu lẫn cánh buồm cao trên mặt biển.',
           ttsEn: 'When a sailing ship is close to shore, you can see both its hull and its sails.'
         },
         {
-          x: 36,
-          y: 56,
+          x: 40,
+          y: 50,
           label: 'Thân tàu khuất trước ở chân trời',
           text: 'Khi tàu đi xa qua đường chân trời cong, phần đáy thân tàu biến mất trước còn chóp buồm khuất sau cùng.',
           ttsEn: 'As a ship sails away over the curved horizon, the bottom disappears first and the sail tops last.'
@@ -52,8 +54,8 @@
           ttsEn: 'Where the Sun shines straight overhead, a vertical stick casts no shadow at all.'
         },
         {
-          x: 84,
-          y: 32,
+          x: 62,
+          y: 53,
           label: 'Cọc vĩ độ cao lại có bóng dài',
           text: 'Cùng lúc đó ở nơi khác trên mặt cầu cong, chiếc cọc y hệt lại có bóng đổ rõ rệt — bằng chứng <span class="sci-term">evidence</span> Trái Đất tròn.',
           ttsEn: 'At the same time elsewhere on the curved Earth, an identical stick casts a clear shadow.'
@@ -149,6 +151,8 @@
       num: 'Lesson 2',
       name: '5Eb: The size of the Earth, Sun & Moon (Kích thước & khoảng cách)',
       pages: 'tr. 56–57',
+      thumbImg: 'assets/img/u5e-l2-earth-sun-moon-size.jpg',
+      heroImg: 'assets/img/u5e-l2-earth-sun-moon-size.jpg',
       teaser: 'Mặt Trời to gấp 400 lần Mặt Trăng, vậy sao nhìn lên bầu trời hai thiên thể lại có vẻ to bằng nhau?',
       core: 'Đường kính: <strong>Mặt Trăng ~4 000 km</strong> &lt; <strong>Trái Đất ~13 000 km</strong> &lt; <strong>Mặt Trời 1 400 000 km</strong> (lớn hơn Trái Đất &gt;100 lần và hơn Mặt Trăng <strong>400 lần</strong>). Khoảng cách: xếp vừa <strong>30 Trái Đất</strong> tới Mặt Trăng, nhưng phải xếp <strong>hơn 1 000 Trái Đất (~150 triệu km)</strong> mới tới Mặt Trời!',
       example: 'Đứng trên mặt đất thấy đường chân trời (<span class="sci-term">horizon</span>) thẳng tắp vì Trái Đất khổng lồ, nhưng ngồi máy bay bay rất cao thấy đường chân trời cong. Chiếc máy bay chở khách khổng lồ ở xa trông nhỏ hơn máy bay nhỏ ở gần — y hệt lý do Mặt Trời và Mặt Trăng trông to xấp xỉ nhau trên bầu trời!',
@@ -162,29 +166,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Tỉ lệ kích thước và khoảng cách Mặt Trời, Trái Đất và Mặt Trăng"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><path d="M12 22 A110 110 0 0 1 12 152 Z" fill="#F59E0B" opacity="0.88"/><text x="34" y="92" font-size="12" font-weight="800" fill="var(--ink)">Sun</text><text x="34" y="108" font-size="11" font-weight="700" fill="var(--sci-exam)">1.4M km</text><line x1="76" y1="86" x2="188" y2="86" stroke="var(--sci-exam)" stroke-width="2" stroke-dasharray="5 3"/><text x="132" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-exam)">&gt;1000 Earths (150M km)</text><circle cx="204" cy="86" r="14" fill="var(--sci-part1)"/><text x="204" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Earth</text><text x="204" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">13 000 km</text><line x1="222" y1="86" x2="278" y2="86" stroke="var(--sci-part2)" stroke-width="2" stroke-dasharray="3 3"/><text x="250" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part2)">30 Earths</text><circle cx="290" cy="86" r="5" fill="var(--muted)"/><text x="290" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Moon</text><text x="290" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">4000 km</text><text x="160" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Sun = 400× wider than Moon · Surface = 6000 °C</text></svg>',
       hotspots: [
         {
-          x: 16,
+          x: 10,
           y: 50,
           label: 'Mặt Trời khổng lồ (1 400 000 km)',
           text: 'Đường kính Mặt Trời đạt 1 400 000 km, rộng hơn Trái Đất trên 100 lần và hơn Mặt Trăng đúng 400 lần.',
           ttsEn: 'The Sun is 1,400,000 kilometres wide—over 100 times wider than Earth and 400 times wider than the Moon.'
         },
         {
-          x: 41,
-          y: 48,
+          x: 33,
+          y: 50,
           label: 'Xa hơn 1 000 Trái Đất (~150 triệu km)',
           text: 'Khoảng cách tới Mặt Trời xếp vừa hơn 1 000 Trái Đất, nên từ Trái Đất nhìn lên Mặt Trời nhỏ đi rất nhiều.',
           ttsEn: 'The Sun is over 1000 Earths, or nearly 150 million kilometres, away from us.'
         },
         {
-          x: 64,
-          y: 48,
+          x: 61,
+          y: 50,
           label: 'Trái Đất (~13 000 km)',
           text: 'Trái Đất rộng gần 13 000 km, lớn hơn Mặt Trăng hơn 3 lần. Vì quá to nên đứng dưới đất ta thấy <span class="sci-term">horizon</span> phẳng thẳng.',
           ttsEn: 'Earth is nearly 13,000 kilometres across, so huge that the horizon looks flat from the ground.'
         },
         {
-          x: 85,
-          y: 48,
+          x: 89,
+          y: 50,
           label: 'Mặt Trăng (~4 000 km · 30 Trái Đất)',
           text: 'Mặt Trăng nhỏ nhất (~4 000 km) nhưng nằm rất gần ta (chỉ 30 Trái Đất), nên trông to xấp xỉ Mặt Trời trên bầu trời.',
           ttsEn: 'The Moon is nearly 4000 kilometres across and only 30 Earths away, so it looks similar in size to the Sun.'
@@ -280,6 +284,8 @@
       num: 'Lesson 3',
       name: '5Ec: What is moving?, Sunrise/Sunset & Sundials (Tự quay 24h & Đồng hồ Mặt Trời)',
       pages: 'tr. 58–61',
+      thumbImg: 'assets/img/u5e-l3-day-night-sundial.jpg',
+      heroImg: 'assets/img/u5e-l3-day-night-sundial.jpg',
       teaser: 'Ngồi yên học bài mà Khải vẫn đang lao đi 1 000 km/h! Xem Trái Đất tự quay tạo ngày đêm và đồng hồ nắng.',
       core: 'Mặt Trời <em>trông có vẻ</em> mọc ở <strong>Đông (East)</strong>, lên cao ở <strong>Nam (South)</strong> lúc trưa và lặn ở <strong>Tây (West)</strong> — thực chất là vì <strong>Trái Đất tự quay 1 vòng trong 24 giờ quanh trục (<span class="sci-term">axis</span>)</strong> từ Tây sang Đông! Phần hướng về Mặt Trời là <strong>ngày (<span class="sci-term">daytime</span>)</strong>, phần quay lưng lại là <strong>đêm (<span class="sci-term">night-time</span>)</strong>.',
       example: 'TUYỆT ĐỐI không nhìn thẳng vào Mặt Trời — hãy cắm cọc đo bóng (<span class="sci-term">shadow stick</span>) ngoài sân! Trước khi có đồng hồ cơ (thế kỉ 14), con người xem giờ bằng <strong>đồng hồ Mặt Trời (<span class="sci-term">sundial</span>)</strong> gồm kim đổ bóng nghiêng <span class="sci-term">gnomon</span> và mặt số <span class="sci-term">dial</span>.',
@@ -293,29 +299,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Trái Đất tự quay 24 giờ tạo ngày đêm và đồng hồ Mặt Trời sundial"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><line x1="16" y1="54" x2="62" y2="54" stroke="#F59E0B" stroke-width="2.5"/><line x1="16" y1="86" x2="62" y2="86" stroke="#F59E0B" stroke-width="2.5"/><line x1="16" y1="118" x2="62" y2="118" stroke="#F59E0B" stroke-width="2.5"/><text x="38" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-exam)">Sunlight</text><circle cx="114" cy="86" r="36" fill="#1E293B" stroke="var(--border)" stroke-width="1.5"/><path d="M114 50 A36 36 0 0 0 114 122 Z" fill="#38BDF8"/><line x1="126" y1="36" x2="102" y2="136" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4 2"/><text x="95" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#0F172A">Day</text><text x="133" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#F8FAFC">Night</text><text x="114" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">Axis · 24h spin</text><line x1="170" y1="22" x2="170" y2="152" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="244" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Sundial (tr. 61)</text><ellipse cx="244" cy="112" rx="54" ry="26" fill="var(--sci-exam-soft)" stroke="var(--sci-exam)" stroke-width="2"/><polygon points="244,112 244,72 266,112" fill="var(--sci-lab)" opacity="0.85"/><line x1="244" y1="112" x2="210" y2="98" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><text x="272" y="84" font-size="11" font-weight="800" fill="var(--sci-lab)">Gnomon</text><text x="244" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Shadow moves on Dial</text></svg>',
       hotspots: [
         {
-          x: 15,
-          y: 48,
+          x: 8,
+          y: 24,
           label: 'Ánh nắng Mặt Trời (An toàn mắt!)',
           text: 'Tuyệt đối không nhìn thẳng vào Mặt Trời vì hỏng mắt! Hãy cắm <span class="sci-term">shadow stick</span> ngoài sân để theo dõi bóng.',
           ttsEn: 'Never look directly at the Sun because it can damage your eyes; use a shadow stick instead.'
         },
         {
-          x: 36,
-          y: 48,
+          x: 27,
+          y: 50,
           label: 'Trái Đất tự quay 24 giờ quanh Axis',
           text: 'Trái Đất xoay 1 vòng quanh <span class="sci-term">axis</span> mỗi 24 giờ: nửa đón nắng là ngày, nửa khuất nắng là đêm.',
           ttsEn: 'Earth spins once every 24 hours on its axis, giving daytime on the lit half and night-time on the dark half.'
         },
         {
-          x: 78,
-          y: 48,
+          x: 75,
+          y: 32,
           label: 'Kim đổ bóng nghiêng (Gnomon)',
           text: 'Thanh <span class="sci-term">gnomon</span> phải đặt nghiêng để bù thay đổi độ cao Mặt Trời giữa mùa Hè và mùa Đông.',
           ttsEn: 'A sundial has a tilted gnomon so it still tells the right time across different seasons.'
         },
         {
-          x: 68,
-          y: 65,
+          x: 79,
+          y: 44,
           label: 'Bóng di chuyển trên mặt số (Dial)',
           text: 'Bóng luôn đổ ngược hướng Mặt Trời và quét qua vạch giờ <span class="sci-term">dial</span>, nhưng không dùng được ban đêm hay trời mây.',
           ttsEn: 'The moving shadow points to hours on the dial, though sundials cannot work at night or in cloudy weather.'
@@ -411,6 +417,8 @@
       num: 'Lesson 4',
       name: '5Ed: Years & Seasons (Quỹ đạo 365¼ ngày, Năm nhuận & 4 mùa)',
       pages: 'tr. 62–63',
+      thumbImg: 'assets/img/u5e-l4-years-seasons.jpg',
+      heroImg: 'assets/img/u5e-l4-years-seasons.jpg',
       teaser: 'Tại sao tháng 12 nước Anh lạnh cóng mùa Đông, còn các bạn ở Úc lại mặc đồ bơi đi biển mùa Hè?',
       core: 'Trái Đất chuyển động theo <strong>quỹ đạo (<span class="sci-term">orbit</span>)</strong> quanh Mặt Trời mất <strong>365¼ ngày</strong> (1 năm = 365 ngày; cứ 4 năm cộng dồn ¼ ngày thành 1 ngày dư gọi là <strong>năm nhuận — <span class="sci-term">leap year</span>, 366 ngày</strong>). <strong>4 Mùa</strong> sinh ra do <strong>trục Trái Đất bị nghiêng</strong> khi quay quanh Mặt Trời!',
       example: 'Khi <strong>Cực Bắc (<span class="sci-term">North Pole</span>)</strong> nghiêng <strong>về phía</strong> Mặt Trời → <strong>Mùa Hè ở UK</strong> (Mặt Trời lên cao, góc nắng lớn, bóng 12h trưa ngắn nhất, ngày dài hơn đêm) và đồng thời là <strong>Mùa Đông ở Australia</strong>! Khi Cực Bắc nghiêng <strong>ra xa</strong> Mặt Trời → ngược lại.',
@@ -424,7 +432,7 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Quỹ đạo Trái Đất 365¼ ngày và trục nghiêng tạo 4 mùa đối lập"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><ellipse cx="160" cy="88" rx="112" ry="48" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="160" cy="88" r="20" fill="#F59E0B"/><text x="160" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">SUN</text><circle cx="48" cy="88" r="15" fill="var(--sci-part1)"/><line x1="56" y1="68" x2="40" y2="108" stroke="#DC2626" stroke-width="2.5"/><text x="58" y="65" font-size="11" font-weight="800" fill="#DC2626">N</text><text x="48" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-exam)">UK Summer</text><text x="48" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">AUS Winter</text><circle cx="272" cy="88" r="15" fill="var(--sci-part1)"/><line x1="280" y1="68" x2="264" y2="108" stroke="#DC2626" stroke-width="2.5"/><text x="282" y="65" font-size="11" font-weight="800" fill="#DC2626">N</text><text x="272" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-lab)">UK Winter</text><text x="272" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">AUS Summer</text><circle cx="160" cy="136" r="8" fill="var(--sci-part2)"/><text x="160" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part2)">Point A: Autumn · Orbit = 365¼ days</text></svg>',
       hotspots: [
         {
-          x: 16,
+          x: 12,
           y: 49,
           label: 'Bắc Cực nghiêng vào nắng (UK Hè)',
           text: 'Khi <span class="sci-term">North Pole</span> nghiêng về phía Mặt Trời, nước Anh vào mùa Hè với nắng cao, bóng 12h trưa ngắn nhất và ngày dài.',
@@ -438,7 +446,7 @@
           ttsEn: 'Earth takes 365 and a quarter days to orbit the Sun, giving a 366-day leap year every four years.'
         },
         {
-          x: 84,
+          x: 87,
           y: 49,
           label: 'Bắc Cực nghiêng ra xa (UK Đông · Úc Hè)',
           text: 'Bắc bán cầu nghiêng xa Mặt Trời nên UK đón mùa Đông (nắng thấp, bóng dài), còn Australia ở Nam bán cầu lại đón mùa Hè.',
@@ -446,7 +454,7 @@
         },
         {
           x: 50,
-          y: 76,
+          y: 85,
           label: 'Điểm A: Mùa Thu (Autumn)',
           text: 'Đi ngược kim đồng hồ từ Hè sang Đông, vị trí điểm A là mùa Thu với ngày ngắn hơn mùa Hè nhưng Mặt Trời cao hơn mùa Đông.',
           ttsEn: 'Moving from summer to winter, point A represents autumn.'
@@ -543,6 +551,8 @@
       num: 'Lesson 5',
       name: '5Ee: The Moon (Quỹ đạo 28 ngày & Các pha Mặt Trăng)',
       pages: 'tr. 64–65',
+      thumbImg: 'assets/img/u5e-l5-moon-phases.jpg',
+      heroImg: 'assets/img/u5e-l5-moon-phases.jpg',
       teaser: 'Mặt Trăng có tự đổi hình thành lưỡi liềm rồi tròn vành vạnh không? Giải mã chu kì 28 ngày và mặt khuất bí ẩn!',
       core: 'Mặt Trăng quay quanh Trái Đất mất khoảng <strong>28 ngày</strong> và <strong>phản xạ ánh sáng Mặt Trời</strong> (luôn chỉ có 1 nửa hướng về Mặt Trời được chiếu sáng). Khi Mặt Trăng chuyển động trên quỹ đạo, ta nhìn thấy phần được chiếu sáng theo nhiều góc độ khác nhau gọi là <strong>các pha Mặt Trăng (<span class="sci-term">phases of the Moon</span>)</strong>.',
       example: 'Từ trăng tròn (<span class="sci-term">full moon</span>) này đến trăng tròn tiếp theo mất <strong>28 ngày</strong>; trăng non / lưỡi liềm mảnh (<span class="sci-term">new moon / crescent</span>), bán nguyệt (<span class="sci-term">half / quarter</span>). Ta <strong>luôn thấy đúng 1 mặt</strong> của Mặt Trăng vì thời gian tự quay = thời gian quay quanh Trái Đất (~28 ngày). Năm 1959 tàu <strong>Lunik 3</strong> chụp lần đầu mặt sau Mặt Trăng!',
@@ -556,8 +566,8 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Quỹ đạo 28 ngày và các pha Mặt Trăng"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><line x1="14" y1="62" x2="48" y2="62" stroke="#F59E0B" stroke-width="2.2"/><line x1="14" y1="90" x2="48" y2="90" stroke="#F59E0B" stroke-width="2.2"/><line x1="14" y1="118" x2="48" y2="118" stroke="#F59E0B" stroke-width="2.2"/><text x="30" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-exam)">Sun rays</text><circle cx="128" cy="90" r="46" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="128" cy="90" r="14" fill="var(--sci-part1)"/><text x="128" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">E</text><circle cx="82" cy="90" r="9" fill="#1E293B" stroke="var(--border)" stroke-width="1"/><path d="M82 81 A9 9 0 0 0 82 99 Z" fill="#FDE047"/><circle cx="174" cy="90" r="9" fill="#1E293B" stroke="var(--border)" stroke-width="1"/><path d="M174 81 A9 9 0 0 0 174 99 Z" fill="#FDE047"/><circle cx="128" cy="136" r="9" fill="#1E293B" stroke="var(--border)" stroke-width="1"/><path d="M128 127 A9 9 0 0 0 128 145 Z" fill="#FDE047"/><circle cx="128" cy="44" r="9" fill="#1E293B" stroke="var(--border)" stroke-width="1"/><path d="M128 35 A9 9 0 0 0 128 53 Z" fill="#FDE047"/><rect x="206" y="24" width="96" height="114" rx="10" fill="#0F172A" stroke="var(--sci-lab)" stroke-width="1.5"/><text x="254" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#F8FAFC">4 Key Phases</text><circle cx="232" cy="68" r="12" fill="#334155" stroke="#64748B" stroke-width="1"/><circle cx="276" cy="68" r="12" fill="#334155"/><path d="M276 56 A12 12 0 0 1 276 80 Z" fill="#FDE047"/><circle cx="232" cy="108" r="12" fill="#FDE047"/><circle cx="276" cy="108" r="12" fill="#334155"/><path d="M276 96 A12 12 0 0 0 276 120 Z" fill="#FDE047"/><text x="160" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">28-day orbit = 28-day spin (same face)</text></svg>',
       hotspots: [
         {
-          x: 15,
-          y: 50,
+          x: 12,
+          y: 36,
           label: 'Phản xạ ánh nắng Mặt Trời',
           text: 'Mặt Trăng không tự phát sáng. Tia nắng luôn chỉ rọi sáng đúng một nửa Mặt Trăng hướng về phía Mặt Trời.',
           ttsEn: 'The Moon does not make its own light; it reflects sunlight, so only half is ever lit.'
@@ -570,15 +580,15 @@
           ttsEn: 'When the Moon is between Earth and the Sun, we see the dark side at new moon.'
         },
         {
-          x: 54,
+          x: 74,
           y: 50,
           label: 'Trăng tròn (Full Moon)',
           text: 'Sang phía đối diện Mặt Trời, trọn vẹn nửa được nắng chiếu quay thẳng về Trái Đất nên ta thấy <span class="sci-term">full moon</span> sáng tròn.',
           ttsEn: 'On the opposite side from the Sun, we see the whole lit half as a full moon.'
         },
         {
-          x: 79,
-          y: 48,
+          x: 89,
+          y: 55,
           label: 'Chu kì 28 ngày & Cùng 1 mặt',
           text: 'Mặt Trăng tự quay 1 vòng mất đúng 28 ngày bằng thời gian quay quanh Trái Đất, nên từ Trái Đất luôn chỉ thấy 1 mặt.',
           ttsEn: 'The Moon takes 28 days to orbit Earth and 28 days to spin once, so the same side always faces us.'

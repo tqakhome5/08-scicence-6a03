@@ -550,6 +550,8 @@
       num: 'Lesson 5',
       name: '5De: The water cycle & Climate (Tuần hoàn nước · Himalaya · X vs Y)',
       pages: 'tr. 50–53',
+      thumbImg: 'assets/img/u5d-l5-water-cycle.jpg',
+      heroImg: 'assets/img/u5d-l5-water-cycle.jpg',
       teaser: 'Vì sao cùng nằm sát dãy Himalaya mà Bắc Ấn Độ mưa ngập lụt còn Tây Tạng bên kia núi lại khô cằn quanh năm?',
       core: '<strong>Vòng tuần hoàn nước (<span class="sci-term">water cycle</span>)</strong> xoay tròn nhờ 2 động cơ chính: <strong>evaporation</strong> (từ biển, sông hồ, cây) và <strong>condensation</strong> (tạo mây → mưa/tuyết rơi → sông chảy về biển). Con người lọc nước qua <strong>hồ chứa (<span class="sci-term">reservoirs</span>)</strong>, bể cát lọc và <strong>nhà máy xử lý nước thải (<span class="sci-term">sewage works</span>)</strong>. Núi cao tạo mưa sườn đón gió (<strong>X</strong> ẩm ướt) và vùng khuất gió khô (<strong>Y</strong>).',
       example: 'Năm <strong>1825</strong>, <strong>James Simpson</strong> (London) lần đầu lọc nước uống qua bể cát; mỗi người ở Anh dùng ~<strong>150 L/ngày</strong>. Dãy <strong>Himalayas</strong> chắn gió Tây Nam giúp Bắc Ấn Độ mưa tới <strong>2400 mm</strong> (tháng 6–9), còn Tây Tạng phía sau chỉ có <strong>430 mm/năm</strong> (UK: ~1000 mm/năm, khí hậu <span class="sci-term">mild</span>)!',
@@ -563,29 +565,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Vòng tuần hoàn nước và sơ đồ mưa địa hình sườn đón gió X vs khuất gió Y"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="14" y="118" width="90" height="44" rx="6" fill="var(--sci-part1)" opacity="0.72"/><text x="59" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">SEA</text><polygon points="98,162 192,48 296,162" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.8"/><polygon points="169,76 192,48 216,76" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/><path d="M54 110 Q66 80 96 68" fill="none" stroke="var(--sci-part1)" stroke-width="2.4" stroke-dasharray="4 3"/><circle cx="122" cy="54" r="14" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="1.8"/><circle cx="142" cy="50" r="16" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="1.8"/><circle cx="158" cy="58" r="12" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="1.8"/><line x1="126" y1="74" x2="120" y2="96" stroke="var(--sci-part1)" stroke-width="2.2"/><line x1="142" y1="74" x2="136" y2="96" stroke="var(--sci-part1)" stroke-width="2.2"/><circle cx="136" cy="116" r="11" fill="var(--sci-part2)"/><text x="136" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">X</text><path d="M214 68 Q242 92 260 124" fill="none" stroke="var(--sci-exam)" stroke-width="2.4" stroke-dasharray="4 3"/><circle cx="264" cy="140" r="11" fill="var(--sci-exam)"/><text x="264" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Y</text><text x="160" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">X: Wet (India 2400 mm) · Y: Dry (Tibet 430 mm)</text></svg>',
       hotspots: [
         {
-          x: 19,
-          y: 74,
+          x: 15,
+          y: 66,
           label: 'Biển bốc hơi (Evaporation)',
           text: 'Nắng làm nước từ biển, sông hồ và cây cối bay hơi thành khí bay lên bầu trời, mở đầu <span class="sci-term">water cycle</span>.',
           ttsEn: 'Water evaporates from the sea, lakes, rivers and plants to start the water cycle.'
         },
         {
-          x: 43,
-          y: 30,
+          x: 40,
+          y: 20,
           label: 'Mây ngưng tụ & Mưa (Condensation)',
           text: 'Hơi nước lên cao gặp lạnh sẽ ngưng tụ thành các giọt nước lỏng li ti tụ lại làm mây rồi trút mưa hoặc tuyết.',
           ttsEn: 'As water vapour rises and cools, it condenses into tiny liquid droplets forming clouds and rain.'
         },
         {
-          x: 43,
-          y: 65,
+          x: 41,
+          y: 55,
           label: 'Sườn đón gió X (Bắc Ấn Độ 2400 mm)',
           text: 'Gió Tây Nam đẩy khí ẩm lên cao qua dãy Himalaya, khí lạnh đi ngưng tụ trút tới 2400 mm mưa trong 4 tháng (6–9).',
           ttsEn: 'Warm moist sea air rises up side X, cools and condenses, bringing heavy rainfall like northern India.'
         },
         {
-          x: 82,
-          y: 76,
+          x: 84,
+          y: 72,
           label: 'Sườn khuất gió Y (Tây Tạng 430 mm)',
           text: 'Qua đỉnh núi sang phía Y, khí đã trút hết ẩm và đổ xuống ấm trở lại nên Tây Tạng khô hạn quanh năm (~430 mm/năm).',
           ttsEn: 'On side Y, the air moves down and warms up with little vapour left, keeping Tibet very dry.'
