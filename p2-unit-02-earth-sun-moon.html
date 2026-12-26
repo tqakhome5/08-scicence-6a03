@@ -15,7 +15,7 @@
       theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } }
     };
   </script>
-  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css?v=5.1" />
 </head>
 <body class="khtn-page" data-subject="part-2" data-part="part-2">
   <header class="khtn-header">
@@ -133,11 +133,11 @@
     </section>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
-  <script src="assets/chapter-engine.js"></script>
-  <script src="assets/data/p2-u02-data.js"></script>
+  <script src="assets/common.js?v=5.1"></script>
+  <script src="assets/atlas-data.js?v=5.1"></script>
+  <script src="assets/atlas-nav.js?v=5.1"></script>
+  <script src="assets/chapter-engine.js?v=5.1"></script>
+  <script src="assets/data/p2-u02-data.js?v=5.1"></script>
   <script>
     (function () {
       'use strict';
@@ -194,26 +194,34 @@
         if (m === 'A') updateModeA(); else updateModeB();
       }
 
+      function markLab() {
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('lab-p2-u02', true);
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({ key: 'p2-u02:lab', stars: 2, xp: 20, label: 'Thử nghiệm xong Phòng Lab Quỹ đạo & Pha Mặt Trăng!', silent: true });
+          window.RewardEngine.unlockItem({ id: 'sci-u5e-lab', icon: '🛰️', name: 'Trạm Quỹ Đạo Phòng Lab', rarity: 'rare', desc: 'Thực hành xong Lab Quỹ đạo, Bóng nắng & Pha Trăng.' });
+        }
+      }
+
       function initLab() {
-        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); });
-        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); });
-        if ($('labHourRange')) $('labHourRange').addEventListener('input', function () { s.hour = parseInt(this.value, 10) || 12; updateModeA(); });
+        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); markLab(); });
+        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); markLab(); });
+        if ($('labHourRange')) $('labHourRange').addEventListener('input', function () { s.hour = parseInt(this.value, 10) || 12; updateModeA(); markLab(); });
         document.querySelectorAll('[data-hour]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             s.hour = parseInt(btn.getAttribute('data-hour'), 10) || 12;
             if ($('labHourRange')) $('labHourRange').value = s.hour;
-            updateModeA();
+            updateModeA(); markLab();
           });
         });
-        if ($('labMonthRange')) $('labMonthRange').addEventListener('input', function () { s.month = parseInt(this.value, 10) || 0; updateModeA(); });
-        if ($('btnTiltOn')) $('btnTiltOn').addEventListener('click', function () { s.tilted = true; updateModeA(); });
-        if ($('btnTiltOff')) $('btnTiltOff').addEventListener('click', function () { s.tilted = false; updateModeA(); });
-        if ($('labMoonRange')) $('labMoonRange').addEventListener('input', function () { s.moonDay = parseInt(this.value, 10) || 0; updateModeB(); });
+        if ($('labMonthRange')) $('labMonthRange').addEventListener('input', function () { s.month = parseInt(this.value, 10) || 0; updateModeA(); markLab(); });
+        if ($('btnTiltOn')) $('btnTiltOn').addEventListener('click', function () { s.tilted = true; updateModeA(); markLab(); });
+        if ($('btnTiltOff')) $('btnTiltOff').addEventListener('click', function () { s.tilted = false; updateModeA(); markLab(); });
+        if ($('labMoonRange')) $('labMoonRange').addEventListener('input', function () { s.moonDay = parseInt(this.value, 10) || 0; updateModeB(); markLab(); });
         document.querySelectorAll('[data-moon-day]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             s.moonDay = parseInt(btn.getAttribute('data-moon-day'), 10) || 0;
             if ($('labMoonRange')) $('labMoonRange').value = s.moonDay;
-            updateModeB();
+            updateModeB(); markLab();
           });
         });
         updateModeA(); updateModeB();

@@ -207,20 +207,64 @@ window.SUBJECT_ATLAS_CONFIG = {
     'p2-unit-03-changing-sounds.html': { label: 'Về đích: 🏆 Đấu trường Tổng ôn 10đ', href: 'science-tong-quan-on-thi.html' }
   },
 
-  /* Bộ Sưu Tập Vật Phẩm Science 6 (Kho Báu 6A03 · v5.0) */
+  /* Bộ Sưu Tập Đủ 43 Vật Phẩm Science 6 (Kho Báu 6A03 · v5.1 Pro · 0 Thẻ Chết) */
   vaultCatalog: [
-    { id: 'sci-u5a-l1', icon: '🍋', name: 'Quả Chanh Vàng của James Lind', rarity: 'common', desc: 'Cứu thủy thủ khỏi bệnh Scurvy nhờ Vitamin C.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5A) để mở khóa!' },
-    { id: 'sci-u5a-l2', icon: '❤️', name: 'Chiếc Bơm Tim Thép', rarity: 'common', desc: 'Bơm đều đặn 3 lít máu mỗi phút đi nuôi cơ thể.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5A) để mở khóa!' },
-    { id: 'sci-u5a-l3', icon: '⏱️', name: 'Đồng Hồ Bắt Mạch Siêu Tốc', rarity: 'common', desc: 'Đo chuẩn nhịp mạch bpm và làm Fair test cực công bằng.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5A) để mở khóa!' },
-    { id: 'sci-u5a-l4', icon: '💪', name: 'Cặp Cơ Đối Kháng', rarity: 'common', desc: 'Biceps và Triceps phối hợp kéo xương nhịp nhàng.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5A) để mở khóa!' },
-    { id: 'sci-u5a-l5', icon: '🛡️', name: 'Khiên An Toàn Y Khoa', rarity: 'common', desc: 'Phân biệt rạch ròi thuốc chữa bệnh với chất gây hại.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5A) để mở khóa!' },
-    { id: 'sci-u5a-lab', icon: '🩺', name: 'Ống Nghe Bác Sĩ Phòng Lab', rarity: 'rare', desc: 'Hoàn thành thí nghiệm Tim mạch & Cơ cánh tay Unit 5A.', hint: 'Vào Phòng Lab SVG Unit 5A và thử tương tác để mở khóa!' },
-    { id: 'sci-u5a-badge', icon: '🏆', name: 'Huy Chương Bác Sĩ Nhí 5A', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5A.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5A để mở khóa!' },
-    { id: 'sci-u5b-badge', icon: '🌱', name: 'Hạt Mầm Thần Kỳ 5B', rarity: 'rare', desc: 'Làm chủ vòng đời thực vật và động vật Unit 5B.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5B để mở khóa!' },
-    { id: 'sci-u5c-badge', icon: '🎈', name: 'Cân Không Khí 5C', rarity: 'rare', desc: 'Chứng minh không khí có khối lượng và 3 thể vật chất.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5C để mở khóa!' },
-    { id: 'sci-u5d-badge', icon: '💧', name: 'Đám Mây Vòng Nước 5D', rarity: 'rare', desc: 'Làm chủ bay hơi, ngưng tụ và vòng tuần hoàn nước.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5D để mở khóa!' },
-    { id: 'sci-u5e-badge', icon: '🔭', name: 'Kính Thiên Văn 5E', rarity: 'epic', desc: 'Khám phá Trái Đất, Mặt Trời và 8 pha Mặt Trăng.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5E để mở khóa!' },
-    { id: 'sci-u5f-badge', icon: '🎸', name: 'Dây Đàn Siêu Âm 5F', rarity: 'epic', desc: 'Điều khiển độ cao Pitch và cột không khí tạo nhạc.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5F để mở khóa!' }
+    /* Unit 5A (7 vật phẩm) */
+    { id: 'sci-u5a-l1', unit: 'Unit 5A', icon: '🍋', name: 'Quả Chanh Vàng của James Lind', rarity: 'common', desc: 'Cứu thủy thủ khỏi bệnh Scurvy nhờ Vitamin C.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5A).', href: 'p1-unit-01-keeping-healthy.html?bai=1#ly-thuyet' },
+    { id: 'sci-u5a-l2', unit: 'Unit 5A', icon: '❤️', name: 'Chiếc Bơm Tim Thép', rarity: 'common', desc: 'Bơm đều đặn 3 lít máu mỗi phút đi nuôi cơ thể.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5A).', href: 'p1-unit-01-keeping-healthy.html?bai=2#ly-thuyet' },
+    { id: 'sci-u5a-l3', unit: 'Unit 5A', icon: '⏱️', name: 'Đồng Hồ Bắt Mạch Siêu Tốc', rarity: 'common', desc: 'Đo chuẩn nhịp mạch bpm và làm Fair test công bằng.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5A).', href: 'p1-unit-01-keeping-healthy.html?bai=3#ly-thuyet' },
+    { id: 'sci-u5a-l4', unit: 'Unit 5A', icon: '💪', name: 'Cặp Cơ Đối Kháng', rarity: 'common', desc: 'Biceps và Triceps phối hợp kéo xương nhịp nhàng.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5A).', href: 'p1-unit-01-keeping-healthy.html?bai=4#ly-thuyet' },
+    { id: 'sci-u5a-l5', unit: 'Unit 5A', icon: '🛡️', name: 'Khiên An Toàn Y Khoa', rarity: 'common', desc: 'Phân biệt rạch ròi thuốc chữa bệnh với chất gây hại.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5A).', href: 'p1-unit-01-keeping-healthy.html?bai=5#ly-thuyet' },
+    { id: 'sci-u5a-lab', unit: 'Unit 5A', icon: '🩺', name: 'Ống Nghe Bác Sĩ Phòng Lab', rarity: 'rare', desc: 'Thử nghiệm xong Phòng Lab Tim mạch & Cơ cánh tay.', hint: 'Thử tương tác Phòng Lab SVG Unit 5A.', href: 'p1-unit-01-keeping-healthy.html#lab' },
+    { id: 'sci-u5a-badge', unit: 'Unit 5A', icon: '🏆', name: 'Huy Chương Bác Sĩ Nhí 5A', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5A.', hint: 'Đạt từ 4/5 sao ở Quiz cuối Unit 5A.', href: 'p1-unit-01-keeping-healthy.html#quiz' },
+
+    /* Unit 5B (7 vật phẩm) */
+    { id: 'sci-u5b-l1', unit: 'Unit 5B', icon: '🍃', name: 'Hạt Bồ Công Anh Bay Gió', rarity: 'common', desc: 'Làm chủ 5 cách phát tán hạt thông minh của cây.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5B).', href: 'p1-unit-02-life-cycles.html?bai=1#ly-thuyet' },
+    { id: 'sci-u5b-l2', unit: 'Unit 5B', icon: '🌱', name: 'Mầm Đậu Thần Kỳ', rarity: 'common', desc: 'Nắm trọn điều kiện nước + ấm để hạt nảy mầm.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5B).', href: 'p1-unit-02-life-cycles.html?bai=2#ly-thuyet' },
+    { id: 'sci-u5b-l3', unit: 'Unit 5B', icon: '🐝', name: 'Ong Thụ Phấn Vàng', rarity: 'common', desc: 'Phân biệt rạch ròi Thụ phấn (Pollination) và Thụ tinh.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5B).', href: 'p1-unit-02-life-cycles.html?bai=3#ly-thuyet' },
+    { id: 'sci-u5b-l4', unit: 'Unit 5B', icon: '🍓', name: 'Nhánh Dâu Sinh Sôi', rarity: 'common', desc: 'Hiểu vòng đời thực vật và cách nhân giống không hạt.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5B).', href: 'p1-unit-02-life-cycles.html?bai=4#ly-thuyet' },
+    { id: 'sci-u5b-l5', unit: 'Unit 5B', icon: '🐼', name: 'Huy Hiệu Bảo Tồn Loài', rarity: 'common', desc: 'So sánh thời gian mang thai và bảo vệ loài sắp tuyệt chủng.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5B).', href: 'p1-unit-02-life-cycles.html?bai=5#ly-thuyet' },
+    { id: 'sci-u5b-lab', unit: 'Unit 5B', icon: '🔬', name: 'Kính Lúp Hoa Lá Phòng Lab', rarity: 'rare', desc: 'Thực hành xong Lab Hoa, Nảy mầm & Vòng đời.', hint: 'Thử tương tác Phòng Lab SVG Unit 5B.', href: 'p1-unit-02-life-cycles.html#lab' },
+    { id: 'sci-u5b-badge', unit: 'Unit 5B', icon: '🌿', name: 'Huy Chương Nhà Thực Vật 5B', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5B.', hint: 'Đạt từ 4/5 sao ở Quiz cuối Unit 5B.', href: 'p1-unit-02-life-cycles.html#quiz' },
+
+    /* Unit 5C (7 vật phẩm) */
+    { id: 'sci-u5c-l1', unit: 'Unit 5C', icon: '🧊', name: 'Khối 3 Thể Vật Chất', rarity: 'common', desc: 'Phân biệt rắn, lỏng, khí chuẩn từng tính chất.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5C).', href: 'p1-unit-03-gases-around-us.html?bai=1#ly-thuyet' },
+    { id: 'sci-u5c-l2', unit: 'Unit 5C', icon: '⚖️', name: 'Chiếc Cân Không Khí', rarity: 'common', desc: 'Chứng minh không khí có khối lượng thật bằng cân bóng.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5C).', href: 'p1-unit-03-gases-around-us.html?bai=2#ly-thuyet' },
+    { id: 'sci-u5c-l3', unit: 'Unit 5C', icon: '💡', name: 'Bóng Đèn Khí Hiếm', rarity: 'common', desc: 'Nhận diện Nitơ, Oxy, Heli, CO₂ và khí đèn Neon.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5C).', href: 'p1-unit-03-gases-around-us.html?bai=3#ly-thuyet' },
+    { id: 'sci-u5c-l4', unit: 'Unit 5C', icon: '🌸', name: 'Lọ Hương Khuếch Tán', rarity: 'common', desc: 'Giải thích mùi hương lan khắp phòng và sự bay hơi.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5C).', href: 'p1-unit-03-gases-around-us.html?bai=4#ly-thuyet' },
+    { id: 'sci-u5c-l5', unit: 'Unit 5C', icon: '💉', name: 'Xy-lanh Nén Khí', rarity: 'common', desc: 'Biết vì sao chỉ chất khí mới nén gọn lại dễ dàng.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5C).', href: 'p1-unit-03-gases-around-us.html?bai=5#ly-thuyet' },
+    { id: 'sci-u5c-lab', unit: 'Unit 5C', icon: '🎈', name: 'Bóng Bay Phòng Lab', rarity: 'rare', desc: 'Thực hành xong Lab Xy-lanh 3 thể & Cân không khí.', hint: 'Thử tương tác Phòng Lab SVG Unit 5C.', href: 'p1-unit-03-gases-around-us.html#lab' },
+    { id: 'sci-u5c-badge', unit: 'Unit 5C', icon: '⚗️', name: 'Huy Chương Nhà Hóa Học 5C', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5C.', hint: 'Đạt từ 4/5 sao ở Quiz cuối Unit 5C.', href: 'p1-unit-03-gases-around-us.html#quiz' },
+
+    /* Unit 5D (7 vật phẩm) */
+    { id: 'sci-u5d-l1', unit: 'Unit 5D', icon: '☀️', name: 'Tia Nắng Bay Hơi', rarity: 'common', desc: 'Hiểu vì sao vũng nước biến thành hơi và sơn mau khô.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5D).', href: 'p2-unit-01-changing-states.html?bai=1#ly-thuyet' },
+    { id: 'sci-u5d-l2', unit: 'Unit 5D', icon: '💨', name: 'Máy Sấy Siêu Tốc', rarity: 'common', desc: 'Làm chủ 4 yếu tố tăng tốc độ bay hơi (Fair test).', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5D).', href: 'p2-unit-01-changing-states.html?bai=2#ly-thuyet' },
+    { id: 'sci-u5d-l3', unit: 'Unit 5D', icon: '🥤', name: 'Lon Nước Đọng Giọt', rarity: 'common', desc: 'Giải thích chuẩn sự ngưng tụ (Condensation) quanh ta.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5D).', href: 'p2-unit-01-changing-states.html?bai=3#ly-thuyet' },
+    { id: 'sci-u5d-l4', unit: 'Unit 5D', icon: '🌡️', name: 'Nhiệt Kế 0°–100°C', rarity: 'common', desc: 'Thuộc lòng 2 mốc nóng chảy 0 °C và sôi 100 °C của nước.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5D).', href: 'p2-unit-01-changing-states.html?bai=4#ly-thuyet' },
+    { id: 'sci-u5d-l5', unit: 'Unit 5D', icon: '🌧️', name: 'Đám Mây Vòng Nước', rarity: 'common', desc: 'Làm chủ vòng tuần hoàn nước và mưa sườn núi.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5D).', href: 'p2-unit-01-changing-states.html?bai=5#ly-thuyet' },
+    { id: 'sci-u5d-lab', unit: 'Unit 5D', icon: '🧪', name: 'Cốc Đun Chuyển Thể', rarity: 'rare', desc: 'Thực hành xong Lab Đồ thị nhiệt & Vòng nước.', hint: 'Thử tương tác Phòng Lab SVG Unit 5D.', href: 'p2-unit-01-changing-states.html#lab' },
+    { id: 'sci-u5d-badge', unit: 'Unit 5D', icon: '💧', name: 'Huy Chương Chúa Tể Nước 5D', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5D.', hint: 'Đạt từ 4/5 sao ở Quiz cuối Unit 5D.', href: 'p2-unit-01-changing-states.html#quiz' },
+
+    /* Unit 5E (7 vật phẩm) */
+    { id: 'sci-u5e-l1', unit: 'Unit 5E', icon: '🌍', name: 'Quả Địa Cầu Tròn', rarity: 'common', desc: 'Biết đủ bằng chứng chứng minh Trái Đất hình cầu.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5E).', href: 'p2-unit-02-earth-sun-moon.html?bai=1#ly-thuyet' },
+    { id: 'sci-u5e-l2', unit: 'Unit 5E', icon: '📏', name: 'Thước Đo Vũ Trụ', rarity: 'common', desc: 'Nắm chuẩn tỉ lệ kích thước Mặt Trời – Trái Đất – Mặt Trăng.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5E).', href: 'p2-unit-02-earth-sun-moon.html?bai=2#ly-thuyet' },
+    { id: 'sci-u5e-l3', unit: 'Unit 5E', icon: '🕰️', name: 'Đồng Hồ Mặt Trời', rarity: 'common', desc: 'Giải thích ngày đêm 24h và cách đọc bóng nắng Sundial.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5E).', href: 'p2-unit-02-earth-sun-moon.html?bai=3#ly-thuyet' },
+    { id: 'sci-u5e-l4', unit: 'Unit 5E', icon: '🍂', name: 'La Bàn 4 Mùa', rarity: 'common', desc: 'Hiểu quỹ đạo 365¼ ngày, năm nhuận và trục nghiêng tạo 4 mùa.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5E).', href: 'p2-unit-02-earth-sun-moon.html?bai=4#ly-thuyet' },
+    { id: 'sci-u5e-l5', unit: 'Unit 5E', icon: '🌗', name: 'Bản Đồ Pha Mặt Trăng', rarity: 'common', desc: 'Đọc vị chu kỳ 28 ngày và các pha Trăng phản chiếu ánh nắng.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5E).', href: 'p2-unit-02-earth-sun-moon.html?bai=5#ly-thuyet' },
+    { id: 'sci-u5e-lab', unit: 'Unit 5E', icon: '🛰️', name: 'Trạm Quỹ Đạo Phòng Lab', rarity: 'rare', desc: 'Thực hành xong Lab Quỹ đạo, Bóng nắng & Pha Trăng.', hint: 'Thử tương tác Phòng Lab SVG Unit 5E.', href: 'p2-unit-02-earth-sun-moon.html#lab' },
+    { id: 'sci-u5e-badge', unit: 'Unit 5E', icon: '🔭', name: 'Huy Chương Phi Hành Gia 5E', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5E.', hint: 'Đạt từ 4/5 sao ở Quiz cuối Unit 5E.', href: 'p2-unit-02-earth-sun-moon.html#quiz' },
+
+    /* Unit 5F (7 vật phẩm) */
+    { id: 'sci-u5f-l1', unit: 'Unit 5F', icon: '🔊', name: 'Loa Rung Sóng Âm', rarity: 'common', desc: 'Mọi âm thanh đều sinh ra từ vật đang rung (vibrates).', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5F).', href: 'p2-unit-03-changing-sounds.html?bai=1#ly-thuyet' },
+    { id: 'sci-u5f-l2', unit: 'Unit 5F', icon: '🚀', name: 'Khiên Chân Không Vũ Trụ', rarity: 'common', desc: 'Âm truyền nhanh nhất trong rắn và tắt hẳn ở chân không.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5F).', href: 'p2-unit-03-changing-sounds.html?bai=2#ly-thuyet' },
+    { id: 'sci-u5f-l3', unit: 'Unit 5F', icon: '🎧', name: 'Tai Nghe Chống Ồn', rarity: 'common', desc: 'Thuộc đường đi âm thanh trong tai và vật liệu tiêu âm.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5F).', href: 'p2-unit-03-changing-sounds.html?bai=3#ly-thuyet' },
+    { id: 'sci-u5f-l4', unit: 'Unit 5F', icon: '🎸', name: 'Phím Đàn Đổi Cao Độ', rarity: 'common', desc: 'Phân biệt Pitch với Loudness trên dây ngắn–căng–mảnh.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5F).', href: 'p2-unit-03-changing-sounds.html?bai=4#ly-thuyet' },
+    { id: 'sci-u5f-l5', unit: 'Unit 5F', icon: '🪈', name: 'Sáo Cột Không Khí', rarity: 'common', desc: 'Cột khí càng ngắn rung càng nhanh → âm càng cao!', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5F).', href: 'p2-unit-03-changing-sounds.html?bai=5#ly-thuyet' },
+    { id: 'sci-u5f-lab', unit: 'Unit 5F', icon: '🎵', name: 'Phòng Thu Sóng Âm', rarity: 'rare', desc: 'Thực hành xong Lab Đàn Guitar & 5 Chai Nước.', hint: 'Thử tương tác Phòng Lab SVG Unit 5F.', href: 'p2-unit-03-changing-sounds.html#lab' },
+    { id: 'sci-u5f-badge', unit: 'Unit 5F', icon: '🎼', name: 'Huy Chương Nhạc Sĩ Vật Lí 5F', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5F.', hint: 'Đạt từ 4/5 sao ở Quiz cuối Unit 5F.', href: 'p2-unit-03-changing-sounds.html#quiz' },
+
+    /* Đấu trường Tổng ôn (1 Vương miện Huyền thoại) */
+    { id: 'sci-crown', unit: '🏆 Tổng ôn', icon: '👑', name: 'Vương Miện Khoa Học 6A03', rarity: 'epic', desc: 'Chinh phục Đấu trường Tổng ôn Science 6 (≥ 9 điểm Thi thử)!', hint: 'Đạt từ 9/10 điểm ở Phòng Thi Thử 20 câu Đấu trường Tổng ôn.', href: 'science-tong-quan-on-thi.html#thi-thu' }
   ],
 
   autoCollapsePages: [],

@@ -1,5 +1,6 @@
 /**
  * assets/data/p1-u03-data.js — Dữ liệu Song ngữ Unit 5C: Gases around us (Part 1 · Chemistry · tr. 30–41)
+ * Chuẩn sgk-to-web v5.1 Pro + edtech-humanizer-6a03 (Tranh Text-Free + Điểm nóng + Bóc tầng 3 lớp + Vật phẩm)
  * Nguồn chuẩn: part-1/unit-5c-gases-around-us.md & phu-luc/glossary-index.md (Science 6 NSHM)
  * - 5 Lessons chi tiết (5Ca – 5Ce) chuẩn Không gian Ôn nhanh 5 phút 5 Mảnh + SVG Light/Dark
  * - Bảng 12 thuật ngữ Anh–Việt có nút phát âm EN + Chế độ Che ô
@@ -18,13 +19,53 @@
       num: 'Lesson 1',
       name: '5Ca: Solids, liquids and gases (Tính chất 3 thể vật chất)',
       pages: 'tr. 30–31',
+      thumbImg: 'assets/img/u5c-l1-three-states.jpg',
+      heroImg: 'assets/img/u5c-l1-three-states.jpg',
+      teaser: 'Không khí vô hình, vậy Khải lấy bằng chứng nào chứng minh nó có thật? Cùng soi tính chất 3 thể vật chất nhé!',
       core: 'Vật liệu được mô tả qua tính chất (<span class="sci-term">properties</span>): <span class="sci-term">solid</span> giữ nguyên hình dạng &amp; thể tích; <span class="sci-term">liquid</span> chảy được, mang hình dạng vật chứa nhưng giữ nguyên thể tích; không khí gồm các <span class="sci-term">gases</span> vô hình nhưng có bằng chứng (<span class="sci-term">evidence</span>) tồn tại thật.',
       example: 'Băng trong <strong>Ice Hotel</strong> (Thụy Điển) là chất rắn (<span class="sci-term">solid</span>); khi băng tan (<span class="sci-term">melts</span>) thành nước lỏng (<span class="sci-term">liquid</span>); chiếc dù rơi chậm lại nhờ lực cản không khí (<span class="sci-term">air resistance</span>).',
       hook: 'Dù không nhìn thấy không khí, ta biết <span class="sci-term">air</span> là vật chất có thật nhờ <strong>bằng chứng (<span class="sci-term">evidence</span>)</strong>: gió đẩy buồm, không khí nâng cánh máy bay và làm chậm chiếc dù rơi (<span class="sci-term">air resistance</span>).',
       hookEn: 'Solids keep their shape and volume; liquids take their container shape but keep their volume; gases in the air are invisible, yet wind, sails and air resistance give evidence that air is real.',
+      funFact: 'Ở Thụy Điển có cả Khách sạn Băng (Ice Hotel) xây tường và giường hoàn toàn bằng băng rắn, cứ đến mùa xuân ấm là băng tan thành nước!',
+      historyFact: 'Chiếc thuyền buồm thắng giải Jules Verne Trophy chỉ nhờ sức gió tự nhiên mà vượt trọn vòng quanh Trái Đất trong hơn 64 ngày!',
       whenUsed: 'Khi phiếu yêu cầu phân loại vật rắn/lỏng, điền sơ đồ Venn tính chất 3 thể, giải thích <span class="sci-term">volume</span>, <span class="sci-term">air resistance</span> hoặc chọn hình có <span class="sci-term">evidence</span> không khí tồn tại.',
       tts: 'Bài 5Ca: Chất rắn, chất lỏng và chất khí. Tính chất là cách ta mô tả vật liệu trông như thế nào. Chất rắn cứng và không đổi hình dạng, như tường băng ở Khách sạn Băng Thụy Điển. Chất lỏng chảy được và mang hình dạng vật chứa, nhưng cả rắn và lỏng đều giữ nguyên thể tích, tức là lượng không gian chúng chiếm chỗ. Không khí tạo từ các chất khí vô hình, nhưng ta có bằng chứng nó có thật qua gió, cánh buồm, diều bay, bóng bay căng và lực cản không khí làm chậm chiếc dù.',
       ttsEn: 'Materials have different properties. Solids keep their shape and volume, while liquids are runny and take the shape of their container but still keep the same volume. Air is made of invisible gases, and moving wind or air resistance on a parachute gives clear evidence that air is real.',
+      hotspots: [
+        {
+          x: 21,
+          y: 67,
+          label: 'Solid · Rắn giữ dáng & thể tích',
+          text: 'Khối gỗ và kim loại là <span class="sci-term">solids</span>: giữ nguyên hình dạng, không chảy và luôn giữ cố định thể tích (<span class="sci-term">volume</span>).',
+          ttsEn: 'Solids keep a fixed shape and fixed volume, and they cannot flow.'
+        },
+        {
+          x: 50,
+          y: 65,
+          label: 'Liquid · Lỏng chảy theo vật chứa',
+          text: 'Nước là <span class="sci-term">liquid</span>: chảy được (<span class="sci-term">runny</span>) nên ôm trọn hình cái bát, nhưng thể tích vẫn giữ nguyên không đổi.',
+          ttsEn: 'Liquids are runny and take the shape of their container, but their volume does not change.'
+        },
+        {
+          x: 80,
+          y: 33,
+          label: 'Gas & Air · Bằng chứng không khí',
+          text: 'Không khí vô hình nhưng làm căng phồng những quả bóng bay này. Đó là <span class="sci-term">evidence</span> chứng tỏ không khí có thật.',
+          ttsEn: 'Inflated balloons provide clear evidence that invisible air is a real material.'
+        },
+        {
+          x: 78,
+          y: 57,
+          label: 'Wind & Air Resistance',
+          text: 'Không khí chuyển động tạo thành <span class="sci-term">wind</span> (gió), còn khi cản chậm chiếc dù đang rơi ta gọi là <span class="sci-term">air resistance</span>.',
+          ttsEn: 'Moving air is wind, and when air slows down a falling parachute we call it air resistance.'
+        }
+      ],
+      quickPoints: [
+        { icon: '🧱', title: 'Chất rắn giữ dáng cố định', text: '<span class="sci-term">Solids</span> như đá, gốm hay tờ giấy đều giữ nguyên hình dạng và thể tích, không tự chảy theo cốc.' },
+        { icon: '💧', title: 'Chất lỏng chảy nhưng giữ thể tích', text: '<span class="sci-term">Liquids</span> như sữa, dầu máy chảy theo vật chứa, song vẫn giữ nguyên lượng không gian chiếm chỗ (<span class="sci-term">volume</span>).' },
+        { icon: '🪂', title: 'Bằng chứng không khí có thật', text: 'Gió đẩy thuyền buồm, nâng diều bay, làm phồng bóng và tạo <span class="sci-term">air resistance</span> cản dù chứng minh không khí tồn tại.' }
+      ],
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="So sánh rắn lỏng khí và bằng chứng không khí"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="18" y="24" width="84" height="104" rx="10" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><rect x="38" y="48" width="44" height="44" rx="6" fill="var(--sci-part1)" opacity="0.85"/><text x="60" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">SOLID</text><rect x="118" y="24" width="84" height="104" rx="10" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><path d="M132 72 Q160 64 188 72 L188 94 Q160 98 132 94 Z" fill="var(--sci-lab)" opacity="0.78"/><text x="160" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">LIQUID</text><rect x="218" y="24" width="84" height="104" rx="10" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><path d="M234 52 Q260 30 286 52 Z" fill="var(--sci-part2)" opacity="0.85"/><line x1="240" y1="52" x2="260" y2="82" stroke="var(--ink)" stroke-width="1.5"/><line x1="280" y1="52" x2="260" y2="82" stroke="var(--ink)" stroke-width="1.5"/><circle cx="260" cy="86" r="5" fill="var(--sci-exam)"/><path d="M260 100 L260 92" stroke="var(--sci-part2)" stroke-width="2"/><text x="260" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">GAS / AIR</text><text x="160" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">Ice Hotel (Solid) · Water (Liquid) · Air resistance (Gas)</text></svg>',
       points: [
         {
@@ -97,7 +138,14 @@
           ans: 0,
           exp: 'Sữa (<span class="sci-term">milk</span>), dầu máy (<span class="sci-term">engine oil</span>) và nước cam (<span class="sci-term">orange juice</span>) đều là chất lỏng chảy được.'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5c-l1',
+        icon: '🧊',
+        name: 'Khối 3 Thể Vật Chất',
+        rarity: 'common',
+        desc: 'Phân biệt rắn, lỏng, khí chuẩn từng tính chất.'
+      }
     },
 
     /* ================= LESSON 2: 5Cb ================= */
@@ -105,13 +153,44 @@
       num: 'Lesson 2',
       name: '5Cb: Air is real! (Mass & Evidence — Khối lượng không khí)',
       pages: 'tr. 32–33',
+      teaser: 'Một quả bóng bơm căng không khí có nặng hơn quả bóng xẹp không Khải? Đặt lên cân điện tử là biết ngay đáp án!',
       core: 'Không khí là vật chất nên có <strong>khối lượng (<span class="sci-term">mass</span>)</strong> đo bằng <strong>gam (<span class="sci-term">grams</span>)</strong> trên <strong>cái cân (<span class="sci-term">balance</span>)</strong>. Một số vật rắn như bọt biển (<span class="sci-term">sponge</span>) hoặc lọ bi có các khe hở chứa đầy không khí.',
       example: 'Bóng bãi biển của Ash trên cân điện tử tăng từ <strong>73.23 g</strong> (xẹp) lên <strong>74.13 g</strong> (bơm căng) → không khí bên trong nặng <strong>0.90 g</strong>! Biết 1 lít khí = <strong>1.22 g</strong>, còn 1 lít nước = <strong>1000 g</strong>.',
       hook: 'Không khí nhẹ hơn nước gần <strong>820 lần</strong> (1 L khí = 1.22 g vs 1 L nước = 1000 g), nhưng đặt lên cân điện tử nhạy vẫn thấy tăng khối lượng rõ rệt — đó là bằng chứng sắt đá rằng <span class="sci-term">air is a real material</span>!',
       hookEn: 'Air is a real material with a small mass measured in grams on a balance. Many solids such as sponges or jars of marbles contain gaps that fill with air, shown by bubbles when squeezed or covered with water.',
+      funFact: 'Cầu trượt thoát hiểm trên máy bay có thể bơm đầy không khí và căng cứng chỉ trong 5 giây để hành khách trượt xuống an toàn!',
+      historyFact: 'Nếu múc đúng 1 lít nước và 1 lít không khí để cân: nước nặng tới 1000 g, còn không khí chỉ nặng 1.22 g, nhẹ hơn gần 820 lần!',
       whenUsed: 'Khi đề cho số đọc cân điện tử trước/sau khi bơm khí, hỏi thứ tự khối lượng các vật cùng thể tích 1 cm³, hoặc giải thích thí nghiệm bọt biển (Anil) và lọ bi (Chelsea).',
       tts: 'Bài 5Cb: Không khí có thật! Cầu trượt thoát hiểm máy bay bơm căng trong 5 giây nhờ không khí. Khối lượng là lượng vật chất trong vật, đo bằng gam trên cái cân. Bạn Ash cân bóng bãi biển xẹp được 73 phẩy 23 gam, khi bơm căng lên 74 phẩy 13 gam, nặng thêm 0 phẩy 90 gam chính là không khí. Một lít không khí nặng 1 phẩy 22 gam, còn một lít nước nặng 1000 gam. Khi bóp bọt biển dưới nước, bọt khí thoát ra chứng minh lỗ rỗng chứa khí, và ta cần lặp lại quan sát để chắc chắn kết quả.',
       ttsEn: 'Mass is the amount of material in an object, measured in grams using a balance. Ash weighed a flat beach ball at 73.23 grams and an inflated one at 74.13 grams, proving that air has mass. One litre of air has a mass of 1.22 grams, while one litre of water has a mass of 1000 grams.',
+      hotspots: [
+        {
+          x: 26,
+          y: 48,
+          label: 'Deflated Ball · 73.23 g',
+          text: 'Quả bóng bãi biển xẹp của Ash đặt lên cái cân (<span class="sci-term">balance</span>) cho khối lượng ban đầu là <strong>73.23 g</strong>.',
+          ttsEn: 'On a balance, Ash measured the deflated beach ball with a mass of 73.23 grams.'
+        },
+        {
+          x: 74,
+          y: 33,
+          label: 'Inflated Ball · Đầy không khí',
+          text: 'Không khí tràn đầy bên trong làm quả bóng căng tròn, chứng tỏ không khí chiếm không gian giống mọi vật chất khác.',
+          ttsEn: 'Air fills the inside of the inflated beach ball, taking up space as real matter.'
+        },
+        {
+          x: 74,
+          y: 66,
+          label: 'Balance · 74.13 g (+0.90 g)',
+          text: 'Số cân nhảy lên <strong>74.13 g</strong>, nặng thêm <strong>0.90 g</strong> chính là <span class="sci-term">mass</span> của lượng không khí bơm vào!',
+          ttsEn: 'The inflated ball weighs 74.13 grams, showing the air inside has a mass of 0.90 grams.'
+        }
+      ],
+      quickPoints: [
+        { icon: '⚖️', title: 'Không khí có khối lượng thật', text: 'Bóng của Ash tăng từ 73.23 g lên 74.13 g khi bơm khí, chứng minh <span class="sci-term">air</span> có <span class="sci-term">mass</span> đo bằng gam.' },
+        { icon: '🧽', title: 'Bọt biển & Lọ bi giấu khí', text: 'Bọt biển là chất rắn chứa nhiều lỗ khí; bóp dưới nước hay rót nước vào lọ bi đều thấy bọt khí nổi lên.' },
+        { icon: '🔁', title: 'Luôn lặp lại quan sát', text: 'Sau khi dự đoán (<span class="sci-term">predict</span>), nhà khoa học cần lặp lại quan sát để chắc chắn kết quả không bị nhầm lẫn.' }
+      ],
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Cân điện tử bóng bãi biển 73.23g và 74.13g"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><ellipse cx="82" cy="84" rx="28" ry="10" fill="var(--sci-part1)" opacity="0.75"/><rect x="34" y="96" width="96" height="40" rx="8" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/><rect x="48" y="106" width="68" height="20" rx="4" fill="var(--ink)"/><text x="82" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="var(--surface)">73.23 g</text><text x="82" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Deflated (Xẹp)</text><path d="M142 84 L168 84" stroke="var(--sci-lab)" stroke-width="3" stroke-linecap="round"/><polygon points="168,78 178,84 168,90" fill="var(--sci-lab)"/><circle cx="236" cy="58" r="34" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="2"/><path d="M236 24 A34 34 0 0 1 270 58 L236 58 Z" fill="var(--sci-part1)" opacity="0.55"/><rect x="188" y="96" width="96" height="40" rx="8" fill="var(--surface-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><rect x="202" y="106" width="68" height="20" rx="4" fill="var(--ink)"/><text x="236" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="#4ADE80">74.13 g</text><text x="236" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-lab)">+0.90 g air!</text></svg>',
       points: [
         {
@@ -184,7 +263,14 @@
           ans: 2,
           exp: 'Ở ngoài cạn cạnh bồn tắm, các lỗ rỗng trong bọt biển chứa đầy <strong>không khí (<span class="sci-term">air</span>)</strong>.'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5c-l2',
+        icon: '⚖️',
+        name: 'Chiếc Cân Không Khí',
+        rarity: 'common',
+        desc: 'Chứng minh không khí có khối lượng thật bằng cân bóng.'
+      }
     },
 
     /* ================= LESSON 3: 5Cc ================= */
@@ -192,13 +278,51 @@
       num: 'Lesson 3',
       name: '5Cc: Air spaces, Different gases & Lighting (Đất xốp & Các chất khí)',
       pages: 'tr. 34–36',
+      teaser: 'Giun đất thở thế nào dưới đất, và sao đèn biển hiệu lại sáng đỏ xanh? Soi ngay bí mật hỗn hợp khí!',
       core: 'Đất có các khoảng trống chứa khí (<span class="sci-term">air spaces</span>) cho giun thở: đất cát (<span class="sci-term">sandy soil</span>) nhiều khe khí hơn đất sét (<span class="sci-term">clay soil</span>). Không khí là hỗn hợp nhiều chất khí có công dụng riêng: <span class="sci-term">nitrogen</span>, <span class="sci-term">oxygen</span>, <span class="sci-term">carbon dioxide</span>, <span class="sci-term">helium</span> và nhóm khí chiếu sáng <span class="sci-term">argon</span>, <span class="sci-term">neon</span>, <span class="sci-term">xenon</span>.',
       example: 'Đổ nước vào 2 cốc đất cát và đất sét bằng nhau → đất cát thấm nhiều nước và sủi nhiều bọt hơn. Trong chiếu sáng: <strong>argon</strong> bảo vệ dây tóc bóng đèn, <strong>neon</strong> phát sáng đỏ, <strong>xenon</strong> làm đèn pha ô tô siêu sáng.',
       hook: 'Mọi thứ chiếm chỗ đều gọi là <strong>vật chất (<span class="sci-term">matter</span>)</strong> với 3 thể (<span class="sci-term">states of matter</span>). Không khí không chỉ là 1 chất duy nhất mà là <strong>hỗn hợp nhiều khí vô hình</strong>, mỗi khí giữ 1 nhiệm vụ kỳ diệu!',
       hookEn: 'Matter exists in three states: solid, liquid and gas. Air is a mixture of gases—mostly nitrogen, plus oxygen, carbon dioxide, helium, and noble gases like argon, neon and xenon used in lighting.',
+      funFact: 'Nhà khoa học Joseph Priestley đã phát minh ra nước ngọt có ga từ tận năm 1772 bằng cách hòa khí carbon dioxide vào nước!',
+      historyFact: 'Nhà hóa học William Ramsay (1852–1916) đặt ra lý thuyết khoa học rồi khám phá ra cả 4 khí hiếm Argon, Neon, Krypton và Xenon!',
       whenUsed: 'Khi thiết kế thí nghiệm đo lượng khí trong đất (fair test), kể tên 3 thể vật chất, hoặc ghép đúng từng chất khí với công dụng thực tế (nước ngọt, bóng bay, bệnh viện, đèn chiếu sáng).',
       tts: 'Bài 5Cc: Khoảng trống không khí và các chất khí khác nhau. Đất cát tơi xốp có nhiều khoảng trống chứa khí hơn đất sét, giúp giun và sinh vật đất hô hấp. Để đo lượng khí trong đất công bằng, ta lấy thể tích đất bằng nhau, rót nước vào và đo lượng nước thấm xuống thế chỗ khí. Không khí là hỗn hợp khí gồm chủ yếu là nitơ, oxy cho hô hấp và bệnh viện, cacbonic tạo bọt nước ngọt có ga, heli bơm bóng bay bay lên. Nhà khoa học William Ramsay đã tìm ra khí hiếm neon phát sáng đỏ, argon bảo vệ dây tóc bóng đèn và xenon cho đèn pha ô tô siêu sáng.',
       ttsEn: 'Sandy soils have more air spaces than clay soils, which helps worms breathe. Air is a mixture of different gases: mostly nitrogen, oxygen for breathing, carbon dioxide in fizzy drinks, and helium in balloons. William Ramsay discovered neon, argon, krypton and xenon, which are now used in glowing signs, light bulbs and bright car headlights.',
+      hotspots: [
+        {
+          x: 26,
+          y: 35,
+          label: 'Nitrogen · Nhiều nhất không khí',
+          text: 'Bẫy hay gặp: <span class="sci-term">nitrogen</span> mới là chất khí chiếm phần lớn nhất trong không khí, chứ không phải oxy!',
+          ttsEn: 'Nitrogen is the gas that makes up most of the air around us.'
+        },
+        {
+          x: 26,
+          y: 57,
+          label: 'Oxygen · CO₂ · Helium',
+          text: '<span class="sci-term">Oxygen</span> giúp thở, <span class="sci-term">carbon dioxide</span> tạo bọt nước ngọt có ga, còn <span class="sci-term">helium</span> rất nhẹ giúp bóng bay bay lên.',
+          ttsEn: 'Oxygen is needed for breathing, carbon dioxide makes fizzy drinks, and light helium makes balloons float.'
+        },
+        {
+          x: 60,
+          y: 43,
+          label: 'Neon & Argon · Biển hiệu & Bóng đèn',
+          text: 'Khí <span class="sci-term">neon</span> phát ánh sáng đỏ rực trong biển hiệu, còn <span class="sci-term">argon</span> nạp trong bóng đèn giúp bảo vệ dây tóc khỏi oxy.',
+          ttsEn: 'Neon gas glows bright red in signs, while argon inside light bulbs protects the glowing wire from oxygen.'
+        },
+        {
+          x: 84,
+          y: 43,
+          label: 'Xenon · Đèn pha ô tô',
+          text: 'Khí hiếm <span class="sci-term">xenon</span> (đọc là zen-on) được dùng làm đèn pha ô tô chiếu cực sáng vào ban đêm.',
+          ttsEn: 'Xenon gas is used in bright car headlights.'
+        }
+      ],
+      quickPoints: [
+        { icon: '🪱', title: 'Đất cát nhiều khe khí hơn đất sét', text: '<span class="sci-term">Sandy soil</span> hạt thô nên nhiều <span class="sci-term">air spaces</span> giúp giun dễ thở; rót nước vào sẽ thấy nhiều bọt khí nổi lên.' },
+        { icon: '🌬️', title: 'Không khí là hỗn hợp khí vô hình', text: 'Không khí gồm nhiều nhất là <span class="sci-term">nitrogen</span>, kèm <span class="sci-term">oxygen</span>, <span class="sci-term">carbon dioxide</span>, <span class="sci-term">helium</span> và các khí hiếm.' },
+        { icon: '💡', title: 'Bộ 3 khí chiếu sáng của Ramsay', text: '<span class="sci-term">Argon</span> bảo vệ dây tóc đèn, <span class="sci-term">neon</span> sáng đỏ biển hiệu, còn <span class="sci-term">xenon</span> làm đèn pha ô tô rất sáng.' }
+      ],
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Hỗn hợp khí trong không khí và đèn khí hiếm"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="18" y="22" width="132" height="114" rx="10" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/><text x="84" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Air Mixture</text><rect x="30" y="52" width="108" height="18" rx="5" fill="var(--sci-part1)"/><text x="84" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Nitrogen (Most)</text><rect x="30" y="76" width="76" height="18" rx="5" fill="var(--sci-part2)"/><text x="68" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Oxygen</text><rect x="30" y="100" width="96" height="18" rx="5" fill="var(--sci-lab)"/><text x="78" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">CO₂ · He · Ar · Ne</text><rect x="164" y="22" width="138" height="114" rx="10" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><text x="233" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Lighting Gases</text><circle cx="192" cy="76" r="14" fill="#EF4444" opacity="0.85"/><text x="192" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Neon</text><circle cx="234" cy="76" r="14" fill="#3B82F6" opacity="0.85"/><text x="234" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Argon</text><circle cx="276" cy="76" r="14" fill="#FBBF24" opacity="0.9"/><text x="276" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Xenon</text><text x="160" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Sandy soil = more air spaces · William Ramsay (1852–1916)</text></svg>',
       points: [
         {
@@ -215,7 +339,7 @@
         },
         {
           label: 'William Ramsay & Khí chiếu sáng (Lighting — tr. 36)',
-          body: 'William Ramsay đặt ra lý thuyết (<span class="sci-term">theory</span>) và phát hiện 4 khí hiếm: <strong><span class="sci-term">argon</span></strong> (nạp bóng đèn dây tóc để ngăn oxy làm đứt dây; pha thủy ngân phát sáng xanh dương), <strong><span class="sci-term">neon</span></strong> (biển hiệu phát sáng đỏ), <strong><span class="sci-term">krypton</span></strong> và <strong><span class="sci-term">xenon</span></strong> (đọc <em>zen-on</em> — đèn pha ô tô sáng vượt trội).'
+          body: 'William Ramsay đặt ra lý thuyết (<span class="sci-term">theory</span>) và phát hiện 4 khí hiếm: <strong><span class="sci-term">argon</span></strong> (nạp bóng đèn dây tóc để ngăn oxy làm đứt dây; pha thủy ngân phát sáng xanh dương), <strong><span class="sci-term">neon</span></strong> (biển hiệu phát sáng đỏ), <strong><span class="sci-term">krypton</span></strong> và <strong><span class="sci-term">xenon</span></strong> (đọc <em>zen-on</em>, dùng cho đèn pha ô tô rất sáng).'
         }
       ],
       workedExamples: [
@@ -270,7 +394,14 @@
           ans: 1,
           exp: 'Ba thể của vật chất (<span class="sci-term">states of matter</span>) là <strong>solid</strong> (rắn), <strong>liquid</strong> (lỏng) và <strong>gas</strong> (khí).'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5c-l3',
+        icon: '💡',
+        name: 'Bóng Đèn Khí Hiếm',
+        rarity: 'common',
+        desc: 'Nhận diện Nitơ, Oxy, Heli, CO₂ và khí đèn Neon.'
+      }
     },
 
     /* ================= LESSON 4: 5Cd ================= */
@@ -278,13 +409,51 @@
       num: 'Lesson 4',
       name: '5Cd: Evaporation, Smelly gases & Detecting gases (Bay hơi & Mùi khí)',
       pages: 'tr. 37–39',
+      teaser: 'Vì sao đứng cuối lớp vẫn ngửi thấy mùi nước hoa từ đầu lớp, và sao khí gas nấu ăn lại có mùi hăng?',
       core: '<strong>Sự bay hơi (<span class="sci-term">evaporation</span>)</strong> là quá trình chất lỏng chuyển thành chất khí (nước → <span class="sci-term">water vapour</span>). Chất khí có mùi tự lan tỏa khắp không gian (<span class="sci-term">spread out</span>). Khí nguy hiểm không màu không mùi như <span class="sci-term">carbon monoxide</span> và <span class="sci-term">natural gas</span> cần thiết bị phát hiện hoặc thêm mùi cảnh báo.',
       example: 'Ao nước ở Shropshire khô cạn mùa hè 1976 do bay hơi. Thầy Mr Hamilton xịt <span class="sci-term">aftershave</span>: thứ tự ngửi thấy mùi là <strong>Jody → Harry → Dina → Megan → Bill</strong>. Khí <strong>bromine</strong> màu nâu lan kín bình.',
       hook: 'Tại sao ta ngửi được mùi nước hoa hay bể bơi từ xa? Vì chất lỏng <strong>bay hơi (<span class="sci-term">evaporates</span>)</strong> thành khí có mùi và <strong>lan tỏa (<span class="sci-term">spreads</span>)</strong> khắp phòng để đi vào mũi ta!',
       hookEn: 'Evaporation is when a liquid turns into a gas (water becomes water vapour). Gases spread out to fill containers, which is how smells travel and why safety smells or detectors are needed for dangerous invisible gases.',
+      funFact: 'Một số loài hoa nhiệt đới còn cố tình tỏa mùi thịt thối bay lan trong không khí để dụ ruồi bay tới giúp hoa thụ phấn!',
+      historyFact: 'Sau thảm họa nổ mỏ than Senghenydd năm 1913 ở xứ Wales (436 thợ mỏ thiệt mạng), người ta bắt buộc thêm mùi vào khí gas để báo rò rỉ!',
       whenUsed: 'Khi giải thích quần áo khô/ao cạn, chỉ ra lỗi unfair test của Lucy, sắp xếp thứ tự người ngửi mùi trong lớp học, hoặc nêu cách phòng tránh khí CO &amp; khí gas rò rỉ.',
       tts: 'Bài 5Cd: Sự bay hơi, chất khí có mùi và phát hiện khí nguy hiểm. Khi chất lỏng chuyển thành khí gọi là sự bay hơi, ví dụ nước lỏng biến thành hơi nước làm ao cạn và quần áo khô. Lượng nước càng nhiều bay hơi càng lâu, nhưng thí nghiệm của Lucy không công bằng vì hai vật chứa có độ rộng miệng khác nhau. Ta ngửi được chất lỏng vì nó bay hơi rồi khí mùi lan tỏa dần từ gần tới xa, như học sinh Jody ngửi thấy mùi nước hoa của thầy Hamilton trước Bill, hay khí brom màu nâu lan khắp bình. Khí cacbon monoxit gây độc và khí thiên nhiên dễ nổ đều vô hình không mùi, nên thợ mỏ xưa dùng chim hoàng yến, nhà hiện đại dùng máy báo CO và khí gas được thêm chất tạo mùi để dễ phát hiện rò rỉ.',
       ttsEn: 'Evaporation happens when a liquid turns into a gas, such as liquid water turning into invisible water vapour. We smell liquids when they evaporate and the smelly gas spreads through the air, just like brown bromine gas filling a flask. Carbon monoxide is poisonous and natural gas can explode, so detectors are used and a smell is added to natural gas to warn of leaks.',
+      hotspots: [
+        {
+          x: 25,
+          y: 50,
+          label: 'Evaporation · Lỏng hóa Khí',
+          text: 'Nước lỏng chuyển thành hơi nước (<span class="sci-term">water vapour</span>) làm vũng nước khô cạn. Nhớ thí nghiệm Lucy: phải dùng 2 cốc cùng miệng mới công bằng!',
+          ttsEn: 'Evaporation is when a liquid turns into a gas, like liquid water turning into water vapour.'
+        },
+        {
+          x: 76,
+          y: 48,
+          label: 'Jody ngửi đầu tiên',
+          text: 'Nước hoa bay hơi thành khí rồi lan dần trong không khí, nên Jody ngồi gần thầy Hamilton nhất ngửi thấy mùi đầu tiên.',
+          ttsEn: 'Jody smells the aftershave first because she sits closest to Mr Hamilton as the smelly gas starts spreading.'
+        },
+        {
+          x: 57,
+          y: 48,
+          label: 'Bill ngửi sau cùng',
+          text: 'Khí mất thời gian để lan tỏa (<span class="sci-term">spread</span>) tới cuối lớp nên Bill ngửi thấy sau cùng, hệt như khí bromine nâu lan dần kín bình.',
+          ttsEn: 'Bill sits furthest away so the spreading gas takes the longest time to reach him.'
+        },
+        {
+          x: 50,
+          y: 84,
+          label: 'Cảnh báo CO & Natural Gas',
+          text: '<span class="sci-term">Carbon monoxide</span> là khí độc cần máy báo (xưa dùng chim hoàng yến); <span class="sci-term">natural gas</span> dễ nổ nên được thêm mùi phát hiện rò rỉ.',
+          ttsEn: 'Carbon monoxide is poisonous and detected by alarms, while a smell is added to explosive natural gas to warn of leaks.'
+        }
+      ],
+      quickPoints: [
+        { icon: '☀️', title: 'Bay hơi & Bài học Fair Test', text: '<span class="sci-term">Evaporation</span> biến nước lỏng thành <span class="sci-term">water vapour</span>; thử lượng nước nào khô nhanh hơn phải dùng 2 cốc giống hệt nhau.' },
+        { icon: '🌸', title: 'Mùi hương lan từ gần tới xa', text: 'Chất lỏng bay hơi rồi khí mùi <span class="sci-term">spread</span> khắp phòng theo thứ tự gần đến xa: Jody → Harry → Dina → Megan → Bill.' },
+        { icon: '🚨', title: 'Nhớ rạch ròi 2 khí nguy hiểm', text: '<span class="sci-term">Carbon monoxide</span> gây độc cần đầu báo CO; <span class="sci-term">natural gas</span> dễ nổ nên phải pha thêm mùi báo rò rỉ.' }
+      ],
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Bay hơi và khuếch tán mùi từ gần tới xa"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="18" y="24" width="126" height="108" rx="10" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><ellipse cx="81" cy="108" rx="44" ry="12" fill="var(--sci-part1)" opacity="0.75"/><path d="M58 94 Q52 78 60 64" fill="none" stroke="var(--sci-part1)" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M81 92 Q75 74 83 58" fill="none" stroke="var(--sci-part1)" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M104 94 Q98 78 106 64" fill="none" stroke="var(--sci-part1)" stroke-width="2.5" stroke-dasharray="4 3"/><text x="81" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Evaporation</text><rect x="158" y="24" width="144" height="108" rx="10" fill="var(--sci-exam-soft)" stroke="var(--sci-exam)" stroke-width="1.5"/><text x="230" y="45" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Smelly Gas Spreads</text><circle cx="276" cy="86" r="12" fill="var(--sci-exam)"/><text x="276" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Mr H</text><circle cx="242" cy="86" r="9" fill="var(--sci-part2)"/><text x="242" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Jody 1st</text><circle cx="182" cy="86" r="9" fill="var(--muted)"/><text x="182" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Bill Last</text><path d="M262 86 C235 62, 210 62, 194 82" fill="none" stroke="var(--sci-exam)" stroke-width="2" stroke-dasharray="4 3"/><text x="160" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Water → Water vapour · CO (poisonous) · Natural gas (+smell)</text></svg>',
       points: [
         {
@@ -356,7 +525,14 @@
           ans: 3,
           exp: '<strong>Bill</strong> ngồi xa thầy nhất nên khí có mùi mất nhiều thời gian nhất để lan tỏa tới mũi bạn.'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5c-l4',
+        icon: '🌸',
+        name: 'Lọ Hương Khuếch Tán',
+        rarity: 'common',
+        desc: 'Giải thích mùi hương lan khắp phòng và sự bay hơi.'
+      }
     },
 
     /* ================= LESSON 5: 5Ce ================= */
@@ -364,13 +540,44 @@
       num: 'Lesson 5',
       name: '5Ce: States matter (Squashing, Flowing & Shape — Nén, Chảy & Hình dạng)',
       pages: 'tr. 40–41',
+      teaser: 'Sao bình thợ lặn nhỏ gọn chứa đủ khí thở 1 giờ, còn tay máy xúc lại phải dùng chất lỏng thay vì khí?',
       core: 'Bảng 3 tiêu chí vàng phân biệt 3 thể vật chất: <strong>Nén được (<span class="sci-term">squashed</span>)</strong> chỉ có Gas; <strong>Chảy được (<span class="sci-term">flow</span>)</strong> &amp; <strong>Đổi hình theo vật chứa</strong> có cả Liquid và Gas; còn <strong>Solid</strong> không nén, không chảy và giữ nguyên hình dạng.',
       example: 'Bình khí thợ lặn (<span class="sci-term">diver’s tank</span>) nén được lượng không khí đủ thở 1 giờ; cánh tay máy xúc (<span class="sci-term">digger</span>) dùng chất lỏng không nén được; ống dẫn khí thiên nhiên uốn quanh góc cua nhờ khí dễ đổi hình dạng.',
       hook: 'Chỉ cần nhớ <strong>3 cột dấu ✅ / ❌</strong> của Unit 5Ce (Nén · Chảy · Đổi hình) là Khải giải sạch mọi câu so sánh rắn – lỏng – khí trong đề thi!',
       hookEn: 'Only gases can be squashed to change volume (as in a diver’s tank). Both liquids and gases can flow and change shape to fit containers or pipes, while solids keep a fixed shape, fixed volume and do not flow.',
+      funFact: 'Một chiếc bình thợ lặn nhỏ bằng ba lô học sinh có thể nén chặt lượng không khí đủ cho thợ lặn thở thoải mái suốt 1 tiếng dưới biển!',
+      historyFact: 'Các đường ống dẫn khí thiên nhiên chạy ngầm hàng trăm cây số uốn lượn quanh góc cua, và luôn phải kiểm tra kín rò rỉ thật kỹ trước khi chôn!',
       whenUsed: 'Khi điền bảng dấu tick/cross (Câu 7 tr. 41), chọn chất nén được (Câu 3 tr. 40), mô tả chuyện xảy ra khi vỡ lọ chứa khí nâu &amp; lỏng xanh (Câu 4 tr. 41) hoặc giải thích ống dẫn khí/máy xúc.',
       tts: 'Bài 5Ce: So sánh sự khác biệt giữa ba thể của vật chất. Về khả năng nén, chỉ có chất khí nén được dễ dàng để chiếm thể tích nhỏ hơn, ví dụ bình khí của thợ lặn; chất rắn và chất lỏng không nén được nên cánh tay thủy lực của máy xúc chứa chất lỏng đẩy đầu này thì đầu kia đẩy ra. Về khả năng chảy và đổi hình dạng, chất khí chảy rất dễ và lan khắp không gian, chất lỏng chảy xuống theo hình vật chứa như dung nham núi lửa và nước chanh rót ra cốc, còn chất rắn giữ hình dạng cố định và không chảy.',
       ttsEn: 'Each state of matter has a different set of properties. Gases can be squashed easily into a smaller volume, like air in a diver’s tank, whereas liquids and solids cannot be squashed. Both gases and liquids flow and take the shape of their containers, while solids keep a fixed shape and do not flow.',
+      hotspots: [
+        {
+          x: 84,
+          y: 51,
+          label: 'Chỉ Gas nén được (Squashed ✓)',
+          text: 'Chỉ <span class="sci-term">gases</span> mới nén nhỏ thể tích được dễ dàng như bình khí thợ lặn. Chất rắn và lỏng không thể bị nén lún.',
+          ttsEn: 'Only gases can be squashed into a smaller volume, such as air inside a diver tank.'
+        },
+        {
+          x: 70,
+          y: 68,
+          label: 'Liquid & Gas chảy được (Flow ✓)',
+          text: 'Cả lỏng và khí đều chảy dễ dàng: chất lỏng chảy theo sườn dốc và đáy bình, còn khí lan đi mọi hướng trong phòng.',
+          ttsEn: 'Both liquids and gases can flow, though liquids pour downwards while gases spread in all directions.'
+        },
+        {
+          x: 54,
+          y: 83,
+          label: 'Solid giữ dáng cứng (✗ ✗ ✗)',
+          text: 'Chất rắn không nén, không chảy và không uốn theo khúc cua đường ống. Ngược lại, chất lỏng không nén được giúp tay máy xúc nâng gầu mạnh.',
+          ttsEn: 'Solids keep a fixed shape and cannot flow or be squashed, whereas unsquashable liquids power digger arms.'
+        }
+      ],
+      quickPoints: [
+        { icon: '🤿', title: 'Chỉ chất khí nén giảm thể tích', text: 'Bình khí thợ lặn tận dụng khí nén được (<span class="sci-term">squashed</span>); cánh tay máy xúc dùng chất lỏng vì lỏng không bị nén lún.' },
+        { icon: '🌊', title: 'Khác biệt khi chảy lan', text: 'Nếu vỡ lọ, chất lỏng chảy thành vũng trên sàn, còn chất khí lan tỏa ra mọi hướng ngập khắp căn phòng.' },
+        { icon: '✅', title: 'Bảng dấu Tick & Cross tr. 41', text: 'Rắn: 3 dấu ✗ · Lỏng: không nén, nhưng chảy và đổi hình (✗ ✓ ✓) · Khí: đủ cả 3 dấu (✓ ✓ ✓).' }
+      ],
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Bảng so sánh nén chảy đổi hình của 3 thể"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><text x="160" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">3 States Matrix (SGK tr. 41)</text><line x1="18" y1="42" x2="302" y2="42" stroke="var(--border)" stroke-width="1.5"/><text x="172" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-part1)">Solid</text><text x="224" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-lab)">Liquid</text><text x="276" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-part2)">Gas</text><text x="24" y="92" font-size="12" font-weight="700" fill="var(--ink)">Squashed (Volume)</text><text x="172" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">✗</text><text x="224" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">✗</text><text x="276" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">✓</text><text x="24" y="122" font-size="12" font-weight="700" fill="var(--ink)">Flow easily</text><text x="172" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">✗</text><text x="224" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">✓</text><text x="276" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">✓</text><text x="24" y="152" font-size="12" font-weight="700" fill="var(--ink)">Container shape</text><text x="172" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">✗</text><text x="224" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">✓</text><text x="276" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#15803D">✓</text></svg>',
       points: [
         {
@@ -441,7 +648,14 @@
           ans: 2,
           exp: '<strong>Gases</strong> đạt trọn 3 dấu ✓: nén được (squashed), chảy rất dễ (flow easily) và mang hình dạng vật chứa (take container shape).'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5c-l5',
+        icon: '💉',
+        name: 'Xy-lanh Nén Khí',
+        rarity: 'common',
+        desc: 'Biết vì sao chỉ chất khí mới nén gọn lại dễ dàng.'
+      }
     }
   ];
 
@@ -454,9 +668,16 @@
     principleEn: 'Air and other gases are real matter: they have mass (1 L air = 1.22 g), spread out to fill containers, flow easily, and—unlike solids and liquids—can be squashed into a smaller volume.',
     ttsSummary: 'Unit 5C: Chất khí quanh ta. Nguyên lý gốc: Khí vô hình nhưng có khối lượng, chảy lan và dễ nén. Vật chất có ba thể là rắn, lỏng và khí. Chất rắn giữ nguyên hình dạng và thể tích, không chảy và không nén được. Chất lỏng chảy được và mang hình dạng vật chứa, nhưng vẫn giữ nguyên thể tích và không nén được. Chất khí có khối lượng rất nhỏ, một lít không khí nặng 1 phẩy 22 gam, tự lan tỏa lấp đầy vật chứa và là thể duy nhất có thể nén nhỏ thể tích dễ dàng.',
     ttsEnSummary: 'Unit 5C: Gases around us. Core principle: Gases are invisible, yet they are real matter with mass, they spread out to fill containers, flow easily, and are the only state of matter that can be squashed into a smaller volume.',
+    unitRewardItem: {
+      id: 'sci-u5c-badge',
+      icon: '⚗️',
+      name: 'Huy Chương Nhà Hóa Học 5C',
+      rarity: 'epic',
+      desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5C.'
+    },
     bridge: {
       prev: { label: 'Unit 5B · Life cycles', href: 'p1-unit-02-life-cycles.html' },
-      why: 'Từ thế giới sinh vật sống (5A–5B), ta bước sang Hóa học: giải mã không khí vô hình & 3 thể vật chất — nền tảng trực tiếp cho chuyển thể ở Part 2!',
+      why: 'Từ thế giới sinh vật sống (5A–5B), ta bước sang Hóa học: giải mã không khí vô hình và 3 thể vật chất, bước đệm trực tiếp cho phần chuyển thể ở Part 2!',
       next: { label: 'Unit 5D · Changing states (Part 2)', href: 'p2-unit-01-changing-states.html' }
     },
     formulaHeading: '🙈 Bảng Thuật ngữ Anh–Việt Unit 5C — Chế độ Che ô',

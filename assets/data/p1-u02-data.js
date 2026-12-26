@@ -1,6 +1,6 @@
 /**
  * assets/data/p1-u02-data.js — Dữ liệu Song ngữ Part 1 · Unit 5B: Life cycles (Biology, tr. 18–29)
- * Giáo trình Science 6 NSHM (Exploring Science 5) · Chuẩn sgk-to-web v4.3
+ * Giáo trình Science 6 NSHM (Exploring Science 5) · Chuẩn sgk-to-web v5.1 Pro + edtech-humanizer-6a03
  * Gồm: 5 Lessons (Ôn nhanh 5 phút 5 mảnh + SVG Light/Dark) · Unit Meta · 12 Thuật ngữ Che ô ·
  *      3 Bẫy đề · 3 Tự luận mở từng bước · 5 Transfer Quiz · Cấu hình Lab SVG (Hoa & Nảy mầm)
  */
@@ -19,13 +19,53 @@
       num: 'Lesson 1',
       name: '5Ba: Mixed fruits & Seed dispersal (Quả & 5 cách phát tán hạt)',
       pages: 'tr. 18–19',
+      thumbImg: 'assets/img/u5b-l1-seed-dispersal.jpg',
+      heroImg: 'assets/img/u5b-l1-seed-dispersal.jpg',
+      teaser: 'Đố Khải: Quả bồ công anh bay bằng dù còn quả ngưu bàng biến thành khóa dán Velcro™ bằng cách nào?',
       core: 'Cây có hoa (<span class="sci-term">flowering plants</span>) tạo ra <span class="sci-term">fruits</span> (quả) chứa <span class="sci-term">seeds</span> (hạt) để sinh sản (<span class="sci-term">reproduce</span>). <span class="sci-term">Seed dispersal</span> (phát tán hạt) đưa hạt ra xa cây mẹ bằng 5 cách: gió, nước, động vật ăn, tự nổ và móc bám.',
-      example: 'Bồ công anh (<span class="sci-term">dandelion</span>) có chùm lông như chiếc dù giúp hạt bay xa theo gió; quả ngưu bàng (<span class="sci-term">burdock</span>) có móc gai bám lông thú — nguồn cảm hứng phát minh khóa dán Velcro™.',
+      example: 'Bồ công anh (<span class="sci-term">dandelion</span>) có chùm lông như chiếc dù giúp hạt bay xa theo gió; quả ngưu bàng (<span class="sci-term">burdock</span>) có móc gai bám lông thú, truyền cảm hứng phát minh khóa dán Velcro™.',
       hook: 'Quả không chỉ để ăn ngon: nhiệm vụ số 1 của quả là chở hạt đi thật xa cây mẹ để cây con không phải tranh nước và ánh sáng!',
       hookEn: 'Fruits contain seeds and help with seed dispersal, moving young plants away from the parent plant so they get enough water and light.',
+      funFact: 'Quả ca cao dùng làm sô-cô-la không mọc trên cành nhỏ mà mọc thẳng trên thân cây gỗ lớn. Cỏ và lúa mì cũng là cây có hoa đấy!',
+      historyFact: 'Năm 1941, kỹ sư Thụy Sĩ George De Mestral (1907–1990) gỡ quả ngưu bàng bám lông chó, soi kính hiển vi thấy móc nhỏ rồi phát minh khóa dán Velcro™!',
       whenUsed: 'Khi đề hỏi vì sao cà chua/lúa mì vẫn là quả, tại sao hạt phải phát tán xa, hoặc phân loại 5 cách phát tán hạt & thí nghiệm công bằng thả dù giấy.',
       tts: 'Bài 1: Quả và sự phát tán hạt. Cây có hoa tạo ra quả chứa hạt để sinh sản. Không phải cây có hoa nào cũng rực rỡ, cỏ và lúa mì cũng là cây có hoa. Quả có loại mọng nước như cam, cà chua và loại khô như lúa mì, cỏ. Hạt cần phát tán ra xa cây mẹ để cây con đủ nước và ánh sáng, qua 5 cách: nhờ gió như bồ công anh, nhờ nước như dừa, nhờ động vật ăn như quả cây xúc xích và phân chim, tự nổ như đậu lupin, và bám móc vào lông thú như ngưu bàng.',
       ttsEn: 'Flowering plants produce fruits which contain seeds for reproduction. Seed dispersal moves seeds away from the parent plant so new plants get enough water and light. Seeds can be dispersed by wind, water, animals eating fruits, explosions, or hooks attaching to animal fur.',
+      hotspots: [
+        {
+          x: 24,
+          y: 28,
+          label: 'Wind · Dù bay Bồ công anh',
+          text: 'Quả bồ công anh (<span class="sci-term">dandelion</span>) có chùm lông như chiếc dù mini. Tán dù càng rộng, hạt càng lơ lửng lâu để gió thổi bay thật xa.',
+          ttsEn: 'Dandelion fruits act like tiny parachutes so the wind carries their seeds far away from the parent plant.'
+        },
+        {
+          x: 74,
+          y: 31,
+          label: 'Water · Quả dừa vượt biển',
+          text: 'Quả dừa (<span class="sci-term">coconut</span>) nổi dễ dàng trên mặt biển, trôi theo dòng nước sang hòn đảo mới rồi nảy mầm.',
+          ttsEn: 'Coconuts float on sea water and are carried by water currents to new beaches.'
+        },
+        {
+          x: 35,
+          y: 74,
+          label: 'Animals · Chim ăn & Móc bám',
+          text: 'Chim ăn quả mọng rồi thải hạt theo phân, còn quả ngưu bàng (<span class="sci-term">burdock</span>) dùng móc nhỏ bám lông thú để đi xa cây mẹ.',
+          ttsEn: 'Animals disperse seeds either by eating juicy fruits and dropping seeds in waste, or when hooked fruits like burdock catch on fur.'
+        },
+        {
+          x: 74,
+          y: 73,
+          label: 'Explosion · Vỏ đậu tự nổ',
+          text: 'Khi vỏ đậu khô lại như <span class="sci-term">lupin</span> hay đậu Hà Lan, vỏ đột ngột tách nổ bắn hạt văng ra xa cây mẹ.',
+          ttsEn: 'Some dry fruits, such as pea pods and lupin pods, burst open in an explosion to shoot seeds away.'
+        }
+      ],
+      quickPoints: [
+        { icon: '🍅', title: 'Cây có hoa tạo quả chứa hạt', text: 'Mọi <span class="sci-term">flowering plants</span> đều tạo quả chứa hạt để sinh sản, gồm quả mọng như cà chua và quả khô như lúa mì.' },
+        { icon: '☀️', title: 'Vì sao hạt phải đi xa?', text: 'Mọc dưới gốc cây mẹ sẽ thiếu <span class="sci-term">water</span> và <span class="sci-term">light</span> vì cây mẹ hút hết nước còn tán lá che mất ánh nắng.' },
+        { icon: '🌬️', title: '5 cách phát tán thông minh', text: 'Cây phát tán hạt qua 5 đường: gió, nước, động vật ăn quả, vỏ khô tự nổ và móc gai bám lông thú.' }
+      ],
       visualSvg:
         '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="5 cách phát tán hạt trong tự nhiên">' +
         '<rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
@@ -146,7 +186,14 @@
           ans: 1,
           exp: 'Cây mẹ lớn hơn hút hết nước (water) và tán lá rậm che khuất ánh sáng (light), khiến cây non khó sống sót.'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5b-l1',
+        icon: '🍃',
+        name: 'Hạt Bồ Công Anh Bay Gió',
+        rarity: 'common',
+        desc: 'Làm chủ 5 cách phát tán hạt thông minh của cây.'
+      }
     },
 
     /* ---------- LESSON 2: 5Bb ---------- */
@@ -154,13 +201,51 @@
       num: 'Lesson 2',
       name: '5Bb: Investigating germination & Growing from seed (Sự nảy mầm)',
       pages: 'tr. 20–21',
+      teaser: 'Hạt đậu vùi sâu dưới đất tối om có nảy mầm được không Khải? Kiểm tra 2 điều kiện vàng của sự nảy mầm ngay!',
       core: '<span class="sci-term">Germination</span> (sự nảy mầm) là khi hạt bắt đầu mọc rễ và chồi non. Hạt <strong>CHỈ cần</strong> <span class="sci-term">water</span> (nước) và <span class="sci-term">warmth</span> (độ ấm) để nảy mầm — <strong>KHÔNG cần</strong> <span class="sci-term">light</span> (ánh sáng) hay <span class="sci-term">soil</span> (đất)!',
       example: 'Hạt trong gói giống khô không nảy mầm vì thiếu <strong>water</strong>; hạt sồi (<span class="sci-term">acorns</span>) mùa đông không nảy mầm vì thiếu <strong>warmth</strong>; hạt đậu vùi sâu dưới đất tối vẫn nảy mầm bình thường.',
       hook: 'Hạt giống như em bé mang sẵn hộp cơm dự trữ: để thức dậy (germinate), hạt CHỈ cần Nước + Ấm — chưa hề cần Ánh sáng hay Đất!',
       hookEn: 'Germination is when a seed starts to grow. Seeds need water and warmth to germinate — they do NOT need light or soil.',
+      funFact: 'Hạt của bụi cây Protea ở châu Phi cứng đầu đến mức nằm ngủ suốt nhiều năm, chỉ chịu thức dậy nảy mầm sau khi gặp lửa cháy rừng!',
+      historyFact: 'Hạt giống trong sa mạc khô cằn có thể ngủ yên hàng năm trời, chỉ chờ đúng một cơn mưa rơi xuống là cả sa mạc nở hoa rực rỡ!',
       whenUsed: 'Khi phân tích 5 giả thuyết học sinh, lập thí nghiệm công bằng (fair test) với hạt giống, hoặc giải thích tình huống sa mạc sau mưa / hạt trong gói / hạt đậu X–Y–Z.',
       tts: 'Bài 2: Thí nghiệm sự nảy mầm. Germination là khi hạt bắt đầu phát triển thành mầm. Qua thí nghiệm công bằng từ 5 giả thuyết của học sinh về đất, phân trộn, nhiệt độ, ánh sáng và nước, ta rút ra quy luật vàng: hạt chỉ cần nước và độ ấm để nảy mầm, hoàn toàn không cần ánh sáng hay đất. Vì vậy hạt trong gói không nảy mầm do khô thiếu nước, hạt sồi mùa đông chưa nảy mầm do quá lạnh, còn hạt đậu vùi sâu dưới đất tối có đủ ẩm và ấm vẫn nảy mầm tốt.',
       ttsEn: 'Germination is when a seed starts to grow. To test one factor fairly, keep all other factors the same and use many seeds. Seeds need water and warmth to germinate, but they do not need light or soil.',
+      hotspots: [
+        {
+          x: 27,
+          y: 50,
+          label: 'Water · Điều kiện bắt buộc #1',
+          text: 'Hạt trong gói giống ở cửa hàng bị giữ khô nên không mọc. Chỉ cần thêm <span class="sci-term">water</span> là hạt bắt đầu thức dậy.',
+          ttsEn: 'Seeds must have water to germinate. Dry seeds inside a packet will not start growing.'
+        },
+        {
+          x: 27,
+          y: 76,
+          label: 'Warmth · Điều kiện bắt buộc #2',
+          text: 'Hạt sồi ngủ yên qua mùa đông lạnh vì thiếu <span class="sci-term">warmth</span>. Đợi trời ấm lên vào mùa xuân, mầm mới nhú ra.',
+          ttsEn: 'Seeds also need warmth to germinate. In winter it is too cold for oak acorns to germinate.'
+        },
+        {
+          x: 73,
+          y: 50,
+          label: 'Light · CHƯA cần khi nảy mầm!',
+          text: 'Bẫy hay sai nhất bài: hạt chưa có lá nên không cần <span class="sci-term">light</span>. Hạt đậu Z vùi trong đất tối vẫn nảy mầm tốt.',
+          ttsEn: 'Seeds do not need light to germinate. A pea buried in dark damp soil will still germinate.'
+        },
+        {
+          x: 73,
+          y: 76,
+          label: 'Soil · CHƯA cần để nảy mầm',
+          text: 'Hạt cải cress đặt trên bông gòn ẩm trong tủ ấm vẫn nảy mầm khỏe mà không cần <span class="sci-term">soil</span> hay phân trộn.',
+          ttsEn: 'Seeds can germinate on damp cotton wool without any soil or compost.'
+        }
+      ],
+      quickPoints: [
+        { icon: '💧', title: 'Chỉ cần Nước + Độ ấm', text: 'Để <span class="sci-term">germination</span> xảy ra, hạt chỉ cần đủ <span class="sci-term">water</span> và <span class="sci-term">warmth</span>, hoàn toàn chưa cần ánh nắng hay đất trồng.' },
+        { icon: '🧪', title: 'Làm Fair Test chuẩn xác', text: 'Muốn thử 1 yếu tố như nhiệt độ, Khải chỉ đổi đúng nhiệt độ và gieo nhiều hạt để kết quả thật đáng tin.' },
+        { icon: '🫘', title: 'Đọc vị 3 hạt đậu X–Y–Z', text: 'Hạt X trên đất ẩm và hạt Z dưới đất tối đều nảy mầm, còn hạt Y trên bê tông khô sẽ đứng yên.' }
+      ],
       visualSvg:
         '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Điều kiện cần và không cần cho sự nảy mầm">' +
         '<rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
@@ -263,7 +348,14 @@
           ans: 1,
           exp: 'Nhiều hạt bị động vật ăn hoặc rơi vào nơi khô cằn không thể nảy mầm, nên cây tạo thật nhiều hạt để đảm bảo duy trì nòi giống.'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5b-l2',
+        icon: '🌱',
+        name: 'Mầm Đậu Thần Kỳ',
+        rarity: 'common',
+        desc: 'Nắm trọn điều kiện nước + ấm để hạt nảy mầm.'
+      }
     },
 
     /* ---------- LESSON 3: 5Bc ---------- */
@@ -271,13 +363,51 @@
       num: 'Lesson 3',
       name: '5Bc: Making seeds — Flower, Pollination & Fertilisation (Hoa, Thụ phấn & Thụ tinh)',
       pages: 'tr. 22–23',
+      teaser: 'Ong đậu xuống bông hoa là đã tạo thành hạt ngay chưa? Cùng Khải tách rạch ròi Thụ phấn và Thụ tinh nhé!',
       core: 'Khi cây non có lá gọi là <span class="sci-term">seedling</span> (lúc này cần thêm <span class="sci-term">light</span> và <span class="sci-term">nutrients</span>). Hoa có nhị đực (<span class="sci-term">stamen</span>) và nhụy cái (<span class="sci-term">carpel</span>): hạt phấn bay tới đầu nhụy là <span class="sci-term">pollination</span>, mọc ống phấn nối với noãn là <span class="sci-term">fertilisation</span>.',
       example: 'Hạt phấn hoa nhờ côn trùng (X) to, có <strong>gai (<span class="sci-term">spikes</span>)</strong> để bám lông ong; hạt phấn nhờ gió (Y) nhỏ mịn, nhẹ để bay xa và có thể gây dị ứng phấn hoa (<span class="sci-term">hay fever</span>).',
       hook: 'Thụ phấn mới chỉ là “hạt phấn đáp xuống sân bay Stigma”; phải đợi ống phấn chở nhân xuống gặp noãn Ovum mới thật sự là Thụ tinh tạo hạt!',
       hookEn: 'Pollination moves pollen from the anther to the stigma; fertilisation happens when a pollen tube grows down the style and the pollen joins with an ovum.',
+      funFact: 'Hạt phấn nhờ gió của hoa cỏ nhỏ mịn đến mức bay ngập trời đầu xuân, khiến nhiều người bị hắt hơi dị ứng phấn hoa (hay fever)!',
+      historyFact: 'Hơn 400 năm trước, nhà thực vật học người Ý Prospero Alpino (1553–1616) là người đầu tiên phát hiện cây chà là có hoa đực và hoa cái riêng!',
       whenUsed: 'Khi ghi chú sơ đồ cắt dọc bông hoa, phân biệt hoa thụ phấn nhờ côn trùng vs gió, và phân biệt Pollination với Fertilisation.',
       tts: 'Bài 3: Tạo hạt, cấu tạo hoa, thụ phấn và thụ tinh. Khi mầm có lá non gọi là seedling, lúc này cây cần thêm ánh sáng và chất dinh dưỡng từ đất bên cạnh nước và độ ấm. Hoa có cơ quan đực là stamen gồm bao phấn anther tạo hạt phấn và chỉ nhị filament; cơ quan cái là carpel gồm đầu nhụy stigma, vòi nhụy style, bầu nhụy ovary và noãn ovum. Ngoài ra còn có cánh hoa petal thu hút côn trùng và lá đài sepal bảo vệ nụ hoa. Khi hạt phấn chuyển tới đầu nhụy là thụ phấn pollination; khi hạt phấn mọc ống phấn pollen tube đi qua vòi nhụy xuống bầu nhụy kết hợp với noãn là thụ tinh fertilisation.',
       ttsEn: 'A flower has male organs called stamens, made of anthers and filaments, and female organs called carpels, made of stigma, style, ovary, and ovum. In pollination, insects or wind carry pollen grains to a stigma. In fertilisation, a pollen tube grows down the style so part of the pollen joins with an ovum to form a seed.',
+      hotspots: [
+        {
+          x: 50,
+          y: 37,
+          label: 'Carpel · Stigma & Style',
+          text: 'Đầu nhụy (<span class="sci-term">stigma</span>) đón hạt phấn đáp xuống, còn vòi nhụy (<span class="sci-term">style</span>) là đường ống dẫn ống phấn xuống bầu nhụy.',
+          ttsEn: 'Pollen lands on the sticky stigma and grows a pollen tube down the style.'
+        },
+        {
+          x: 50,
+          y: 68,
+          label: 'Ovary & Ovum · Nơi thụ tinh',
+          text: 'Trong bầu nhụy (<span class="sci-term">ovary</span>) có các noãn (<span class="sci-term">ovum</span>). Khi ống phấn mang nhân gặp noãn là <span class="sci-term">fertilisation</span> xảy ra.',
+          ttsEn: 'Inside the ovary are ova. Fertilisation happens when part of the pollen joins with an ovum.'
+        },
+        {
+          x: 61,
+          y: 42,
+          label: 'Stamen · Anther & Filament',
+          text: 'Cơ quan đực (<span class="sci-term">stamen</span>) gồm bao phấn (<span class="sci-term">anther</span>) tạo hạt phấn và chỉ nhị nâng đỡ. Mẹo nhớ: StaMEN có chữ MEN!',
+          ttsEn: 'The stamen is the male organ made of the anther, which produces pollen grains, and the filament.'
+        },
+        {
+          x: 35,
+          y: 54,
+          label: 'Petal & Sepal · Cánh & Đài',
+          text: 'Cánh hoa (<span class="sci-term">petal</span>) sặc sỡ dụ ong bướm, còn lá đài xanh (<span class="sci-term">sepal</span>) làm áo giáp che chở nụ hoa trước khi nở.',
+          ttsEn: 'Bright petals attract insects, while green sepals protect the flower bud before it opens.'
+        }
+      ],
+      quickPoints: [
+        { icon: '🌱', title: 'Cây non có lá cần thêm chất', text: 'Khi nhú lá xanh thành <span class="sci-term">seedling</span>, cây cần thêm <span class="sci-term">light</span> để tự tạo thức ăn và dưỡng chất từ đất.' },
+        { icon: '🐝', title: 'Phấn gai nhờ ong · Phấn mịn nhờ gió', text: 'Hoa nhờ côn trùng có cánh rực rỡ, mật ngọt và phấn gai; hoa cỏ nhờ gió có phấn siêu nhỏ nhẹ.' },
+        { icon: '🎯', title: 'Tách rõ Pollination & Fertilisation', text: '<span class="sci-term">Pollination</span> là hạt phấn đáp lên đầu nhụy; <span class="sci-term">fertilisation</span> là lúc ống phấn nối xuống kết hợp với noãn.' }
+      ],
       visualSvg:
         '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Sơ đồ cấu tạo hoa Stamen và Carpel">' +
         '<rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
@@ -383,7 +513,14 @@
           ans: 1,
           exp: 'Hạt nảy mầm chỉ cần nước + ấm, nhưng khi đã thành seedling có lá, cây cần thêm ánh sáng (light) và chất dinh dưỡng trong đất (nutrients).'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5b-l3',
+        icon: '🐝',
+        name: 'Ong Thụ Phấn Vàng',
+        rarity: 'common',
+        desc: 'Phân biệt rạch ròi Thụ phấn (Pollination) và Thụ tinh.'
+      }
     },
 
     /* ---------- LESSON 4: 5Bd ---------- */
@@ -391,13 +528,51 @@
       num: 'Lesson 4',
       name: '5Bd: Plant life cycles & Seedless reproduction (Vòng đời thực vật & Sinh sản không hạt)',
       pages: 'tr. 24–25',
+      teaser: 'Bầu nhụy phình thành quả cam, còn dâu tây mọc cây con chẳng cần hạt! Khải xem bí mật vòng đời thực vật nhé!',
       core: 'Sau thụ tinh, <span class="sci-term">ovary</span> thành <strong>quả</strong> còn mỗi <span class="sci-term">fertilised ovum</span> thành <strong>hạt</strong> (số nhiều: <span class="sci-term">ova</span>). Vòng đời khép kín 6 bước lặp lại thành <span class="sci-term">life cycle</span>; ngoài ra nhiều cây sinh sản <strong>không cần hạt</strong> chỉ với 1 cây mẹ (nhanh hơn!).',
       example: 'Dâu tây tạo thân bò <span class="sci-term">runners</span>, dương xỉ <span class="sci-term">walking fern</span> mọc cây mới ở chóp lá chạm đất, khoai tây mọc từ củ ngầm (và làm vườn còn dùng củ hành <span class="sci-term">bulbs</span> hoặc giâm cành <span class="sci-term">cuttings</span>).',
       hook: 'Bầu nhụy phình thành quả, noãn biến thành hạt — khép kín vòng lặp 6 chặng; còn sinh sản không hạt chỉ cần 1 cây mẹ nên cực nhanh!',
       hookEn: 'After fertilisation, the ovary becomes the fruit and fertilised ova become seeds. Some plants also reproduce without seeds using only one parent, which is quicker.',
+      funFact: 'Lần tới ăn cam, Khải thử bóc núm cứng trên đầu quả ra đếm nhé: số chấm nhỏ dưới núm thường bằng đúng số múi cam bên trong!',
+      historyFact: 'Loài dương xỉ Walking Fern nổi tiếng trong tự nhiên vì chóp lá vươn cong chạm đất là tự mọc rễ thành cây mới như biết đi dạo!',
       whenUsed: 'Khi điền sơ đồ 6 chặng vòng đời thực vật, gọi tên các phần trên mặt cắt quả táo/cà chua, hoặc so sánh sinh sản bằng hạt (2 cây) với sinh sản không hạt (1 cây).',
       tts: 'Bài 4: Vòng đời thực vật và sinh sản không hạt. Sau thụ tinh, bầu nhụy ovary lớn lên thành quả, còn mỗi noãn đã thụ tinh fertilised ovum phát triển thành hạt. Phần khô nhỏ ở đầu quả cà chua hay đáy quả táo là tàn tích của đầu nhụy và vòi nhụy. Vòng đời thực vật gồm 6 giai đoạn khép kín: seed, germination, growth, makes flowers, pollination, fertilisation rồi quay lại seed. Ngoài sinh sản bằng hạt cần cả đực và cái, một số cây sinh sản không hạt chỉ cần 1 cây mẹ nên nhanh hơn, như dâu tây mọc thân bò runners, dương xỉ walking fern đâm rễ ở đầu lá, khoai tây mọc từ củ, cùng các cách làm vườn như bulbs và cuttings.',
       ttsEn: 'After fertilisation, the ovary grows into a fruit and each fertilised ovum turns into a seed. A plant life cycle repeats through seed, germination, growth, making flowers, pollination, and fertilisation. Plants like strawberries with runners, walking ferns, and potatoes can reproduce without seeds using only one parent.',
+      hotspots: [
+        {
+          x: 50,
+          y: 84,
+          label: 'Seed · Quả & Hạt từ hoa',
+          text: 'Sau thụ tinh, <span class="sci-term">ovary</span> phình lớn thành thịt quả, mỗi <span class="sci-term">fertilised ovum</span> biến thành một hạt nằm bên trong.',
+          ttsEn: 'After fertilisation, the ovary becomes the fruit and each fertilised ovum becomes a seed.'
+        },
+        {
+          x: 20,
+          y: 56,
+          label: 'Germination & Growth',
+          text: 'Hạt gặp nước và độ ấm sẽ nảy mầm, mọc lá thành cây non rồi lớn lên thành cây trưởng thành khỏe mạnh.',
+          ttsEn: 'Seeds germinate with water and warmth, then grow into seedlings and adult flowering plants.'
+        },
+        {
+          x: 78,
+          y: 42,
+          label: 'Flowers & Pollination',
+          text: 'Cây trưởng thành trổ hoa, rồi gió hoặc côn trùng chuyển hạt phấn tới đầu nhụy để chuẩn bị tạo hạt mới.',
+          ttsEn: 'The adult plant makes flowers, and insects or wind carry pollen to the stigma in pollination.'
+        },
+        {
+          x: 78,
+          y: 70,
+          label: 'Fertilisation & Cây không hạt',
+          text: 'Thụ tinh khép kín vòng đời 6 chặng. Riêng dâu tây có <span class="sci-term">runners</span> và khoai tây mọc từ củ chỉ cần 1 cây mẹ nên cực nhanh.',
+          ttsEn: 'Fertilisation completes the six-stage life cycle. Plants like strawberries with runners can also reproduce quickly without seeds using one parent.'
+        }
+      ],
+      quickPoints: [
+        { icon: '🍎', title: 'Bầu nhụy → Quả · Noãn → Hạt', text: 'Sau thụ tinh, bầu ngoài <span class="sci-term">ovary</span> lớn thành quả, còn nhân <span class="sci-term">fertilised ovum</span> bên trong biến thành hạt.' },
+        { icon: '🔄', title: 'Chu trình 6 chặng khép kín', text: 'Vòng đời lặp mãi không dừng: hạt → nảy mầm → lớn lên → ra hoa → thụ phấn → thụ tinh → hạt mới.' },
+        { icon: '🍓', title: 'Sinh sản không hạt siêu tốc', text: 'Dâu tây (<span class="sci-term">runners</span>), dương xỉ, khoai tây, củ hành hay giâm cành chỉ cần 1 cây mẹ nên nhanh hơn gieo hạt.' }
+      ],
       visualSvg:
         '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Chu trình vòng đời thực vật 6 giai đoạn">' +
         '<rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
@@ -503,7 +678,14 @@
           ans: 1,
           exp: 'Đúng trình tự tự nhiên: Seed → Germination (nảy mầm) → Growth (lớn lên) → Makes flowers (ra hoa) → Pollination (thụ phấn) → Fertilisation (thụ tinh) → Seed.'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5b-l4',
+        icon: '🍓',
+        name: 'Nhánh Dâu Sinh Sôi',
+        rarity: 'common',
+        desc: 'Hiểu vòng đời thực vật và cách nhân giống không hạt.'
+      }
     },
 
     /* ---------- LESSON 5: 5Be ---------- */
@@ -511,13 +693,51 @@
       num: 'Lesson 5',
       name: '5Be: Animal life cycles, Gestation & Extinction (Động vật, Mang thai & Tuyệt chủng)',
       pages: 'tr. 26–29',
+      teaser: 'Ngựa vằn mới sinh 45 phút đã chạy được, còn voi mang bầu tận 22 tháng! Cùng Khải soi bí mật vòng đời động vật.',
       core: 'Động vật trải qua các giai đoạn lớn lên rồi sinh sản. Thời gian mang thai/ấp nở là <span class="sci-term">gestation time</span> (ở người là <span class="sci-term">pregnancy</span>). Nếu không sinh sản hoặc bị săn bắn, mất rừng, loài sẽ tuyệt chủng (<span class="sci-term">extinct</span>).',
       example: 'Ngựa vằn đứng sau 6 phút, chạy sau 45 phút; sư tử con nhắm mắt 2 tuần; thời gian mang thai hà mã <strong>18 tháng = 2 × người (9 tháng)</strong>; voi châu Á lâu nhất <strong>22 tháng</strong>!',
       hook: 'Đọc bảng số liệu như nhà khoa học: thú càng lớn thường mang thai càng lâu, nhưng tuổi sinh sản KHÔNG hẳn tỷ lệ với kích thước (rắn 9 năm > sư tử 5 năm)!',
       hookEn: 'Animals grow, reproduce and care for their young for different times. Gestation time is the time before birth or hatching; protecting habitats and zoo breeding stop extinction.',
+      funFact: 'Sinh vật sống lâu nhất hành tinh không phải rùa hay voi mà là cây thông Bristlecone Pine ở California, đã sống hơn 4700 năm tuổi!',
+      historyFact: 'Chim Moa khổng lồ ở New Zealand tuyệt chủng khoảng 1000 năm trước; chú sư tử Barbary hoang dã cuối cùng cũng bị săn bắn mất năm 1920.',
       whenUsed: 'Khi sắp xếp 5 giai đoạn đời người, đọc bảng dữ liệu tuổi sinh sản / gestation time / tuổi thọ để bác bỏ nhận định sai, hoặc nêu nguyên nhân & cách chống tuyệt chủng.',
       tts: 'Bài 5: Vòng đời động vật, thời gian mang thai và tuyệt chủng. Vòng đời con người gồm 5 giai đoạn: babyhood, childhood, adolescence, adulthood và old age. Thời gian đạt tuổi sinh sản không hoàn toàn theo kích thước cơ thể: chuột đồng 45 ngày, cá hồi 2 năm, ngựa vằn 4 năm, sư tử 5 năm nhưng rắn đen nhỏ hơn lại mất tới 9 năm. Con non cần mức chăm sóc khác nhau: ngựa vằn chạy được sau 45 phút để trốn thú dữ, sư tử con mở mắt sau 2 tuần, cú lợn chăm con 8 tuần, còn con người chăm con trên 18 năm. Thời gian mang thai hay ấp nở là gestation time, dài nhất là voi châu Á 22 tháng. Để ngăn tuyệt chủng như chim moa hay bảo vệ gấu trúc đỏ, con người nhân giống trong vườn thú và bảo vệ môi trường sống.',
       ttsEn: 'Humans grow through babyhood, childhood, adolescence, adulthood and old age. Gestation time is how long an animal takes to be ready to be born or hatch, from 19 days in a harvest mouse to 22 months in an Asian elephant. Hunting and habitat destruction cause extinction, which people try to stop through zoo breeding programmes and protecting habitats.',
+      hotspots: [
+        {
+          x: 36,
+          y: 27,
+          label: 'Harvest mouse · 19 ngày',
+          text: 'Chuột đồng nhỏ xíu nên <span class="sci-term">gestation time</span> chỉ 19 ngày, đạt tuổi sinh sản sau 45 ngày và sống khoảng 18 tháng.',
+          ttsEn: 'A harvest mouse has a short gestation time of just 19 days and can reproduce at 45 days.'
+        },
+        {
+          x: 52,
+          y: 53,
+          label: 'Human · 9 tháng (Pregnancy)',
+          text: 'Ở người, thời gian mang thai gọi là <span class="sci-term">pregnancy</span> (9 tháng). Trẻ nhỏ được bố mẹ chăm sóc tận hơn 18 năm.',
+          ttsEn: 'Human gestation time is called pregnancy and lasts 9 months, followed by over 18 years of parental care.'
+        },
+        {
+          x: 64,
+          y: 66,
+          label: 'Zebra · 1 năm (12 tháng)',
+          text: 'Ngựa vằn con đứng lên sau 6 phút và chạy sau 45 phút để kịp trốn thú săn mồi như sư tử trên đồng cỏ.',
+          ttsEn: 'A zebra has a gestation time of one year, and its foal can run after just 45 minutes to escape predators.'
+        },
+        {
+          x: 76,
+          y: 80,
+          label: 'Hippo 18 tháng · Voi 22 tháng',
+          text: 'Hà mã mang thai 18 tháng, gấp đôi người. Voi châu Á giữ kỷ lục dài nhất trong bảng với 22 tháng!',
+          ttsEn: 'A hippopotamus has a gestation time of 18 months, twice a human, while an Asian elephant holds the record at 22 months.'
+        }
+      ],
+      quickPoints: [
+        { icon: '👶', title: '5 chặng đời người & Chăm con', text: 'Đời người đi qua 5 chặng từ bé tới già. Thú ăn cỏ như ngựa vằn biết chạy rất sớm để tránh thú dữ.' },
+        { icon: '🐘', title: 'Đọc bảng Gestation & Phản ví dụ', text: 'Thú càng to thường mang thai càng lâu, nhưng tuổi sinh sản có ngoại lệ: rắn đen 9 năm lâu hơn sư tử 5 năm.' },
+        { icon: '🐼', title: 'Ngăn loài vật tuyệt chủng', text: 'Săn bắn và phá rừng đẩy gấu trúc đỏ tới nguy cơ <span class="sci-term">extinct</span>; ta cứu loài bằng bảo vệ rừng và nhân giống.' }
+      ],
       visualSvg:
         '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Biểu đồ so sánh Gestation time của các loài thú">' +
         '<rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>' +
@@ -618,7 +838,14 @@
           ans: 1,
           exp: 'Hai nguyên nhân chính đe dọa gấu trúc đỏ và hổ là săn bắn (hunting) và chặt phá rừng làm mất nơi ở (habitat destruction).'
         }
-      ]
+      ],
+      rewardItem: {
+        id: 'sci-u5b-l5',
+        icon: '🐼',
+        name: 'Huy Hiệu Bảo Tồn Loài',
+        rarity: 'common',
+        desc: 'So sánh thời gian mang thai và bảo vệ loài sắp tuyệt chủng.'
+      }
     }
   ];
 
@@ -633,6 +860,13 @@
     principleEn: 'All plants and animals grow and reproduce in repeating life cycles, using specialised adaptations — from seed dispersal and pollination to gestation and parental care — to help their species survive.',
     ttsSummary: 'Unit 5B: Life cycles, Vòng đời sinh vật. Nguyên lý gốc: Mọi sinh vật đều lớn lên, sinh sản theo vòng đời khép kín để duy trì nòi giống. Ở thực vật, hoa thụ phấn và thụ tinh để bầu nhụy thành quả, noãn thành hạt, rồi quả phát tán hạt ra xa bằng 5 cách; hạt chỉ cần nước và độ ấm để nảy mầm thành cây non. Ở động vật, mỗi loài có thời gian mang thai, chăm con và tuổi thọ khác nhau; bảo vệ môi trường sống và nhân giống giúp ngăn tuyệt chủng.',
     ttsEnSummary: 'Unit 5B: Life cycles. Flowering plants make seeds through pollination and fertilisation, disperse seeds away from parent plants, and germinate with water and warmth. Animals grow through life stages with different gestation times and parental care, and must reproduce to avoid extinction.',
+    unitRewardItem: {
+      id: 'sci-u5b-badge',
+      icon: '🌿',
+      name: 'Huy Chương Nhà Thực Vật 5B',
+      rarity: 'epic',
+      desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5B.'
+    },
     bridge: {
       prev: { label: 'Unit 5A · Keeping healthy', href: 'p1-unit-01-keeping-healthy.html' },
       why: 'Sau khi hiểu cách giữ 1 cơ thể khỏe mạnh (5A), ta mở rộng góc nhìn sang trọn vòng đời sinh trưởng và sinh sản của thực vật & động vật (5B) trước khi khám phá thế giới vật chất & chất khí quanh ta (5C).',

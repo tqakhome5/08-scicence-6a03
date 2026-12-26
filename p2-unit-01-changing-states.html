@@ -15,7 +15,7 @@
       theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } }
     };
   </script>
-  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css?v=5.1" />
 </head>
 <body class="khtn-page" data-subject="part-2" data-part="part-2">
   <header class="khtn-header">
@@ -139,11 +139,11 @@
     </section>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
-  <script src="assets/chapter-engine.js"></script>
-  <script src="assets/data/p2-u01-data.js"></script>
+  <script src="assets/common.js?v=5.1"></script>
+  <script src="assets/atlas-data.js?v=5.1"></script>
+  <script src="assets/atlas-nav.js?v=5.1"></script>
+  <script src="assets/chapter-engine.js?v=5.1"></script>
+  <script src="assets/data/p2-u01-data.js?v=5.1"></script>
   <script>
     (function () {
       'use strict';
@@ -200,19 +200,27 @@
         if (m === 'A') updateModeA(); else updateModeB();
       }
 
+      function markLab() {
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('lab-p2-u01', true);
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({ key: 'p2-u01:lab', stars: 2, xp: 20, label: 'Thử nghiệm xong Phòng Lab Đồ thị nhiệt & Vòng nước!', silent: true });
+          window.RewardEngine.unlockItem({ id: 'sci-u5d-lab', icon: '🧪', name: 'Cốc Đun Chuyển Thể', rarity: 'rare', desc: 'Thực hành xong Lab Đồ thị nhiệt & Vòng nước.' });
+        }
+      }
+
       function initLab() {
-        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); });
-        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); });
-        if ($('labHeatRange')) $('labHeatRange').addEventListener('input', function () { s.heat = parseInt(this.value, 10) || 0; updateModeA(); });
+        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); markLab(); });
+        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); markLab(); });
+        if ($('labHeatRange')) $('labHeatRange').addEventListener('input', function () { s.heat = parseInt(this.value, 10) || 0; updateModeA(); markLab(); });
         document.querySelectorAll('[data-heat-jump]').forEach(function (btn) {
-          btn.addEventListener('click', function () { s.heat = parseInt(btn.getAttribute('data-heat-jump'), 10) || 0; updateModeA(); });
+          btn.addEventListener('click', function () { s.heat = parseInt(btn.getAttribute('data-heat-jump'), 10) || 0; updateModeA(); markLab(); });
         });
-        if ($('btnTempCool')) $('btnTempCool').addEventListener('click', function () { s.warm = false; updateModeB(); });
-        if ($('btnTempWarm')) $('btnTempWarm').addEventListener('click', function () { s.warm = true; updateModeB(); });
-        if ($('btnWindCalm')) $('btnWindCalm').addEventListener('click', function () { s.windy = false; updateModeB(); });
-        if ($('btnWindWindy')) $('btnWindWindy').addEventListener('click', function () { s.windy = true; updateModeB(); });
-        if ($('btnAreaFold')) $('btnAreaFold').addEventListener('click', function () { s.flat = false; updateModeB(); });
-        if ($('btnAreaFlat')) $('btnAreaFlat').addEventListener('click', function () { s.flat = true; updateModeB(); });
+        if ($('btnTempCool')) $('btnTempCool').addEventListener('click', function () { s.warm = false; updateModeB(); markLab(); });
+        if ($('btnTempWarm')) $('btnTempWarm').addEventListener('click', function () { s.warm = true; updateModeB(); markLab(); });
+        if ($('btnWindCalm')) $('btnWindCalm').addEventListener('click', function () { s.windy = false; updateModeB(); markLab(); });
+        if ($('btnWindWindy')) $('btnWindWindy').addEventListener('click', function () { s.windy = true; updateModeB(); markLab(); });
+        if ($('btnAreaFold')) $('btnAreaFold').addEventListener('click', function () { s.flat = false; updateModeB(); markLab(); });
+        if ($('btnAreaFlat')) $('btnAreaFlat').addEventListener('click', function () { s.flat = true; updateModeB(); markLab(); });
         updateModeA(); updateModeB();
         if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('p2-u01-lab-ready', true);
       }

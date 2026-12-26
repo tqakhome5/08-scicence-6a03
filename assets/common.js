@@ -584,6 +584,8 @@
           v.starsByKey = v.starsByKey || {};
           v.items = v.items || {};
           v.catalog = v.catalog || {};
+          v.attempts = v.attempts || {};
+          v.mistakes = v.mistakes || {};
           v.streak = v.streak || { count: 0, lastDate: '' };
           if (typeof v.soundOn !== 'boolean') v.soundOn = true;
           return v;
@@ -595,6 +597,8 @@
       starsByKey: {},
       items: {},
       catalog: {},
+      attempts: {},
+      mistakes: {},
       streak: { count: 0, lastDate: '' },
       soundOn: true
     };
@@ -664,7 +668,7 @@
     if (!document.body) return;
     var canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9590;';
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     document.body.appendChild(canvas);
@@ -741,6 +745,52 @@
     toastTimer = setTimeout(function () {
       el.classList.remove('is-show');
     }, isRare ? 4200 : 2800);
+  }
+
+  function showUnlockModal(item, bonusXp) {
+    if (!document.body || !item) return;
+    var el = document.getElementById('khtnUnboxModal');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'khtnUnboxModal';
+      el.className = 'khtn-unbox-modal';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-label', 'Mở khóa vật phẩm mới');
+      document.body.appendChild(el);
+    }
+    var rarityMap = { common: 'Phổ thông', rare: 'Hiếm ✨', epic: 'Huyền thoại 👑' };
+    var r = item.rarity || 'common';
+    el.innerHTML =
+      '<div class="khtn-vault-backdrop" data-close-unbox="1"></div>' +
+      '<div class="khtn-unbox-card rarity-' + r + '">' +
+        '<div class="text-sm font-extrabold uppercase tracking-wide" style="color: var(--sci-exam);">🎁 MỞ RƯƠNG VẬT PHẨM MỚI!</div>' +
+        '<div class="khtn-unbox-glow" aria-hidden="true">' + (item.icon || '🏆') + '</div>' +
+        '<h3 class="text-2xl font-extrabold leading-snug">' + (item.name || 'Vật phẩm mới') + '</h3>' +
+        '<p class="text-base khtn-muted leading-relaxed">' + (item.desc || '') + '</p>' +
+        '<div class="flex flex-wrap items-center justify-center gap-2">' +
+          '<span class="sci-star-pill">+' + (bonusXp || 20) + ' XP</span>' +
+          '<span class="sci-item-pill">Hạng: ' + (rarityMap[r] || 'Phổ thông') + '</span>' +
+        '</div>' +
+        '<div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">' +
+          '<button type="button" id="khtnUnboxGoVault" class="khtn-cta min-h-[44px] text-base">🎒 Mở Kho Báu xem ngay</button>' +
+          '<button type="button" id="khtnUnboxClose" class="khtn-cta-subtle min-h-[44px] text-base">🚀 Tiếp tục học</button>' +
+        '</div>' +
+      '</div>';
+    el.classList.add('is-open');
+    var closeFn = function () { el.classList.remove('is-open'); };
+    el.onclick = function (e) {
+      if (e.target === el || (e.target && e.target.closest('[data-close-unbox]'))) closeFn();
+    };
+    var btnClose = document.getElementById('khtnUnboxClose');
+    if (btnClose) btnClose.onclick = closeFn;
+    var btnVault = document.getElementById('khtnUnboxGoVault');
+    if (btnVault) {
+      btnVault.onclick = function () {
+        closeFn();
+        if (window.SubjectAtlas && window.SubjectAtlas.openVault) window.SubjectAtlas.openVault('vault');
+      };
+    }
   }
 
   var RewardEngine = {
@@ -855,14 +905,185 @@
       writeVault(v);
       playChime('item');
       burstConfetti();
-      showRewardToast(
-        opts.icon || '🎁',
-        'Mở khóa vật phẩm: ' + (opts.name || 'Mới!'),
-        '+' + bonusXp + ' XP · Đã cất vào 🎒 Kho Báu 6A03',
-        true
-      );
+      showUnlockModal(v.items[opts.id], bonusXp);
       return true;
     },
+    recordAnswer: function (opts) {
+      if (!opts || !opts.key) return;
+      var slug = opts.subject || detectSubjectSlug();
+      var fullKey = slug + ':' + opts.key;
+      var v = readVault();
+      v.attempts = v.attempts || {};
+      v.mistakes = v.mistakes || {};
+      if (!v.attempts[fullKey]) {
+        v.attempts[fullKey] = {
+          subject: slug,
+          firstCorrect: !!opts.isCorrect,
+          ts: Date.now()
+        };
+      }
+      if (!opts.isCorrect) {
+        var prev = v.mistakes[fullKey] || { wrongCount: 0 };
+        v.mistakes[fullKey] = {
+          subject: slug,
+          key: opts.key,
+          unitCode: opts.unitCode || '',
+          lessonTitle: opts.lessonTitle || '',
+          href: opts.href || '',
+          question: String(opts.question || '').slice(0, 220),
+          explanation: String(opts.explanation || '').slice(0, 260),
+          wrongCount: (prev.wrongCount || 0) + 1,
+          status: 'needs_review',
+          updatedAt: Date.now()
+        };
+      } else if (v.mistakes[fullKey]) {
+        v.mistakes[fullKey].status = 'fixed';
+        v.mistakes[fullKey].updatedAt = Date.now();
+      }
+      touchDailyStreak(v);
+      writeVault(v);
+    },
+    getParentSummary: function (subjectSlug, atlasCfg) {
+      var slug = subjectSlug || detectSubjectSlug();
+      var v = readVault();
+      var firstTotal = 0;
+      var firstRight = 0;
+      Object.keys(v.attempts || {}).forEach(function (k) {
+        var rec = v.attempts[k];
+        if (rec && rec.subject === slug) {
+          firstTotal++;
+          if (rec.firstCorrect) firstRight++;
+        }
+      });
+      var needsReview = [];
+      var fixed = [];
+      Object.keys(v.mistakes || {}).forEach(function (k) {
+        var m = v.mistakes[k];
+        if (!m || m.subject !== slug) return;
+        if (m.status === 'fixed') fixed.push(m);
+        else needsReview.push(m);
+      });
+      needsReview.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+      fixed.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+
+      var units = [];
+      var cfg = atlasCfg || window.SUBJECT_ATLAS_CONFIG || {};
+      var lessonsIdx = cfg.lessonsIndex || [];
+      var prog = readProgress();
+      var totalSlots = 0;
+      var masteredSlots = 0;
+
+      (cfg.atlas || []).forEach(function (branch) {
+        if (branch.section !== 'subjects') return;
+        (branch.items || []).forEach(function (item) {
+          var uid = item.lessonId || item.key;
+          if (!uid) return;
+          var unitLessons = lessonsIdx.filter(function (l) { return l.chId === uid; });
+          var cells = unitLessons.map(function (ls, li) {
+            var st = RewardEngine.getLessonStarState(slug, uid, li);
+            var taskDone = !!(prog.hk1Tasks && prog.hk1Tasks['lesson-' + uid + '-' + li]);
+            var count = st.count;
+            if (taskDone && count < 3) count = 3;
+            totalSlots++;
+            if (count >= 3) masteredSlots++;
+            return {
+              num: li + 1,
+              title: ls.title,
+              href: ls.href,
+              stars: count,
+              done: count >= 3
+            };
+          });
+          var labDone = !!(v.starsByKey[slug + ':' + uid + ':lab'] || (prog.hk1Tasks && prog.hk1Tasks['lab-' + uid]));
+          var quizRec = prog.lessons && prog.lessons[uid];
+          var quizStars = Math.max(
+            Number((quizRec && quizRec.stars) || 0),
+            Number(v.starsByKey[slug + ':' + uid + ':unit-quiz'] || 0)
+          );
+          units.push({
+            id: uid,
+            title: item.title,
+            href: item.href,
+            cells: cells,
+            labDone: labDone,
+            quizStars: quizStars
+          });
+        });
+      });
+
+      var bestExamRec = (prog.exams && (prog.exams.final || prog.exams.hk1)) || null;
+      var masteryPct = totalSlots > 0 ? Math.round((masteredSlots / totalSlots) * 100) : 0;
+      return {
+        firstTotal: firstTotal,
+        firstRight: firstRight,
+        firstAccPct: firstTotal > 0 ? Math.round((firstRight / firstTotal) * 100) : null,
+        needsReview: needsReview,
+        fixed: fixed,
+        units: units,
+        totalSlots: totalSlots,
+        masteredSlots: masteredSlots,
+        masteryPct: masteryPct,
+        bestExam: bestExamRec ? bestExamRec.best : null
+      };
+    },
+    buildZaloReport: function (subjectSlug, subjectTitle, atlasCfg) {
+      var slug = subjectSlug || detectSubjectSlug();
+      var sum = RewardEngine.getParentSummary(slug, atlasCfg);
+      var lv = RewardEngine.getLevelInfo();
+      var stars = RewardEngine.getSubjectStars(slug);
+      var items = RewardEngine.getSubjectItemsCount(slug);
+      var lines = [
+        '📊 BÁO CÁO HỌC TẬP CỦA KHẢI (Lớp 6A03)',
+        '• Môn: ' + (subjectTitle || slug) + ' · Ngày: ' + todayIso(),
+        '• Cấp bậc: Lv.' + lv.level + ' (' + lv.rank + ') · Chuỗi học: ' + lv.streak + ' ngày',
+        '• Tổng sao môn này: ' + stars + ' ⭐ · Vật phẩm: ' + items.unlocked + '/' + items.total,
+        '• Tinh thông bài học: ' + sum.masteredSlots + '/' + sum.totalSlots + ' bài (' + sum.masteryPct + '%)',
+        '• Tỉ lệ đúng ngay lần đầu: ' + (sum.firstAccPct !== null ? (sum.firstAccPct + '% (' + sum.firstRight + '/' + sum.firstTotal + ' câu)') : 'Chưa làm bài kiểm tra'),
+        '• Điểm Thi thử cao nhất: ' + (sum.bestExam !== null ? (sum.bestExam + '/10') : 'Chưa thi')
+      ];
+      if (sum.needsReview.length) {
+        lines.push('⚠️ Các điểm Khải nên ôn lại (' + sum.needsReview.length + '):');
+        sum.needsReview.slice(0, 4).forEach(function (m, i) {
+          lines.push('  ' + (i + 1) + '. [' + (m.lessonTitle || m.unitCode) + '] ' + m.question);
+        });
+      } else {
+        lines.push('✅ Không có câu yếu tồn đọng — Khải đang học rất chắc!');
+      }
+      return lines.join('\n');
+    },
+    exportBackupJson: function () {
+      var payload = {
+        version: '6a03-vault-v5.1',
+        exportedAt: new Date().toISOString(),
+        vault: readVault(),
+        subjects: {}
+      };
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && /_progress_v1$/.test(k)) {
+            payload.subjects[k] = JSON.parse(localStorage.getItem(k) || '{}');
+          }
+        }
+      } catch (e) {}
+      return JSON.stringify(payload, null, 2);
+    },
+    importBackupJson: function (rawText) {
+      var parsed = JSON.parse(String(rawText || ''));
+      if (!parsed || !parsed.vault || typeof parsed.vault !== 'object') {
+        throw new Error('File sao lưu không hợp lệ.');
+      }
+      writeVault(parsed.vault);
+      if (parsed.subjects && typeof parsed.subjects === 'object') {
+        Object.keys(parsed.subjects).forEach(function (k) {
+          if (/_progress_v1$/.test(k)) {
+            try { localStorage.setItem(k, JSON.stringify(parsed.subjects[k])); } catch (e) {}
+          }
+        });
+      }
+      return true;
+    },
+    showUnlockModal: showUnlockModal,
     hasItem: function (itemId) {
       var v = readVault();
       return !!(v.items && v.items[itemId]);

@@ -3678,3 +3678,233 @@ html.dark .sci-reward-banner {
   border-color: #FBBF24;
   background: rgba(251, 191, 36, 0.14);
 }
+
+/* ==========================================================================
+ * v5.1 Pro — MỞ RƯƠNG VẬT PHẨM (UNBOXING MODAL) & GÓC BỐ MẸ (HEATMAP + RADAR)
+ * ========================================================================== */
+.khtn-unbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.khtn-unbox-modal.is-open {
+  display: flex;
+}
+
+.khtn-unbox-card {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 94vw);
+  padding: 1.75rem 1.5rem;
+  border-radius: 22px;
+  border: 2.5px solid #F59E0B;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.42);
+}
+
+.khtn-unbox-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  font-size: 3.1rem;
+  background: #FEF3C7;
+  border: 2px solid #F59E0B;
+  box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.16);
+}
+
+html.dark .khtn-unbox-glow {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #FBBF24;
+  box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.14);
+}
+
+.khtn-vault-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.khtn-vault-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.khtn-vault-tab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.khtn-vault-card {
+  cursor: pointer;
+  width: 100%;
+}
+
+.khtn-vault-card.is-locked:hover {
+  border-color: var(--page-accent);
+  opacity: 1;
+}
+
+.khtn-spotlight-card {
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  border: 2px solid var(--page-accent);
+  background: var(--surface-soft);
+}
+
+.khtn-heatmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.khtn-heatmap-table th,
+.khtn-heatmap-table td {
+  padding: 0.65rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.khtn-heatmap-table th {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.khtn-hm-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 0.45rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: transform 140ms var(--ease-out);
+}
+
+.khtn-hm-cell:hover {
+  transform: translateY(-1px);
+}
+
+.khtn-hm-cell.is-mastered {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #14532D;
+}
+
+html.dark .khtn-hm-cell.is-mastered {
+  background: rgba(74, 222, 128, 0.2);
+  border-color: #4ADE80;
+  color: #DCFCE7;
+}
+
+.khtn-hm-cell.is-progress {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #78350F;
+}
+
+html.dark .khtn-hm-cell.is-progress {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #FBBF24;
+  color: #FEF3C7;
+}
+
+.khtn-hm-cell.is-empty {
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.khtn-mistake-card {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--active-beacon);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Chống Tailwind Play CDN [type='button'] { background-color: transparent } ghi đè nền nút ở Light/Dark */
+button.khtn-icon-btn,
+a.khtn-icon-btn {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+  transition: border-color 140ms var(--ease-out);
+}
+
+button.khtn-cta-subtle,
+a.khtn-cta-subtle {
+  background-color: var(--surface-soft);
+  color: var(--ink);
+  border-color: var(--border);
+  transition: border-color 140ms var(--ease-out);
+}
+
+button.khtn-vault-btn {
+  background-color: #FFFBEB;
+  color: #92400E;
+  border-color: rgba(217, 119, 6, 0.36);
+  transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+html.dark button.khtn-vault-btn {
+  background-color: rgba(251, 191, 36, 0.18);
+  color: #FDE68A;
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+/* Chống tràn ngang Header trên Mobile < 1024px cho mọi trang Unit */
+@media (max-width: 1023px) {
+  #chStarStatus {
+    display: none !important;
+  }
+  .khtn-header-inner {
+    max-width: 100%;
+    overflow: hidden;
+    gap: 0.35rem;
+  }
+  .khtn-header-actions {
+    gap: 0.3rem;
+  }
+  button.khtn-vault-btn {
+    padding: 0 0.5rem;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+}

@@ -283,10 +283,34 @@
             : '<div class="flex justify-end"><button type="button" id="chMarkExploreBtn" class="' + (starInfo.explore ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">' + (starInfo.explore ? '⭐ Đã nhận sao Khám phá' : '👀 Đã hiểu tranh &amp; bản chất (+1 ⭐)') + '</button></div>') +
         '</div>';
     } else if (ls.visualSvg) {
+      var hsList2 = ls.hotspots || [];
+      var activeHs2 = state.activeHotspot[idx];
+      if (activeHs2 === undefined && hsList2.length) activeHs2 = 0;
+      var seenMap2 = state.seenHotspots[idx] || {};
+      var pinsHtml2 = hsList2.map(function (hs, hi) {
+        var isAct = activeHs2 === hi;
+        var isSeen = !!seenMap2[hi];
+        return '<button type="button" class="sci-hotspot-pin' + (isAct ? ' is-active' : '') + (isSeen ? ' is-seen' : '') + '" style="left:' + hs.x + '%;top:' + hs.y + '%;" data-hs-idx="' + hi + '" aria-label="Xem điểm ' + (hi + 1) + ': ' + esc(hs.label) + '">' + (hi + 1) + '</button>';
+      }).join('');
+      var hsCard2 = '';
+      if (hsList2.length && hsList2[activeHs2]) {
+        var curHs2 = hsList2[activeHs2];
+        var seenCount2 = Object.keys(seenMap2).length;
+        hsCard2 =
+          '<div class="sci-hotspot-card">' +
+            '<div class="min-w-0 flex-1 space-y-1">' +
+              '<div class="text-sm font-extrabold" style="color: var(--page-accent);">Điểm ' + (activeHs2 + 1) + '/' + hsList2.length + ' · ' + esc(curHs2.label) + (starInfo.explore ? ' · ⭐ Đã nhận sao Khám phá' : (' · Đã chạm ' + seenCount2 + '/' + hsList2.length)) + '</div>' +
+              '<p class="text-base leading-snug">' + curHs2.text + '</p>' +
+            '</div>' +
+            (curHs2.ttsEn ? '<button type="button" data-hs-tts="' + activeHs2 + '" class="sci-tts-btn sci-tts-en shrink-0">🔊 EN</button>' : '') +
+          '</div>';
+      }
       visualColHtml =
         '<div class="space-y-2.5">' +
-          '<div class="khtn-svg-canvas ch-lesson-visual">' + ls.visualSvg + '</div>' +
-          '<div class="flex justify-end"><button type="button" id="chMarkExploreBtn" class="' + (starInfo.explore ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">' + (starInfo.explore ? '⭐ Đã nhận sao Khám phá' : '👀 Đã hiểu sơ đồ (+1 ⭐)') + '</button></div>' +
+          '<div class="sci-hotspot-stage khtn-svg-canvas">' + ls.visualSvg + pinsHtml2 + '</div>' +
+          (hsList2.length
+            ? hsCard2
+            : '<div class="flex justify-end"><button type="button" id="chMarkExploreBtn" class="' + (starInfo.explore ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">' + (starInfo.explore ? '⭐ Đã nhận sao Khám phá' : '👀 Đã hiểu sơ đồ (+1 ⭐)') + '</button></div>') +
         '</div>';
     }
 
@@ -678,6 +702,22 @@
         state.qcAnswers[qKey] = opt;
 
         var qcList = ls.quickCheck || [];
+        var qMatch = qKey.match(/-qc(\d+)$/);
+        var qIdx = qMatch ? parseInt(qMatch[1], 10) : -1;
+        if (qIdx >= 0 && qcList[qIdx] && window.RewardEngine && window.RewardEngine.recordAnswer) {
+          var qObj = qcList[qIdx];
+          var curFile = (window.location.pathname || '').split('/').pop() || '';
+          window.RewardEngine.recordAnswer({
+            key: cfg.id + ':l' + idx + ':qc' + qIdx,
+            unitCode: cfg.code || cfg.id,
+            lessonTitle: ls.num + ' · ' + ls.name,
+            href: curFile + '?bai=' + (idx + 1) + '#ly-thuyet',
+            question: stripHtml(qObj.q),
+            explanation: stripHtml(qObj.exp),
+            isCorrect: opt === qObj.ans
+          });
+        }
+
         var allCorrect = qcList.length > 0 && qcList.every(function (q, qi) {
           return state.qcAnswers[cfg.id + '-l' + idx + '-qc' + qi] === q.ans;
         });
@@ -735,10 +775,12 @@
       var done = isLessonDone(idx);
       var starInfo = getLessonStarInfo(idx);
       var hasItem = !!(ls.rewardItem && window.RewardEngine && window.RewardEngine.hasItem(ls.rewardItem.id));
-      var thumbHtml = ls.thumbImg
+      var thumbHtml = (ls.thumbImg || ls.visualSvg)
         ? (
           '<div class="sci-lesson-thumb">' +
-            '<img src="' + esc(ls.thumbImg) + '" alt="' + esc(ls.name) + '" loading="lazy" width="800" height="450" />' +
+            (ls.thumbImg
+              ? '<img src="' + esc(ls.thumbImg) + '" alt="' + esc(ls.name) + '" loading="lazy" width="800" height="450" />'
+              : '<div class="w-full h-full flex items-center justify-center p-2">' + ls.visualSvg + '</div>') +
             '<div class="sci-thumb-overlay-bar">' +
               '<span class="sci-star-pill khtn-nums">' + '⭐'.repeat(starInfo.count) + '☆'.repeat(3 - starInfo.count) + ' ' + starInfo.count + '/3</span>' +
               (ls.rewardItem ? '<span class="sci-item-pill">' + (hasItem ? ('✅ ' + esc(ls.rewardItem.icon)) : ('🔒 ' + esc(ls.rewardItem.icon))) + '</span>' : '') +
@@ -1290,8 +1332,21 @@
     function grade() {
       state.quizGraded = true;
       var totalCorrectAll = 0;
+      var curFile = (window.location.pathname || '').split('/').pop() || '';
       cfg.quiz.forEach(function (q, idx) {
-        if (state.quizAnswers[idx] === q.ans) totalCorrectAll++;
+        var isRight = state.quizAnswers[idx] === q.ans;
+        if (isRight) totalCorrectAll++;
+        if (state.quizAnswers[idx] !== undefined && window.RewardEngine && window.RewardEngine.recordAnswer) {
+          window.RewardEngine.recordAnswer({
+            key: cfg.id + ':quiz:' + idx,
+            unitCode: cfg.code || cfg.id,
+            lessonTitle: (cfg.code || '') + ' · Quiz Câu ' + (idx + 1),
+            href: curFile + '#quiz',
+            question: stripHtml(q.q),
+            explanation: stripHtml(q.exp),
+            isCorrect: isRight
+          });
+        }
       });
       if (window.SubjectProgress && window.SubjectProgress.saveLessonStars) {
         window.SubjectProgress.saveLessonStars(cfg.id, totalCorrectAll, cfg.quiz.length);

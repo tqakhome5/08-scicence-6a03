@@ -1583,8 +1583,10 @@
     }
 
     /* =====================================================================
-     * KHO BÁU 6A03 — MODAL SAO, XP, STREAK & BỘ SƯU TẬP VẬT PHẨM (v5.0)
+     * KHO BÁU & BẢN ĐỒ TINH THÔNG 6A03 — 2 TAB (KHẢI ↔ GÓC BỐ MẸ) (v5.1 Pro)
      * ===================================================================== */
+    var vaultUiState = { tab: 'vault', unitFilter: 'all', mistakeFilter: 'needs_review', spotlightId: null };
+
     function updateVaultBtnLabel() {
       var btn = document.getElementById('atlasVaultBtn');
       if (!btn || !window.RewardEngine) return;
@@ -1614,78 +1616,306 @@
         soundBtn.textContent = RE.isSoundOn() ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
       }
 
-      var ecoStars = 0;
-      ECOSYSTEM_6A03.forEach(function (sub) {
-        ecoStars += RE.getSubjectStars(sub.slug, sub.progKey);
-      });
-      var grandStars = Math.max(RE.getTotalStarsAll(), ecoStars);
+      var tabBar =
+        '<div class="khtn-vault-tabs" role="tablist" aria-label="Chuyển giữa Kho Báu và Góc Bố Mẹ">' +
+          '<button type="button" role="tab" data-vtab="vault" aria-selected="' + (vaultUiState.tab === 'vault' ? 'true' : 'false') + '" class="khtn-vault-tab' + (vaultUiState.tab === 'vault' ? ' is-active' : '') + '">🎁 Kho Báu của Khải</button>' +
+          '<button type="button" role="tab" data-vtab="parent" aria-selected="' + (vaultUiState.tab === 'parent' ? 'true' : 'false') + '" class="khtn-vault-tab' + (vaultUiState.tab === 'parent' ? ' is-active' : '') + '">📊 Bản Đồ Tinh Thông · Góc Bố Mẹ</button>' +
+        '</div>';
 
-      var rarityLabel = { common: 'Phổ thông', rare: 'Hiếm', epic: 'Huyền thoại' };
-      var itemsHtml = cat.length
-        ? cat.map(function (it) {
-            var owned = !!(v.items && v.items[it.id]);
-            var r = it.rarity || 'common';
-            if (owned) {
+      if (vaultUiState.tab === 'parent') {
+        var sum = RE.getParentSummary(CURRENT_SUBJECT_SLUG, CFG);
+        var hmRows = sum.units.map(function (u) {
+          var cellsHtml = u.cells.map(function (c) {
+            var cls = c.stars >= 3 ? 'is-mastered' : (c.stars > 0 ? 'is-progress' : 'is-empty');
+            var sym = c.stars >= 3 ? '★3' : (c.stars > 0 ? ('★' + c.stars) : '—');
+            return '<a href="' + escapeHtml(c.href) + '" data-vault-nav="' + escapeHtml(c.href) + '" class="khtn-hm-cell ' + cls + '" title="' + escapeHtml(c.title + ' (' + c.stars + '/3 sao)') + '">' + sym + '</a>';
+          }).join('');
+          var labCls = u.labDone ? 'is-mastered' : 'is-empty';
+          var quizCls = u.quizStars >= 4 ? 'is-mastered' : (u.quizStars > 0 ? 'is-progress' : 'is-empty');
+          return (
+            '<tr>' +
+              '<td class="font-bold"><a href="' + escapeHtml(u.href) + '" data-vault-nav="' + escapeHtml(u.href) + '" class="hover:underline" style="color: var(--ink);">' + escapeHtml(u.title) + '</a></td>' +
+              '<td><div class="flex flex-wrap gap-1.5">' + cellsHtml + '</div></td>' +
+              '<td class="text-center"><a href="' + escapeHtml(u.href + '#lab') + '" data-vault-nav="' + escapeHtml(u.href + '#lab') + '" class="khtn-hm-cell ' + labCls + '" title="Phòng Lab SVG">' + (u.labDone ? '✓' : '—') + '</a></td>' +
+              '<td class="text-center"><a href="' + escapeHtml(u.href + '#quiz') + '" data-vault-nav="' + escapeHtml(u.href + '#quiz') + '" class="khtn-hm-cell ' + quizCls + '" title="Thử thách cuối Unit">' + (u.quizStars > 0 ? ('⭐' + u.quizStars) : '—') + '</a></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        var mList = vaultUiState.mistakeFilter === 'fixed' ? sum.fixed : sum.needsReview;
+        var mistakesHtml = mList.length
+          ? mList.map(function (m) {
               return (
-                '<article class="khtn-vault-card is-unlocked rarity-' + escapeHtml(r) + '">' +
-                  '<div class="flex items-center justify-between gap-2">' +
-                    '<span class="khtn-vault-ico" aria-hidden="true">' + escapeHtml(it.icon || '🏅') + '</span>' +
-                    '<span class="text-sm font-extrabold" style="color: var(--ok);">✅ Đã nhận</span>' +
+                '<article class="khtn-mistake-card">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<span class="text-sm font-extrabold" style="color: var(--page-accent);">' + escapeHtml(m.lessonTitle || m.unitCode) + '</span>' +
+                    '<span class="text-sm font-bold" style="color: ' + (m.status === 'fixed' ? 'var(--ok)' : 'var(--active-beacon)') + ';">' + (m.status === 'fixed' ? '✅ Đã tự sửa đúng' : ('⏳ Cần ôn lại (' + m.wrongCount + ' lần nhầm)')) + '</span>' +
                   '</div>' +
-                  '<div class="text-base font-extrabold leading-snug">' + escapeHtml(it.name) + '</div>' +
-                  '<p class="text-sm khtn-muted leading-snug">' + escapeHtml(it.desc || '') + '</p>' +
-                  '<div class="text-sm font-bold" style="color: var(--page-accent);">Hạng: ' + escapeHtml(rarityLabel[r] || 'Phổ thông') + '</div>' +
+                  '<div class="text-base font-bold leading-snug">' + escapeHtml(m.question) + '</div>' +
+                  (m.explanation ? '<p class="text-sm khtn-muted leading-snug"><strong>💡 Chốt nhanh:</strong> ' + escapeHtml(m.explanation) + '</p>' : '') +
+                  (m.href ? '<div><a href="' + escapeHtml(m.href) + '" data-vault-nav="' + escapeHtml(m.href) + '" class="khtn-cta-subtle min-h-[40px] inline-flex items-center text-sm font-bold">🔁 Mở đúng bài này ôn lại →</a></div>' : '') +
                 '</article>'
               );
-            }
-            return (
-              '<article class="khtn-vault-card is-locked">' +
-                '<div class="flex items-center justify-between gap-2">' +
-                  '<span class="khtn-vault-ico" aria-hidden="true">' + escapeHtml(it.icon || '🎁') + '</span>' +
-                  '<span class="text-sm font-bold khtn-muted">🔒 Chưa mở</span>' +
+            }).join('')
+          : '<div class="khtn-surface-soft p-4 rounded-xl text-base khtn-muted">' + (vaultUiState.mistakeFilter === 'fixed' ? 'Chưa có câu nào được sửa lại từ lỗi cũ.' : '🎉 Tuyệt vời! Hiện không có câu yếu tồn đọng nào cần ôn lại.') + '</div>';
+
+        body.innerHTML =
+          tabBar +
+          '<div class="khtn-vault-hero">' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Tinh thông bài học</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--ok);">' + sum.masteryPct + '% (' + sum.masteredSlots + '/' + sum.totalSlots + ')</span></div>' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Đúng ngay lần đầu</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-part1);">' + (sum.firstAccPct !== null ? (sum.firstAccPct + '%') : 'Chưa đo') + '</span></div>' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Câu cần ôn lại</span><span class="text-xl font-extrabold khtn-nums" style="color: ' + (sum.needsReview.length ? 'var(--active-beacon)' : 'var(--ok)') + ';">' + sum.needsReview.length + ' câu</span></div>' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Thi thử cao nhất</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-exam);">' + (sum.bestExam !== null ? (sum.bestExam + ' / 10') : 'Chưa thi') + '</span></div>' +
+          '</div>' +
+          '<div class="space-y-2.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<h3 class="text-lg font-extrabold">🗺️ Ma Trận Tinh Thông (Chạm ô bất kỳ để mở bài)</h3>' +
+              '<span class="text-sm khtn-muted">🟢 Đạt 3/3⭐ · 🟡 Đang học · ⚪ Chưa học</span>' +
+            '</div>' +
+            '<div class="overflow-x-auto"><table class="khtn-heatmap-table"><thead><tr><th>Unit / Chương</th><th>Các bài học (L1 → L5)</th><th class="text-center">Lab</th><th class="text-center">Quiz</th></tr></thead><tbody>' + hmRows + '</tbody></table></div>' +
+          '</div>' +
+          '<div class="space-y-2.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<h3 class="text-lg font-extrabold">🎯 Radar Điểm Cần Ôn Lại</h3>' +
+              '<div class="flex gap-2">' +
+                '<button type="button" data-mfilter="needs_review" class="ch-jump-pill' + (vaultUiState.mistakeFilter === 'needs_review' ? ' is-active' : '') + '">⏳ Cần ôn (' + sum.needsReview.length + ')</button>' +
+                '<button type="button" data-mfilter="fixed" class="ch-jump-pill' + (vaultUiState.mistakeFilter === 'fixed' ? ' is-active' : '') + '">✅ Đã sửa (' + sum.fixed.length + ')</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-2.5">' + mistakesHtml + '</div>' +
+          '</div>' +
+          '<div class="khtn-surface-soft p-4 rounded-2xl border space-y-3" style="border-color: var(--border);">' +
+            '<div class="text-base font-extrabold">🛠️ Tiện ích cho Phụ huynh (Không cần tài khoản, bảo mật trên máy)</div>' +
+            '<div class="flex flex-wrap gap-2">' +
+              '<button type="button" id="khtnCopyZaloBtn" class="khtn-cta min-h-[44px] text-sm font-bold">📋 Copy báo cáo gửi Zalo</button>' +
+              '<button type="button" id="khtnExportJsonBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">💾 Tải file sao lưu (.json)</button>' +
+              '<button type="button" id="khtnImportJsonBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">📂 Khôi phục từ file</button>' +
+              '<input type="file" id="khtnImportFileInput" accept=".json,application/json" class="hidden" />' +
+            '</div>' +
+            '<div id="khtnParentActionNote" class="text-sm khtn-muted"></div>' +
+          '</div>';
+      } else {
+        var ecoStars = 0;
+        ECOSYSTEM_6A03.forEach(function (sub) {
+          ecoStars += RE.getSubjectStars(sub.slug, sub.progKey);
+        });
+        var grandStars = Math.max(RE.getTotalStarsAll(), ecoStars);
+        var rarityLabel = { common: 'Phổ thông', rare: 'Hiếm', epic: 'Huyền thoại' };
+
+        var unitKeys = [];
+        cat.forEach(function (it) {
+          if (it.unit && unitKeys.indexOf(it.unit) === -1) unitKeys.push(it.unit);
+        });
+        var unitFilterHtml = unitKeys.length > 1
+          ? '<div class="flex flex-wrap gap-1.5">' +
+              '<button type="button" data-vunit="all" class="ch-jump-pill' + (vaultUiState.unitFilter === 'all' ? ' is-active' : '') + '">Tất cả (' + cat.length + ')</button>' +
+              unitKeys.map(function (uk) {
+                return '<button type="button" data-vunit="' + escapeHtml(uk) + '" class="ch-jump-pill' + (vaultUiState.unitFilter === uk ? ' is-active' : '') + '">' + escapeHtml(uk) + '</button>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        var filteredCat = vaultUiState.unitFilter === 'all'
+          ? cat
+          : cat.filter(function (it) { return it.unit === vaultUiState.unitFilter; });
+
+        var spotlightHtml = '';
+        if (vaultUiState.spotlightId) {
+          var spItem = cat.filter(function (x) { return x.id === vaultUiState.spotlightId; })[0];
+          var spOwned = spItem && v.items && v.items[spItem.id];
+          if (spItem && spOwned) {
+            var dt = spOwned.unlockedAt ? new Date(spOwned.unlockedAt).toLocaleDateString('vi-VN') : '';
+            spotlightHtml =
+              '<div class="khtn-spotlight-card rarity-' + escapeHtml(spItem.rarity || 'common') + '">' +
+                '<div class="flex items-start justify-between gap-3">' +
+                  '<div class="flex items-center gap-3">' +
+                    '<span class="khtn-unbox-glow" style="width:64px;height:64px;font-size:2.3rem;" aria-hidden="true">' + escapeHtml(spItem.icon || '🏅') + '</span>' +
+                    '<div class="space-y-1">' +
+                      '<div class="text-sm font-extrabold" style="color: var(--ok);">✅ Đã sưu tầm' + (dt ? (' · ' + dt) : '') + ' · Hạng ' + escapeHtml(rarityLabel[spItem.rarity || 'common']) + '</div>' +
+                      '<h4 class="text-xl font-extrabold">' + escapeHtml(spItem.name) + '</h4>' +
+                      '<p class="text-base">' + escapeHtml(spItem.desc || '') + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<button type="button" id="khtnSpotlightClose" class="khtn-cta-subtle min-h-[40px] shrink-0 text-sm">Đóng thẻ</button>' +
                 '</div>' +
-                '<div class="text-base font-extrabold leading-snug">??? Vật phẩm bí ẩn</div>' +
-                '<p class="text-sm khtn-muted leading-snug">' + escapeHtml(it.hint || 'Hoàn thành bài học để mở khóa!') + '</p>' +
-              '</article>'
-            );
-          }).join('')
-        : '<div class="khtn-surface-soft p-4 text-base khtn-muted">Hoàn thành các bài học và thử thách để mở khóa vật phẩm sưu tầm đầu tiên nhé!</div>';
+              '</div>';
+          }
+        }
 
-      var ecoHtml = ECOSYSTEM_6A03.map(function (sub) {
-        var st = RE.getSubjectStars(sub.slug, sub.progKey);
-        var ic = RE.getSubjectItemsCount(sub.slug);
-        var isCur = isCurrentEcoSubject(sub);
-        return (
-          '<a href="' + escapeHtml(isCur ? 'index.html' : sub.href) + '" class="khtn-surface-soft p-3 rounded-xl border flex items-center justify-between gap-2 text-sm font-bold" style="border-color: ' + (isCur ? 'var(--page-accent)' : 'var(--border)') + '; color: var(--ink); text-decoration: none;">' +
-            '<span class="truncate">' + escapeHtml(sub.icon + ' ' + sub.title) + '</span>' +
-            '<span class="khtn-nums shrink-0" style="color: var(--sci-exam);">⭐ ' + st + (ic.unlocked > 0 ? (' · 🎒' + ic.unlocked) : '') + '</span>' +
-          '</a>'
-        );
-      }).join('');
+        var itemsHtml = filteredCat.length
+          ? filteredCat.map(function (it) {
+              var owned = !!(v.items && v.items[it.id]);
+              var r = it.rarity || 'common';
+              if (owned) {
+                return (
+                  '<button type="button" data-vault-inspect="' + escapeHtml(it.id) + '" class="khtn-vault-card is-unlocked rarity-' + escapeHtml(r) + ' text-left">' +
+                    '<div class="flex items-center justify-between gap-2 w-full">' +
+                      '<span class="khtn-vault-ico" aria-hidden="true">' + escapeHtml(it.icon || '🏅') + '</span>' +
+                      '<span class="text-sm font-extrabold" style="color: var(--ok);">✅ Đã nhận</span>' +
+                    '</div>' +
+                    '<div class="text-base font-extrabold leading-snug">' + escapeHtml(it.name) + '</div>' +
+                    '<p class="text-sm khtn-muted leading-snug">' + escapeHtml(it.desc || '') + '</p>' +
+                    '<div class="text-sm font-bold" style="color: var(--page-accent);">Chạm xem thẻ · ' + escapeHtml(rarityLabel[r] || 'Phổ thông') + '</div>' +
+                  '</button>'
+                );
+              }
+              return (
+                '<button type="button" data-vault-go="' + escapeHtml(it.href || 'index.html') + '" class="khtn-vault-card is-locked text-left">' +
+                  '<div class="flex items-center justify-between gap-2 w-full">' +
+                    '<span class="khtn-vault-ico" aria-hidden="true">' + escapeHtml(it.icon || '🎁') + '</span>' +
+                    '<span class="text-sm font-bold khtn-muted">🔒 Chưa mở</span>' +
+                  '</div>' +
+                  '<div class="text-base font-extrabold leading-snug">??? Vật phẩm bí ẩn</div>' +
+                  '<p class="text-sm khtn-muted leading-snug">' + escapeHtml(it.hint || 'Hoàn thành bài học để mở khóa!') + '</p>' +
+                  '<div class="text-sm font-extrabold" style="color: var(--page-accent);">👉 Chạm để đi săn ngay</div>' +
+                '</button>'
+              );
+            }).join('')
+          : '<div class="khtn-surface-soft p-4 text-base khtn-muted">Hoàn thành các bài học và thử thách để mở khóa vật phẩm sưu tầm đầu tiên nhé!</div>';
 
-      body.innerHTML =
-        '<div class="khtn-vault-hero">' +
-          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Cấp bậc hiện tại</span><span class="text-base font-extrabold">Lv.' + lv.level + ' · ' + escapeHtml(lv.rank) + '</span></div>' +
-          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Tổng Sao 9 Môn</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-exam);">⭐ ' + grandStars + '</span></div>' +
-          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Vật phẩm đã săn</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-part1);">🎒 ' + lv.totalItems + '</span></div>' +
-          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Chuỗi ngày học</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--active-beacon);">🔥 ' + lv.streak + ' ngày</span></div>' +
-        '</div>' +
-        '<div class="space-y-2">' +
-          '<div class="flex items-center justify-between text-sm font-bold"><span class="khtn-muted">Điểm kinh nghiệm (XP) lên cấp tiếp theo</span><span class="khtn-nums" style="color: var(--page-accent);">' + lv.xp + ' / ' + lv.nextXp + ' XP</span></div>' +
-          '<div class="h-2.5 w-full rounded-full overflow-hidden" style="background: var(--surface-soft); border: 1px solid var(--border);"><div class="h-full rounded-full" style="width:' + lv.pct + '%; background: var(--page-accent);"></div></div>' +
-        '</div>' +
-        '<div class="space-y-2.5">' +
-          '<h3 class="text-lg font-extrabold">🎁 Tủ Vật Phẩm ' + escapeHtml(SUBJECT_SHORT) + '</h3>' +
-          '<div class="khtn-vault-grid">' + itemsHtml + '</div>' +
-        '</div>' +
-        '<div class="space-y-2.5">' +
-          '<h3 class="text-lg font-extrabold">🌍 Tổng Sao Xuyên Suốt 9 Môn 6A03</h3>' +
-          '<div class="grid sm:grid-cols-3 gap-2">' + ecoHtml + '</div>' +
-        '</div>';
+        var ecoHtml = ECOSYSTEM_6A03.map(function (sub) {
+          var st = RE.getSubjectStars(sub.slug, sub.progKey);
+          var ic = RE.getSubjectItemsCount(sub.slug);
+          var isCur = isCurrentEcoSubject(sub);
+          return (
+            '<a href="' + escapeHtml(isCur ? 'index.html' : sub.href) + '" class="khtn-surface-soft p-3 rounded-xl border flex items-center justify-between gap-2 text-sm font-bold" style="border-color: ' + (isCur ? 'var(--page-accent)' : 'var(--border)') + '; color: var(--ink); text-decoration: none;">' +
+              '<span class="truncate">' + escapeHtml(sub.icon + ' ' + sub.title) + '</span>' +
+              '<span class="khtn-nums shrink-0" style="color: var(--sci-exam);">⭐ ' + st + (ic.unlocked > 0 ? (' · 🎒' + ic.unlocked) : '') + '</span>' +
+            '</a>'
+          );
+        }).join('');
+
+        body.innerHTML =
+          tabBar +
+          '<div class="khtn-vault-hero">' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Cấp bậc hiện tại</span><span class="text-base font-extrabold">Lv.' + lv.level + ' · ' + escapeHtml(lv.rank) + '</span></div>' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Tổng Sao 9 Môn</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-exam);">⭐ ' + grandStars + '</span></div>' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Vật phẩm đã săn</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-part1);">🎒 ' + lv.totalItems + '</span></div>' +
+            '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Chuỗi ngày học</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--active-beacon);">🔥 ' + lv.streak + ' ngày</span></div>' +
+          '</div>' +
+          '<div class="space-y-2">' +
+            '<div class="flex items-center justify-between text-sm font-bold"><span class="khtn-muted">Điểm kinh nghiệm (XP) lên cấp tiếp theo</span><span class="khtn-nums" style="color: var(--page-accent);">' + lv.xp + ' / ' + lv.nextXp + ' XP</span></div>' +
+            '<div class="h-2.5 w-full rounded-full overflow-hidden" style="background: var(--surface-soft); border: 1px solid var(--border);"><div class="h-full rounded-full" style="width:' + lv.pct + '%; background: var(--page-accent);"></div></div>' +
+          '</div>' +
+          spotlightHtml +
+          '<div class="space-y-2.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<h3 class="text-lg font-extrabold">🎁 Tủ Vật Phẩm ' + escapeHtml(SUBJECT_SHORT) + ' (Chạm ô bất kỳ!)</h3>' +
+            '</div>' +
+            unitFilterHtml +
+            '<div class="khtn-vault-grid">' + itemsHtml + '</div>' +
+          '</div>' +
+          '<div class="space-y-2.5">' +
+            '<h3 class="text-lg font-extrabold">🌍 Tổng Sao Xuyên Suốt 9 Môn 6A03</h3>' +
+            '<div class="grid sm:grid-cols-3 gap-2">' + ecoHtml + '</div>' +
+          '</div>';
+      }
+
+      /* Bind interactive controls inside Vault modal */
+      body.querySelectorAll('[data-vtab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          vaultUiState.tab = b.getAttribute('data-vtab');
+          vaultUiState.spotlightId = null;
+          renderVaultModalBody();
+        });
+      });
+      body.querySelectorAll('[data-vunit]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          vaultUiState.unitFilter = b.getAttribute('data-vunit');
+          renderVaultModalBody();
+        });
+      });
+      body.querySelectorAll('[data-mfilter]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          vaultUiState.mistakeFilter = b.getAttribute('data-mfilter');
+          renderVaultModalBody();
+        });
+      });
+      body.querySelectorAll('[data-vault-inspect]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          vaultUiState.spotlightId = b.getAttribute('data-vault-inspect');
+          renderVaultModalBody();
+          body.scrollTop = 0;
+        });
+      });
+      var spClose = document.getElementById('khtnSpotlightClose');
+      if (spClose) spClose.addEventListener('click', function () {
+        vaultUiState.spotlightId = null;
+        renderVaultModalBody();
+      });
+      body.querySelectorAll('[data-vault-go], [data-vault-nav]').forEach(function (el) {
+        el.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var targetHref = el.getAttribute('data-vault-go') || el.getAttribute('data-vault-nav');
+          closeVaultModal();
+          if (targetHref) {
+            if (targetHref.indexOf('?') !== -1) window.location.href = targetHref;
+            else navigateToHref(targetHref);
+          }
+        });
+      });
+      var zaloBtn = document.getElementById('khtnCopyZaloBtn');
+      if (zaloBtn) {
+        zaloBtn.addEventListener('click', function () {
+          var txt = RE.buildZaloReport(CURRENT_SUBJECT_SLUG, SUBJECT_TITLE, CFG);
+          var noteEl = document.getElementById('khtnParentActionNote');
+          var done = function () {
+            zaloBtn.textContent = '✅ Đã copy báo cáo Zalo!';
+            if (noteEl) noteEl.textContent = 'Đã sao chép báo cáo — anh chỉ cần dán thẳng (Ctrl+V) vào Zalo gia đình!';
+            setTimeout(function () { zaloBtn.textContent = '📋 Copy báo cáo gửi Zalo'; }, 2600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(function () { window.prompt('Copy báo cáo bên dưới:', txt); });
+          } else {
+            window.prompt('Copy báo cáo bên dưới:', txt);
+          }
+        });
+      }
+      var expBtn = document.getElementById('khtnExportJsonBtn');
+      if (expBtn) {
+        expBtn.addEventListener('click', function () {
+          var jsonStr = RE.exportBackupJson();
+          var blob = new Blob([jsonStr], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'kho-bau-6a03-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          var noteEl = document.getElementById('khtnParentActionNote');
+          if (noteEl) noteEl.textContent = '✅ Đã tải xuống file sao lưu kho-bau-6a03-backup.json!';
+        });
+      }
+      var impBtn = document.getElementById('khtnImportJsonBtn');
+      var impInput = document.getElementById('khtnImportFileInput');
+      if (impBtn && impInput) {
+        impBtn.addEventListener('click', function () { impInput.click(); });
+        impInput.addEventListener('change', function () {
+          var f = impInput.files && impInput.files[0];
+          if (!f) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            var noteEl = document.getElementById('khtnParentActionNote');
+            try {
+              RE.importBackupJson(reader.result);
+              updateVaultBtnLabel();
+              renderVaultModalBody();
+              var n2 = document.getElementById('khtnParentActionNote');
+              if (n2) n2.textContent = '✅ Đã khôi phục toàn bộ tiến độ & vật phẩm thành công!';
+            } catch (err) {
+              if (noteEl) noteEl.textContent = '❌ File sao lưu không đúng định dạng JSON của Kho Báu 6A03.';
+            }
+          };
+          reader.readAsText(f);
+        });
+      }
     }
 
-    function openVaultModal() {
+    function openVaultModal(initialTab) {
       if (!window.RewardEngine) return;
+      if (initialTab === 'parent' || initialTab === 'vault') vaultUiState.tab = initialTab;
       closeSearchModal();
       closeLessonPicker();
       closeSubjectLauncher();
@@ -1697,12 +1927,12 @@
         modal.className = 'khtn-vault-modal';
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
-        modal.setAttribute('aria-label', 'Kho Báu Sao và Vật phẩm lớp 6A03');
+        modal.setAttribute('aria-label', 'Kho Báu và Bản Đồ Tinh Thông lớp 6A03');
         modal.innerHTML =
           '<div class="khtn-vault-backdrop" data-close-vault="1"></div>' +
           '<div class="khtn-vault-panel">' +
             '<div class="khtn-vault-head">' +
-              '<div class="flex items-center gap-2 text-lg font-extrabold"><span aria-hidden="true">🎒</span><span>Kho Báu ' + escapeHtml(SUBJECT_CLASS) + '</span></div>' +
+              '<div class="flex items-center gap-2 text-lg font-extrabold"><span aria-hidden="true">🎒</span><span>Kho Báu &amp; Tinh Thông ' + escapeHtml(SUBJECT_CLASS) + '</span></div>' +
               '<div class="flex items-center gap-2">' +
                 '<button type="button" id="khtnVaultSoundBtn" class="khtn-cta-subtle min-h-[40px] text-sm font-bold">🔊 Âm thanh: Bật</button>' +
                 '<button type="button" id="khtnVaultClose" class="khtn-sidebar-icon-btn" aria-label="Đóng Kho Báu">' + SVG_CLOSE + '</button>' +

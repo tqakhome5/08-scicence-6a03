@@ -15,7 +15,7 @@
       theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } }
     };
   </script>
-  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css?v=5.1" />
 </head>
 <body class="khtn-page" data-subject="part-2" data-part="part-2">
   <header class="khtn-header">
@@ -143,11 +143,11 @@
     </section>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
-  <script src="assets/chapter-engine.js"></script>
-  <script src="assets/data/p2-u03-data.js"></script>
+  <script src="assets/common.js?v=5.1"></script>
+  <script src="assets/atlas-data.js?v=5.1"></script>
+  <script src="assets/atlas-nav.js?v=5.1"></script>
+  <script src="assets/chapter-engine.js?v=5.1"></script>
+  <script src="assets/data/p2-u03-data.js?v=5.1"></script>
   <script>
     (function () {
       'use strict';
@@ -202,6 +202,14 @@
         if (m === 'A') updateModeA(false); else updateModeB(false);
       }
 
+      function markLab() {
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('lab-p2-u03', true);
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({ key: 'p2-u03:lab', stars: 2, xp: 20, label: 'Thử nghiệm xong Phòng Lab Sóng âm & 5 Chai nước!', silent: true });
+          window.RewardEngine.unlockItem({ id: 'sci-u5f-lab', icon: '🎵', name: 'Phòng Thu Sóng Âm', rarity: 'rare', desc: 'Thực hành xong Lab Đàn Guitar & 5 Chai Nước.' });
+        }
+      }
+
       function initLab() {
         if ($('btnAudioToggle')) {
           $('btnAudioToggle').addEventListener('click', function () {
@@ -210,19 +218,19 @@
             this.setAttribute('aria-pressed', s.audioOn ? 'true' : 'false');
           });
         }
-        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); });
-        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); });
-        if ($('labLenRange')) $('labLenRange').addEventListener('input', function () { s.length = parseInt(this.value, 10) || 70; updateModeA(false); });
-        if ($('labTightRange')) $('labTightRange').addEventListener('input', function () { s.tightness = parseInt(this.value, 10) || 55; updateModeA(false); });
-        if ($('labThickRange')) $('labThickRange').addEventListener('input', function () { s.thickness = parseInt(this.value, 10) || 3; updateModeA(false); });
-        if ($('labForceRange')) $('labForceRange').addEventListener('input', function () { s.force = parseInt(this.value, 10) || 65; updateModeA(false); });
-        if ($('btnPluckGuitar')) $('btnPluckGuitar').addEventListener('click', function () { updateModeA(true); });
-        if ($('btnActBlow')) $('btnActBlow').addEventListener('click', function () { s.action = 'blow'; updateModeB(true); });
-        if ($('btnActTap')) $('btnActTap').addEventListener('click', function () { s.action = 'tap'; updateModeB(true); });
+        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); markLab(); });
+        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); markLab(); });
+        if ($('labLenRange')) $('labLenRange').addEventListener('input', function () { s.length = parseInt(this.value, 10) || 70; updateModeA(false); markLab(); });
+        if ($('labTightRange')) $('labTightRange').addEventListener('input', function () { s.tightness = parseInt(this.value, 10) || 55; updateModeA(false); markLab(); });
+        if ($('labThickRange')) $('labThickRange').addEventListener('input', function () { s.thickness = parseInt(this.value, 10) || 3; updateModeA(false); markLab(); });
+        if ($('labForceRange')) $('labForceRange').addEventListener('input', function () { s.force = parseInt(this.value, 10) || 65; updateModeA(false); markLab(); });
+        if ($('btnPluckGuitar')) $('btnPluckGuitar').addEventListener('click', function () { updateModeA(true); markLab(); });
+        if ($('btnActBlow')) $('btnActBlow').addEventListener('click', function () { s.action = 'blow'; updateModeB(true); markLab(); });
+        if ($('btnActTap')) $('btnActTap').addEventListener('click', function () { s.action = 'tap'; updateModeB(true); markLab(); });
         document.querySelectorAll('[data-bottle-btn]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             s.bottleIdx = parseInt(btn.getAttribute('data-bottle-btn'), 10) || 0;
-            updateModeB(true);
+            updateModeB(true); markLab();
           });
         });
         if ($('labSvgB')) {
@@ -230,7 +238,7 @@
             var g = ev.target && ev.target.closest ? ev.target.closest('[data-bottle-idx]') : null;
             if (!g) return;
             s.bottleIdx = parseInt(g.getAttribute('data-bottle-idx'), 10) || 0;
-            updateModeB(true);
+            updateModeB(true); markLab();
           });
         }
         updateModeA(false); updateModeB(false);

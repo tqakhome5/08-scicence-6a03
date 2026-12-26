@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
-  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css?v=5.1" />
 </head>
 <body class="khtn-page" data-subject="part-1">
   <header class="khtn-header">
@@ -102,11 +102,11 @@
     </section>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
-  <script src="assets/chapter-engine.js"></script>
-  <script src="assets/data/p1-u02-data.js"></script>
+  <script src="assets/common.js?v=5.1"></script>
+  <script src="assets/atlas-data.js?v=5.1"></script>
+  <script src="assets/atlas-nav.js?v=5.1"></script>
+  <script src="assets/chapter-engine.js?v=5.1"></script>
+  <script src="assets/data/p1-u02-data.js?v=5.1"></script>
   <script>
     (function () {
       'use strict';
@@ -188,8 +188,16 @@
         }
       }
 
-      document.getElementById('labModeFlower').addEventListener('click', function () { st.mode = 'flower'; renderLab(); });
-      document.getElementById('labModeGerm').addEventListener('click', function () { st.mode = 'germ'; renderLab(); });
+      function markLab() {
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('lab-p1-u02', true);
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({ key: 'p1-u02:lab', stars: 2, xp: 20, label: 'Thử nghiệm xong Phòng Lab Hoa & Nảy mầm!', silent: true });
+          window.RewardEngine.unlockItem({ id: 'sci-u5b-lab', icon: '🔬', name: 'Kính Lúp Hoa Lá Phòng Lab', rarity: 'rare', desc: 'Thực hành xong Lab Hoa, Nảy mầm & Vòng đời.' });
+        }
+      }
+
+      document.getElementById('labModeFlower').addEventListener('click', function () { st.mode = 'flower'; renderLab(); markLab(); });
+      document.getElementById('labModeGerm').addEventListener('click', function () { st.mode = 'germ'; renderLab(); markLab(); });
       document.getElementById('labTtsEnBtn').addEventListener('click', function () {
         if (window.startTTS && st.lastEn) window.startTTS('u5b-lab-en', 'Unit 5B Lab (EN)', st.lastEn, 'en-US');
       });
@@ -197,16 +205,13 @@
         st.step = 1; st.organ = null; st.water = true; st.warmth = true; st.light = false; st.soil = false; renderLab();
       });
 
-      if (window.SubjectProgress && window.SubjectProgress.saveLastVisited) {
-        window.SubjectProgress.saveLastVisited('p1-unit-02-life-cycles.html', 'Unit 5B · Life cycles');
-      }
-
       window.ChapterEngine.init({
         id: 'p1-u02', code: META.code, title: META.title, principleTitle: META.principleTitle,
         principle: META.principle, principleEn: META.principleEn, ttsSummary: META.ttsSummary, ttsEnSummary: META.ttsEnSummary,
         bridge: META.bridge, lessons: LESSONS, formulaHeading: META.formulaHeading, formulaCols: META.formulaCols,
         formulaTable: META.formulaTable, trapsHeading: META.trapsHeading, traps: META.traps,
-        essaysHeading: META.essaysHeading, essays: META.essays, quiz: META.quiz, onLabInit: renderLab, onLabShow: renderLab
+        essaysHeading: META.essaysHeading, essays: META.essays, quiz: META.quiz,
+        unitRewardItem: META.unitRewardItem, onLabInit: renderLab, onLabShow: renderLab
       });
     })();
   </script>

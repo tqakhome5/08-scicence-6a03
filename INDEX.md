@@ -9,12 +9,12 @@
 
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập Science 6 Song ngữ (v5.0 Visual-First + Kho Báu) | [index.html](index.html) | ✅ Đạt đủ 3 Cổng · LIVE | `637` dòng · 6 tranh bìa Unit + Mindmap + Kho Báu 6A03 |
-| 2 | Hạ tầng | CSS nền Warm Interactive Lab v5.0 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Light/Dark WCAG AA, Visual-First Cards, Hotspots & Modal Kho Báu |
-| 3 | Hạ tầng | Thư viện dùng chung v5.0 (Dark Mode + TTS + `RewardEngine` xuyên 9 môn) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `science_6_theme`, `SubjectProgress` + `khai_6a03_vault_v1` |
-| 4 | Hạ tầng | Dữ liệu Cây Tri Thức & Danh mục 12 Vật phẩm Science 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Đủ 6 Units · 30 Lessons | 3 Nhánh Sống + `vaultCatalog` 12 vật phẩm sưu tầm |
-| 5 | Hạ tầng | Động cơ Cây Tri Thức Atlas v5.0 + Modal `🎒 Kho Báu 6A03` | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Sidebar kéo giãn `256–390px` + Top Bar `⭐/🎒` + Tủ sách 9 môn |
-| 6 | Hạ tầng | Động cơ Trang Chương dùng chung v5.0 | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | Tranh Text-Free + Điểm nóng + Bóc tầng 3 lớp + 3 ⭐/bài & Vật phẩm |
+| 1 | Hạ tầng | Cổng Học Tập Science 6 Song ngữ (v5.1 Pro + Góc Bố Mẹ) | [index.html](index.html) | ✅ Đạt đủ 3 Cổng · LIVE | 6 tranh bìa Unit + Mindmap + Kho Báu 43 vật phẩm + Góc Bố Mẹ |
+| 2 | Hạ tầng | CSS nền Warm Interactive Lab v5.1 Pro | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Unboxing Modal, Collector Card, Heatmap 6×5 & Radar lỗ hổng |
+| 3 | Hạ tầng | Thư viện dùng chung v5.1 Pro (`RewardEngine` + Parent Analytics) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | `khai_6a03_vault_v1`, `recordAnswer`, Zalo Report & Backup JSON |
+| 4 | Hạ tầng | Dữ liệu Cây Tri Thức & Danh mục 43 Vật phẩm Science 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Đủ 6 Units · 43 Vật phẩm | 3 Nhánh Sống + 43 vật phẩm có link săn đồ 0 thẻ chết |
+| 5 | Hạ tầng | Động cơ Atlas v5.1 Pro + Modal 2 Tab (`🎁 Kho Báu` & `📊 Góc Bố Mẹ`) | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Sidebar kéo giãn + Top Bar `⭐/🎒` + Heatmap & Radar lỗ hổng |
+| 6 | Hạ tầng | Động cơ Trang Chương dùng chung v5.1 Pro | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | Tranh/SVG + Điểm nóng + Bóc tầng 3 lớp + 3 ⭐/bài + ghi nhận câu sai |
 | 7 | Hạ tầng | Quy tắc Fast-Path, Song ngữ & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | Chuẩn `sgk-to-web` v4.3 & 9 Luật Thép |
 | 8 | Thiết kế 5 Tầng | Bản đồ Bóc tách Tri thức Science 6 (5 Tầng + 30 `lessonsIndex`) | [00-mo-dau/CURRICULUM-MAP.md](00-mo-dau/CURRICULUM-MAP.md) | ✅ Hoàn tất | Cục bộ (chặn bởi `.gitignore`), phục vụ dựng web |
 | 9 | 📘 Part 1 (Biology) | Unit 5A · Keeping healthy (Pilot v5.0: 5 tranh Text-Free + Điểm nóng + 7 Vật phẩm) | [p1-unit-01-keeping-healthy.html](p1-unit-01-keeping-healthy.html) | ✅ Chuẩn v5.0 Pilot | `267` dòng · data tại [p1-u01-data.js](assets/data/p1-u01-data.js) + 5 ảnh `assets/img/u5a-*.jpg` |

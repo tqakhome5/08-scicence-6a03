@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css?v=5.1" />
 </head>
 <body class="khtn-page" data-subject="on-thi">
   <header class="khtn-header">
@@ -268,10 +268,10 @@
     </section>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
-  <script src="assets/data/exam-arena-data.js"></script>
+  <script src="assets/common.js?v=5.1"></script>
+  <script src="assets/atlas-data.js?v=5.1"></script>
+  <script src="assets/atlas-nav.js?v=5.1"></script>
+  <script src="assets/data/exam-arena-data.js?v=5.1"></script>
   <script>
     (function () {
       'use strict';
@@ -1228,14 +1228,47 @@
         var correctCount = 0;
         var wrongList = [];
         mock.questions.forEach(function (q) {
-          if (mock.answers[q.id] === q.ans) correctCount += 1;
+          var isRight = mock.answers[q.id] === q.ans;
+          if (isRight) correctCount += 1;
           else wrongList.push(q);
+          if (mock.answers[q.id] !== undefined && window.RewardEngine && window.RewardEngine.recordAnswer) {
+            window.RewardEngine.recordAnswer({
+              key: 'arena-mock:' + q.id,
+              unitCode: q.unit || 'Tổng ôn',
+              lessonTitle: 'Thi thử 20 câu · ' + (q.unit || q.id),
+              href: 'science-tong-quan-on-thi.html#thi-thu',
+              question: String(q.q || '').replace(/<[^>]+>/g, ' '),
+              explanation: String(q.exp || '').replace(/<[^>]+>/g, ' '),
+              isCorrect: isRight
+            });
+          }
         });
 
         var score10 = Math.round((correctCount / total) * 100) / 10;
         if (!mock.isRetryWrong && window.SubjectProgress) {
           if (window.SubjectProgress.saveExamScore) window.SubjectProgress.saveExamScore('final', score10);
           if (window.SubjectProgress.markNodeVisited) window.SubjectProgress.markNodeVisited('exam-mock');
+          if (window.RewardEngine) {
+            if (score10 >= 7) {
+              window.RewardEngine.awardStep({
+                key: 'arena:mock-exam',
+                stars: score10 >= 9 ? 5 : 3,
+                xp: score10 >= 9 ? 50 : 30,
+                label: 'Hoàn thành Thi thử Đấu trường (' + score10 + '/10)!',
+                chime: 'quiz',
+                silent: score10 >= 9
+              });
+            }
+            if (score10 >= 9) {
+              window.RewardEngine.unlockItem({
+                id: 'sci-crown',
+                icon: '👑',
+                name: 'Vương Miện Khoa Học 6A03',
+                rarity: 'epic',
+                desc: 'Chinh phục Đấu trường Tổng ôn Science 6 (≥ 9 điểm Thi thử)!'
+              });
+            }
+          }
           refreshAtlasSafe();
           renderRankCard();
         }

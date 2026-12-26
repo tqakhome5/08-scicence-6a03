@@ -21,7 +21,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css?v=5.1" />
   <style>
     .home-unit-card {
       transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
@@ -134,7 +134,7 @@
     <section class="space-y-4" aria-label="Tổng quan tiến độ học tập Science 6">
       <div class="space-y-1.5">
         <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Science 6 Song ngữ — Khám Phá Thế Giới Khoa Học</h1>
-        <p class="text-base khtn-muted khtn-prose">Chào Khải và lớp 6A03! Xem tranh dễ hiểu, làm thí nghiệm ảo, gom sao ngay từng bài và săn đủ bộ 12 vật phẩm trong Kho Báu 6A03 nhé.</p>
+        <p class="text-base khtn-muted khtn-prose">Chào Khải và lớp 6A03! Xem tranh dễ hiểu, làm thí nghiệm ảo, gom sao ngay từng bài và săn đủ bộ 43 vật phẩm trong Kho Báu 6A03 nhé.</p>
       </div>
 
       <div class="khtn-surface overflow-hidden" style="border-top: 3px solid var(--sci-part1);">
@@ -145,7 +145,7 @@
           </div>
           <div class="space-y-1">
             <div class="text-sm font-semibold khtn-muted">🎒 Vật phẩm đã săn</div>
-            <div id="homeVaultItems" class="text-xl sm:text-2xl font-extrabold khtn-nums" style="color: var(--sci-part1);">0 / 12</div>
+            <div id="homeVaultItems" class="text-xl sm:text-2xl font-extrabold khtn-nums" style="color: var(--sci-part1);">0 / 43</div>
           </div>
           <div class="space-y-1">
             <div class="text-sm font-semibold khtn-muted">✅ Bài đã chốt xong</div>
@@ -173,7 +173,10 @@
           </a>
           <div class="flex flex-wrap gap-2 shrink-0">
             <button id="homeOpenVaultBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">
-              <span aria-hidden="true">🎒</span><span>Mở Kho Báu</span>
+              <span aria-hidden="true">🎒</span><span>Kho Báu</span>
+            </button>
+            <button id="homeOpenParentBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">
+              <span aria-hidden="true">📊</span><span>Góc Bố Mẹ</span>
             </button>
             <button id="homeOpenPickerBtn" type="button" class="khtn-cta min-h-[44px] text-sm font-bold">
               <span aria-hidden="true">⚡</span><span>Chọn nhanh 30 Bài</span>
@@ -326,7 +329,7 @@
               <img src="assets/img/unit-5b-lifecycles.jpg" alt="Minh họa hoa thụ phấn, hạt bay theo gió và cây nảy mầm Unit 5B" loading="lazy" width="800" height="450" />
               <div class="sci-thumb-overlay-bar">
                 <span id="unitPill-p1-u02" class="sci-star-pill khtn-nums">⭐ 0 sao</span>
-                <span class="sci-item-pill">🌱 Hạt mầm</span>
+                <span class="sci-item-pill">🌱 7 vật phẩm</span>
               </div>
             </a>
             <div class="space-y-1.5">
@@ -351,7 +354,7 @@
               <img src="assets/img/unit-5c-gases.jpg" alt="Minh họa bóng bay khí heli, xy-lanh nén khí và bọt khí Unit 5C" loading="lazy" width="800" height="450" />
               <div class="sci-thumb-overlay-bar">
                 <span id="unitPill-p1-u03" class="sci-star-pill khtn-nums">⭐ 0 sao</span>
-                <span class="sci-item-pill">🎈 Cân khí</span>
+                <span class="sci-item-pill">🎈 7 vật phẩm</span>
               </div>
             </a>
             <div class="space-y-1.5">
@@ -389,7 +392,7 @@
               <img src="assets/img/unit-5d-states.jpg" alt="Minh họa vòng tuần hoàn nước, bay hơi, mây mưa và đá tan Unit 5D" loading="lazy" width="800" height="450" />
               <div class="sci-thumb-overlay-bar">
                 <span id="unitPill-p2-u01" class="sci-star-pill khtn-nums">⭐ 0 sao</span>
-                <span class="sci-item-pill">💧 Vòng nước</span>
+                <span class="sci-item-pill">💧 7 vật phẩm</span>
               </div>
             </a>
             <div class="space-y-1.5">
@@ -414,7 +417,7 @@
               <img src="assets/img/unit-5e-space.jpg" alt="Minh họa Mặt Trời, Trái Đất ngày đêm và quỹ đạo Mặt Trăng Unit 5E" loading="lazy" width="800" height="450" />
               <div class="sci-thumb-overlay-bar">
                 <span id="unitPill-p2-u02" class="sci-star-pill khtn-nums">⭐ 0 sao</span>
-                <span class="sci-item-pill">🔭 Kính thiên văn</span>
+                <span class="sci-item-pill">🔭 7 vật phẩm</span>
               </div>
             </a>
             <div class="space-y-1.5">
@@ -439,7 +442,7 @@
               <img src="assets/img/unit-5f-sounds.jpg" alt="Minh họa đàn guitar phát sóng âm và 5 chai nước tạo nhạc Unit 5F" loading="lazy" width="800" height="450" />
               <div class="sci-thumb-overlay-bar">
                 <span id="unitPill-p2-u03" class="sci-star-pill khtn-nums">⭐ 0 sao</span>
-                <span class="sci-item-pill">🎸 Siêu âm</span>
+                <span class="sci-item-pill">🎸 7 vật phẩm</span>
               </div>
             </a>
             <div class="space-y-1.5">
@@ -489,9 +492,9 @@
     </section>
   </main>
 
-  <script src="assets/common.js"></script>
-  <script src="assets/atlas-data.js"></script>
-  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/common.js?v=5.1"></script>
+  <script src="assets/atlas-data.js?v=5.1"></script>
+  <script src="assets/atlas-nav.js?v=5.1"></script>
   <script>
     (function () {
       'use strict';
@@ -544,7 +547,7 @@
 
         var vaultSubStars = RE ? RE.getSubjectStars('science-6') : 0;
         var shownStars = Math.max(totalStars, vaultSubStars);
-        var itemStat = RE ? RE.getSubjectItemsCount('science-6') : { unlocked: 0, total: 12 };
+        var itemStat = RE ? RE.getSubjectItemsCount('science-6') : { unlocked: 0, total: 43 };
 
         var bestExam = api.getBestScore ? api.getBestScore('final') : null;
         if (!bestExam && all.exams && all.exams.hk1) {
@@ -571,7 +574,7 @@
         var elArenaBest = document.getElementById('homeArenaBest');
 
         if (elStars) elStars.textContent = shownStars + ' sao';
-        if (elVaultItems) elVaultItems.textContent = itemStat.unlocked + ' / ' + (itemStat.total || 12);
+        if (elVaultItems) elVaultItems.textContent = itemStat.unlocked + ' / ' + (itemStat.total || 43);
         if (elDone) elDone.textContent = totalLessonsDone + ' / 30';
         if (elPct) elPct.textContent = masteryPct + '%';
         if (elBar) elBar.style.width = masteryPct + '%';
@@ -614,7 +617,13 @@
         var vaultBtn = document.getElementById('homeOpenVaultBtn');
         if (vaultBtn) {
           vaultBtn.addEventListener('click', function () {
-            if (window.SubjectAtlas && window.SubjectAtlas.openVault) window.SubjectAtlas.openVault();
+            if (window.SubjectAtlas && window.SubjectAtlas.openVault) window.SubjectAtlas.openVault('vault');
+          });
+        }
+        var parentBtn = document.getElementById('homeOpenParentBtn');
+        if (parentBtn) {
+          parentBtn.addEventListener('click', function () {
+            if (window.SubjectAtlas && window.SubjectAtlas.openVault) window.SubjectAtlas.openVault('parent');
           });
         }
       }
