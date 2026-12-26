@@ -201,6 +201,8 @@
       num: 'Lesson 2',
       name: '5Bb: Investigating germination & Growing from seed (Sự nảy mầm)',
       pages: 'tr. 20–21',
+      thumbImg: 'assets/img/u5b-l2-germination.jpg',
+      heroImg: 'assets/img/u5b-l2-germination.jpg',
       teaser: 'Hạt đậu vùi sâu dưới đất tối om có nảy mầm được không Khải? Kiểm tra 2 điều kiện vàng của sự nảy mầm ngay!',
       core: '<span class="sci-term">Germination</span> (sự nảy mầm) là khi hạt bắt đầu mọc rễ và chồi non. Hạt <strong>CHỈ cần</strong> <span class="sci-term">water</span> (nước) và <span class="sci-term">warmth</span> (độ ấm) để nảy mầm — <strong>KHÔNG cần</strong> <span class="sci-term">light</span> (ánh sáng) hay <span class="sci-term">soil</span> (đất)!',
       example: 'Hạt trong gói giống khô không nảy mầm vì thiếu <strong>water</strong>; hạt sồi (<span class="sci-term">acorns</span>) mùa đông không nảy mầm vì thiếu <strong>warmth</strong>; hạt đậu vùi sâu dưới đất tối vẫn nảy mầm bình thường.',
@@ -213,32 +215,32 @@
       ttsEn: 'Germination is when a seed starts to grow. To test one factor fairly, keep all other factors the same and use many seeds. Seeds need water and warmth to germinate, but they do not need light or soil.',
       hotspots: [
         {
-          x: 27,
-          y: 50,
-          label: 'Water · Điều kiện bắt buộc #1',
-          text: 'Hạt trong gói giống ở cửa hàng bị giữ khô nên không mọc. Chỉ cần thêm <span class="sci-term">water</span> là hạt bắt đầu thức dậy.',
-          ttsEn: 'Seeds must have water to germinate. Dry seeds inside a packet will not start growing.'
+          x: 23,
+          y: 58,
+          label: 'Water + Warmth · Đủ 2 điều kiện vàng!',
+          text: 'Hũ bông ẩm đặt chỗ ấm: có đủ <span class="sci-term">water</span> và <span class="sci-term">warmth</span> nên hạt lập tức nảy mầm mọc rễ trắng!',
+          ttsEn: 'Seeds need water and warmth to germinate. On damp cotton wool in a warm place, roots and shoots sprout quickly.'
         },
         {
-          x: 27,
-          y: 76,
-          label: 'Warmth · Điều kiện bắt buộc #2',
-          text: 'Hạt sồi ngủ yên qua mùa đông lạnh vì thiếu <span class="sci-term">warmth</span>. Đợi trời ấm lên vào mùa xuân, mầm mới nhú ra.',
-          ttsEn: 'Seeds also need warmth to germinate. In winter it is too cold for oak acorns to germinate.'
+          x: 50,
+          y: 60,
+          label: 'Dry · Thiếu Water (Hạt ngủ yên)',
+          text: 'Hũ bông khô giống gói hạt ở cửa hàng: thiếu <span class="sci-term">water</span> nên hạt ngủ yên không nảy mầm.',
+          ttsEn: 'Without water, dry seeds inside a packet will not germinate.'
         },
         {
-          x: 73,
-          y: 50,
-          label: 'Light · CHƯA cần khi nảy mầm!',
-          text: 'Bẫy hay sai nhất bài: hạt chưa có lá nên không cần <span class="sci-term">light</span>. Hạt đậu Z vùi trong đất tối vẫn nảy mầm tốt.',
-          ttsEn: 'Seeds do not need light to germinate. A pea buried in dark damp soil will still germinate.'
+          x: 77,
+          y: 60,
+          label: 'Too Cold · Thiếu Warmth (Băng giá)',
+          text: 'Hũ đặt chỗ lạnh băng như mùa đông: thiếu <span class="sci-term">warmth</span> nên hạt sồi ngủ yên chờ xuân ấm.',
+          ttsEn: 'In freezing winter temperatures, seeds lack warmth so they stay dormant until spring.'
         },
         {
-          x: 73,
-          y: 76,
-          label: 'Soil · CHƯA cần để nảy mầm',
-          text: 'Hạt cải cress đặt trên bông gòn ẩm trong tủ ấm vẫn nảy mầm khỏe mà không cần <span class="sci-term">soil</span> hay phân trộn.',
-          ttsEn: 'Seeds can germinate on damp cotton wool without any soil or compost.'
+          x: 23,
+          y: 26,
+          label: 'Light & Soil · CHƯA cần khi nảy mầm!',
+          text: 'Bẫy hay sai nhất bài: hạt chưa có lá nên chưa cần <span class="sci-term">light</span> hay <span class="sci-term">soil</span>. Hạt đậu Z vùi đất tối vẫn mọc!',
+          ttsEn: 'Seeds do not need light or soil to germinate. A pea buried in dark damp soil will still germinate.'
         }
       ],
       quickPoints: [
@@ -363,6 +365,8 @@
       num: 'Lesson 3',
       name: '5Bc: Making seeds — Flower, Pollination & Fertilisation (Hoa, Thụ phấn & Thụ tinh)',
       pages: 'tr. 22–23',
+      thumbImg: 'assets/img/u5b-l3-flower-parts.jpg',
+      heroImg: 'assets/img/u5b-l3-flower-parts.jpg',
       teaser: 'Ong đậu xuống bông hoa là đã tạo thành hạt ngay chưa? Cùng Khải tách rạch ròi Thụ phấn và Thụ tinh nhé!',
       core: 'Khi cây non có lá gọi là <span class="sci-term">seedling</span> (lúc này cần thêm <span class="sci-term">light</span> và <span class="sci-term">nutrients</span>). Hoa có nhị đực (<span class="sci-term">stamen</span>) và nhụy cái (<span class="sci-term">carpel</span>): hạt phấn bay tới đầu nhụy là <span class="sci-term">pollination</span>, mọc ống phấn nối với noãn là <span class="sci-term">fertilisation</span>.',
       example: 'Hạt phấn hoa nhờ côn trùng (X) to, có <strong>gai (<span class="sci-term">spikes</span>)</strong> để bám lông ong; hạt phấn nhờ gió (Y) nhỏ mịn, nhẹ để bay xa và có thể gây dị ứng phấn hoa (<span class="sci-term">hay fever</span>).',
@@ -376,28 +380,28 @@
       hotspots: [
         {
           x: 50,
-          y: 37,
+          y: 24,
           label: 'Carpel · Stigma & Style',
           text: 'Đầu nhụy (<span class="sci-term">stigma</span>) đón hạt phấn đáp xuống, còn vòi nhụy (<span class="sci-term">style</span>) là đường ống dẫn ống phấn xuống bầu nhụy.',
           ttsEn: 'Pollen lands on the sticky stigma and grows a pollen tube down the style.'
         },
         {
           x: 50,
-          y: 68,
+          y: 62,
           label: 'Ovary & Ovum · Nơi thụ tinh',
           text: 'Trong bầu nhụy (<span class="sci-term">ovary</span>) có các noãn (<span class="sci-term">ovum</span>). Khi ống phấn mang nhân gặp noãn là <span class="sci-term">fertilisation</span> xảy ra.',
           ttsEn: 'Inside the ovary are ova. Fertilisation happens when part of the pollen joins with an ovum.'
         },
         {
-          x: 61,
-          y: 42,
-          label: 'Stamen · Anther & Filament',
-          text: 'Cơ quan đực (<span class="sci-term">stamen</span>) gồm bao phấn (<span class="sci-term">anther</span>) tạo hạt phấn và chỉ nhị nâng đỡ. Mẹo nhớ: StaMEN có chữ MEN!',
-          ttsEn: 'The stamen is the male organ made of the anther, which produces pollen grains, and the filament.'
+          x: 65,
+          y: 23,
+          label: 'Stamen · Anther & Bee Pollination',
+          text: 'Cơ quan đực (<span class="sci-term">stamen</span>) gồm bao phấn (<span class="sci-term">anther</span>) tạo hạt phấn bám vào lông ong. Mẹo nhớ: StaMEN có chữ MEN!',
+          ttsEn: 'The stamen is the male organ made of the anther, which produces pollen grains carried by bees, and the filament.'
         },
         {
-          x: 35,
-          y: 54,
+          x: 34,
+          y: 52,
           label: 'Petal & Sepal · Cánh & Đài',
           text: 'Cánh hoa (<span class="sci-term">petal</span>) sặc sỡ dụ ong bướm, còn lá đài xanh (<span class="sci-term">sepal</span>) làm áo giáp che chở nụ hoa trước khi nở.',
           ttsEn: 'Bright petals attract insects, while green sepals protect the flower bud before it opens.'
@@ -528,6 +532,8 @@
       num: 'Lesson 4',
       name: '5Bd: Plant life cycles & Seedless reproduction (Vòng đời thực vật & Sinh sản không hạt)',
       pages: 'tr. 24–25',
+      thumbImg: 'assets/img/u5b-l4-plant-cycle.jpg',
+      heroImg: 'assets/img/u5b-l4-plant-cycle.jpg',
       teaser: 'Bầu nhụy phình thành quả cam, còn dâu tây mọc cây con chẳng cần hạt! Khải xem bí mật vòng đời thực vật nhé!',
       core: 'Sau thụ tinh, <span class="sci-term">ovary</span> thành <strong>quả</strong> còn mỗi <span class="sci-term">fertilised ovum</span> thành <strong>hạt</strong> (số nhiều: <span class="sci-term">ova</span>). Vòng đời khép kín 6 bước lặp lại thành <span class="sci-term">life cycle</span>; ngoài ra nhiều cây sinh sản <strong>không cần hạt</strong> chỉ với 1 cây mẹ (nhanh hơn!).',
       example: 'Dâu tây tạo thân bò <span class="sci-term">runners</span>, dương xỉ <span class="sci-term">walking fern</span> mọc cây mới ở chóp lá chạm đất, khoai tây mọc từ củ ngầm (và làm vườn còn dùng củ hành <span class="sci-term">bulbs</span> hoặc giâm cành <span class="sci-term">cuttings</span>).',
@@ -540,32 +546,32 @@
       ttsEn: 'After fertilisation, the ovary grows into a fruit and each fertilised ovum turns into a seed. A plant life cycle repeats through seed, germination, growth, making flowers, pollination, and fertilisation. Plants like strawberries with runners, walking ferns, and potatoes can reproduce without seeds using only one parent.',
       hotspots: [
         {
-          x: 50,
-          y: 84,
-          label: 'Seed · Quả & Hạt từ hoa',
-          text: 'Sau thụ tinh, <span class="sci-term">ovary</span> phình lớn thành thịt quả, mỗi <span class="sci-term">fertilised ovum</span> biến thành một hạt nằm bên trong.',
-          ttsEn: 'After fertilisation, the ovary becomes the fruit and each fertilised ovum becomes a seed.'
+          x: 13,
+          y: 29,
+          label: 'Seed & Germination · Khởi đầu vòng đời',
+          text: 'Sau thụ tinh, <span class="sci-term">ovary</span> thành quả còn <span class="sci-term">fertilised ovum</span> thành hạt. Hạt gặp nước và ấm sẽ bắt đầu nảy mầm.',
+          ttsEn: 'After fertilisation, the ovary becomes the fruit and each fertilised ovum becomes a seed ready to germinate.'
         },
         {
-          x: 20,
-          y: 56,
-          label: 'Germination & Growth',
-          text: 'Hạt gặp nước và độ ấm sẽ nảy mầm, mọc lá thành cây non rồi lớn lên thành cây trưởng thành khỏe mạnh.',
-          ttsEn: 'Seeds germinate with water and warmth, then grow into seedlings and adult flowering plants.'
+          x: 37,
+          y: 68,
+          label: 'Growth → Flowers → Fertilisation',
+          text: 'Cây con lớn lên thành cây ra hoa, thụ phấn và thụ tinh để khép kín vòng đời 6 chặng lặp mãi.',
+          ttsEn: 'The seedling grows into a flowering plant, is pollinated and fertilised to complete the six-stage life cycle.'
         },
         {
-          x: 78,
-          y: 42,
-          label: 'Flowers & Pollination',
-          text: 'Cây trưởng thành trổ hoa, rồi gió hoặc côn trùng chuyển hạt phấn tới đầu nhụy để chuẩn bị tạo hạt mới.',
-          ttsEn: 'The adult plant makes flowers, and insects or wind carry pollen to the stigma in pollination.'
+          x: 75,
+          y: 34,
+          label: 'Strawberry Runners · Thân bò không hạt',
+          text: 'Dâu tây mọc thân bò <span class="sci-term">runners</span> chạy sát mặt đất sinh cây con mới — chỉ cần 1 cây mẹ nên cực nhanh!',
+          ttsEn: 'Strawberries grow horizontal runners that root into new plants using only one parent, which is quicker than making seeds.'
         },
         {
-          x: 78,
-          y: 70,
-          label: 'Fertilisation & Cây không hạt',
-          text: 'Thụ tinh khép kín vòng đời 6 chặng. Riêng dâu tây có <span class="sci-term">runners</span> và khoai tây mọc từ củ chỉ cần 1 cây mẹ nên cực nhanh.',
-          ttsEn: 'Fertilisation completes the six-stage life cycle. Plants like strawberries with runners can also reproduce quickly without seeds using one parent.'
+          x: 75,
+          y: 78,
+          label: 'Bulbs & Tubers · Củ ngầm nhân giống',
+          text: 'Củ hành (<span class="sci-term">bulbs</span>), củ khoai tây và giâm cành (<span class="sci-term">cuttings</span>) giúp cây sinh sản không hạt mà chẳng cần thụ phấn.',
+          ttsEn: 'Bulbs, potato tubers and cuttings let plants reproduce without seeds using only one parent.'
         }
       ],
       quickPoints: [
@@ -693,6 +699,8 @@
       num: 'Lesson 5',
       name: '5Be: Animal life cycles, Gestation & Extinction (Động vật, Mang thai & Tuyệt chủng)',
       pages: 'tr. 26–29',
+      thumbImg: 'assets/img/u5b-l5-animal-cycles.jpg',
+      heroImg: 'assets/img/u5b-l5-animal-cycles.jpg',
       teaser: 'Ngựa vằn mới sinh 45 phút đã chạy được, còn voi mang bầu tận 22 tháng! Cùng Khải soi bí mật vòng đời động vật.',
       core: 'Động vật trải qua các giai đoạn lớn lên rồi sinh sản. Thời gian mang thai/ấp nở là <span class="sci-term">gestation time</span> (ở người là <span class="sci-term">pregnancy</span>). Nếu không sinh sản hoặc bị săn bắn, mất rừng, loài sẽ tuyệt chủng (<span class="sci-term">extinct</span>).',
       example: 'Ngựa vằn đứng sau 6 phút, chạy sau 45 phút; sư tử con nhắm mắt 2 tuần; thời gian mang thai hà mã <strong>18 tháng = 2 × người (9 tháng)</strong>; voi châu Á lâu nhất <strong>22 tháng</strong>!',
@@ -705,32 +713,32 @@
       ttsEn: 'Humans grow through babyhood, childhood, adolescence, adulthood and old age. Gestation time is how long an animal takes to be ready to be born or hatch, from 19 days in a harvest mouse to 22 months in an Asian elephant. Hunting and habitat destruction cause extinction, which people try to stop through zoo breeding programmes and protecting habitats.',
       hotspots: [
         {
-          x: 36,
-          y: 27,
-          label: 'Harvest mouse · 19 ngày',
+          x: 28,
+          y: 36,
+          label: 'Asian Elephant · Kỷ lục 22 tháng!',
+          text: 'Thú càng to thường có <span class="sci-term">gestation time</span> càng dài: người 9 tháng, hà mã 18 tháng, còn voi châu Á giữ kỷ lục 22 tháng!',
+          ttsEn: 'Larger mammals usually have longer gestation times: humans take 9 months, hippos 18 months, and Asian elephants hold the record at 22 months.'
+        },
+        {
+          x: 28,
+          y: 74,
+          label: 'Harvest Mouse · Siêu nhanh 19 ngày',
           text: 'Chuột đồng nhỏ xíu nên <span class="sci-term">gestation time</span> chỉ 19 ngày, đạt tuổi sinh sản sau 45 ngày và sống khoảng 18 tháng.',
           ttsEn: 'A harvest mouse has a short gestation time of just 19 days and can reproduce at 45 days.'
         },
         {
-          x: 52,
-          y: 53,
-          label: 'Human · 9 tháng (Pregnancy)',
-          text: 'Ở người, thời gian mang thai gọi là <span class="sci-term">pregnancy</span> (9 tháng). Trẻ nhỏ được bố mẹ chăm sóc tận hơn 18 năm.',
-          ttsEn: 'Human gestation time is called pregnancy and lasts 9 months, followed by over 18 years of parental care.'
+          x: 74,
+          y: 28,
+          label: 'Egg → Larva → Adult · Vòng đời đẻ trứng',
+          text: 'Ngoài thú (<span class="sci-term">mammals</span>) sinh con, nhiều loài đẻ trứng rồi nở (<span class="sci-term">hatch</span>) và biến thái qua nhiều giai đoạn.',
+          ttsEn: 'While mammals grow young inside the mother, other animals lay eggs that hatch and grow through life stages.'
         },
         {
-          x: 64,
-          y: 66,
-          label: 'Zebra · 1 năm (12 tháng)',
-          text: 'Ngựa vằn con đứng lên sau 6 phút và chạy sau 45 phút để kịp trốn thú săn mồi như sư tử trên đồng cỏ.',
-          ttsEn: 'A zebra has a gestation time of one year, and its foal can run after just 45 minutes to escape predators.'
-        },
-        {
-          x: 76,
-          y: 80,
-          label: 'Hippo 18 tháng · Voi 22 tháng',
-          text: 'Hà mã mang thai 18 tháng, gấp đôi người. Voi châu Á giữ kỷ lục dài nhất trong bảng với 22 tháng!',
-          ttsEn: 'A hippopotamus has a gestation time of 18 months, twice a human, while an Asian elephant holds the record at 22 months.'
+          x: 74,
+          y: 72,
+          label: 'Conservation · Chống tuyệt chủng (Extinct)',
+          text: 'Săn bắn và phá rừng đẩy động vật quý tới nguy cơ <span class="sci-term">extinct</span>; ta bảo vệ bằng giữ rừng và nhân giống trong vườn thú.',
+          ttsEn: 'Hunting and habitat destruction threaten wildlife with extinction; zoo breeding programmes and protecting habitats help save species.'
         }
       ],
       quickPoints: [

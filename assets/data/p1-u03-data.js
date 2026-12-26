@@ -153,6 +153,8 @@
       num: 'Lesson 2',
       name: '5Cb: Air is real! (Mass & Evidence — Khối lượng không khí)',
       pages: 'tr. 32–33',
+      thumbImg: 'assets/img/u5c-l2-air-mass.jpg',
+      heroImg: 'assets/img/u5c-l2-air-mass.jpg',
       teaser: 'Một quả bóng bơm căng không khí có nặng hơn quả bóng xẹp không Khải? Đặt lên cân điện tử là biết ngay đáp án!',
       core: 'Không khí là vật chất nên có <strong>khối lượng (<span class="sci-term">mass</span>)</strong> đo bằng <strong>gam (<span class="sci-term">grams</span>)</strong> trên <strong>cái cân (<span class="sci-term">balance</span>)</strong>. Một số vật rắn như bọt biển (<span class="sci-term">sponge</span>) hoặc lọ bi có các khe hở chứa đầy không khí.',
       example: 'Bóng bãi biển của Ash trên cân điện tử tăng từ <strong>73.23 g</strong> (xẹp) lên <strong>74.13 g</strong> (bơm căng) → không khí bên trong nặng <strong>0.90 g</strong>! Biết 1 lít khí = <strong>1.22 g</strong>, còn 1 lít nước = <strong>1000 g</strong>.',
@@ -165,25 +167,25 @@
       ttsEn: 'Mass is the amount of material in an object, measured in grams using a balance. Ash weighed a flat beach ball at 73.23 grams and an inflated one at 74.13 grams, proving that air has mass. One litre of air has a mass of 1.22 grams, while one litre of water has a mass of 1000 grams.',
       hotspots: [
         {
-          x: 26,
-          y: 48,
+          x: 13,
+          y: 52,
           label: 'Deflated Ball · 73.23 g',
           text: 'Quả bóng bãi biển xẹp của Ash đặt lên cái cân (<span class="sci-term">balance</span>) cho khối lượng ban đầu là <strong>73.23 g</strong>.',
           ttsEn: 'On a balance, Ash measured the deflated beach ball with a mass of 73.23 grams.'
         },
         {
-          x: 74,
-          y: 33,
-          label: 'Inflated Ball · Đầy không khí',
-          text: 'Không khí tràn đầy bên trong làm quả bóng căng tròn, chứng tỏ không khí chiếm không gian giống mọi vật chất khác.',
-          ttsEn: 'Air fills the inside of the inflated beach ball, taking up space as real matter.'
+          x: 38,
+          y: 58,
+          label: 'Inflated Ball · 74.13 g (+0.90 g)',
+          text: 'Bóng bơm đầy không khí trĩu nặng xuống (<strong>74.13 g</strong>, nặng thêm <strong>0.90 g</strong>) — chứng minh <span class="sci-term">air</span> có <span class="sci-term">mass</span> thật!',
+          ttsEn: 'The inflated ball tilts down at 74.13 grams, proving the air inside has a mass of 0.90 grams.'
         },
         {
           x: 74,
           y: 66,
-          label: 'Balance · 74.13 g (+0.90 g)',
-          text: 'Số cân nhảy lên <strong>74.13 g</strong>, nặng thêm <strong>0.90 g</strong> chính là <span class="sci-term">mass</span> của lượng không khí bơm vào!',
-          ttsEn: 'The inflated ball weighs 74.13 grams, showing the air inside has a mass of 0.90 grams.'
+          label: 'Sponge Bubbles · Bọt biển giấu khí',
+          text: 'Bóp miếng bọt biển dưới nước thấy sủi đầy bọt khí (<span class="sci-term">bubbles</span>), chứng tỏ các lỗ rỗng bên trong chứa không khí.',
+          ttsEn: 'Squeezing a sponge under water releases air bubbles from the gaps inside the solid sponge.'
         }
       ],
       quickPoints: [
@@ -278,6 +280,8 @@
       num: 'Lesson 3',
       name: '5Cc: Air spaces, Different gases & Lighting (Đất xốp & Các chất khí)',
       pages: 'tr. 34–36',
+      thumbImg: 'assets/img/u5c-l3-air-spaces-gases.jpg',
+      heroImg: 'assets/img/u5c-l3-air-spaces-gases.jpg',
       teaser: 'Giun đất thở thế nào dưới đất, và sao đèn biển hiệu lại sáng đỏ xanh? Soi ngay bí mật hỗn hợp khí!',
       core: 'Đất có các khoảng trống chứa khí (<span class="sci-term">air spaces</span>) cho giun thở: đất cát (<span class="sci-term">sandy soil</span>) nhiều khe khí hơn đất sét (<span class="sci-term">clay soil</span>). Không khí là hỗn hợp nhiều chất khí có công dụng riêng: <span class="sci-term">nitrogen</span>, <span class="sci-term">oxygen</span>, <span class="sci-term">carbon dioxide</span>, <span class="sci-term">helium</span> và nhóm khí chiếu sáng <span class="sci-term">argon</span>, <span class="sci-term">neon</span>, <span class="sci-term">xenon</span>.',
       example: 'Đổ nước vào 2 cốc đất cát và đất sét bằng nhau → đất cát thấm nhiều nước và sủi nhiều bọt hơn. Trong chiếu sáng: <strong>argon</strong> bảo vệ dây tóc bóng đèn, <strong>neon</strong> phát sáng đỏ, <strong>xenon</strong> làm đèn pha ô tô siêu sáng.',
@@ -290,32 +294,32 @@
       ttsEn: 'Sandy soils have more air spaces than clay soils, which helps worms breathe. Air is a mixture of different gases: mostly nitrogen, oxygen for breathing, carbon dioxide in fizzy drinks, and helium in balloons. William Ramsay discovered neon, argon, krypton and xenon, which are now used in glowing signs, light bulbs and bright car headlights.',
       hotspots: [
         {
-          x: 26,
-          y: 35,
-          label: 'Nitrogen · Nhiều nhất không khí',
-          text: 'Bẫy hay gặp: <span class="sci-term">nitrogen</span> mới là chất khí chiếm phần lớn nhất trong không khí, chứ không phải oxy!',
-          ttsEn: 'Nitrogen is the gas that makes up most of the air around us.'
+          x: 24,
+          y: 66,
+          label: 'Soil Air Spaces · Khe khí trong đất',
+          text: 'Rót nước vào đất cát (<span class="sci-term">sandy soil</span>) thấy sủi nhiều bọt khí hơn đất sét vì đất cát có nhiều <span class="sci-term">air spaces</span> cho giun thở!',
+          ttsEn: 'Sandy soil has more air spaces than clay soil, releasing many bubbles when water is poured in.'
         },
         {
-          x: 26,
-          y: 57,
-          label: 'Oxygen · CO₂ · Helium',
-          text: '<span class="sci-term">Oxygen</span> giúp thở, <span class="sci-term">carbon dioxide</span> tạo bọt nước ngọt có ga, còn <span class="sci-term">helium</span> rất nhẹ giúp bóng bay bay lên.',
-          ttsEn: 'Oxygen is needed for breathing, carbon dioxide makes fizzy drinks, and light helium makes balloons float.'
-        },
-        {
-          x: 60,
-          y: 43,
+          x: 64,
+          y: 66,
           label: 'Neon & Argon · Biển hiệu & Bóng đèn',
-          text: 'Khí <span class="sci-term">neon</span> phát ánh sáng đỏ rực trong biển hiệu, còn <span class="sci-term">argon</span> nạp trong bóng đèn giúp bảo vệ dây tóc khỏi oxy.',
-          ttsEn: 'Neon gas glows bright red in signs, while argon inside light bulbs protects the glowing wire from oxygen.'
+          text: 'Khí <span class="sci-term">neon</span> phát ánh sáng đỏ rực trong biển hiệu, <span class="sci-term">argon</span> bảo vệ dây tóc bóng đèn, còn <span class="sci-term">xenon</span> làm đèn pha ô tô siêu sáng.',
+          ttsEn: 'Neon glows red in signs, argon protects light bulb wires, and xenon makes bright car headlights.'
         },
         {
-          x: 84,
-          y: 43,
-          label: 'Xenon · Đèn pha ô tô',
-          text: 'Khí hiếm <span class="sci-term">xenon</span> (đọc là zen-on) được dùng làm đèn pha ô tô chiếu cực sáng vào ban đêm.',
-          ttsEn: 'Xenon gas is used in bright car headlights.'
+          x: 75,
+          y: 24,
+          label: 'Helium · Bóng bay nổi lên',
+          text: '<span class="sci-term">Helium</span> là chất khí cực nhẹ giúp bóng bay bay lên cao (còn khí nhiều nhất trong không khí là <span class="sci-term">nitrogen</span>!).',
+          ttsEn: 'Light helium gas makes party balloons float, while nitrogen makes up most of the air.'
+        },
+        {
+          x: 88,
+          y: 68,
+          label: 'Carbon Dioxide · Nước ngọt có ga',
+          text: '<span class="sci-term">Carbon dioxide</span> hòa trong nước tạo bọt sủi cho nước ngọt có ga (do Joseph Priestley phát minh năm 1772).',
+          ttsEn: 'Carbon dioxide makes the bubbles in fizzy drinks.'
         }
       ],
       quickPoints: [
@@ -409,6 +413,8 @@
       num: 'Lesson 4',
       name: '5Cd: Evaporation, Smelly gases & Detecting gases (Bay hơi & Mùi khí)',
       pages: 'tr. 37–39',
+      thumbImg: 'assets/img/u5c-l4-diffusion-evap.jpg',
+      heroImg: 'assets/img/u5c-l4-diffusion-evap.jpg',
       teaser: 'Vì sao đứng cuối lớp vẫn ngửi thấy mùi nước hoa từ đầu lớp, và sao khí gas nấu ăn lại có mùi hăng?',
       core: '<strong>Sự bay hơi (<span class="sci-term">evaporation</span>)</strong> là quá trình chất lỏng chuyển thành chất khí (nước → <span class="sci-term">water vapour</span>). Chất khí có mùi tự lan tỏa khắp không gian (<span class="sci-term">spread out</span>). Khí nguy hiểm không màu không mùi như <span class="sci-term">carbon monoxide</span> và <span class="sci-term">natural gas</span> cần thiết bị phát hiện hoặc thêm mùi cảnh báo.',
       example: 'Ao nước ở Shropshire khô cạn mùa hè 1976 do bay hơi. Thầy Mr Hamilton xịt <span class="sci-term">aftershave</span>: thứ tự ngửi thấy mùi là <strong>Jody → Harry → Dina → Megan → Bill</strong>. Khí <strong>bromine</strong> màu nâu lan kín bình.',
@@ -421,32 +427,32 @@
       ttsEn: 'Evaporation happens when a liquid turns into a gas, such as liquid water turning into invisible water vapour. We smell liquids when they evaporate and the smelly gas spreads through the air, just like brown bromine gas filling a flask. Carbon monoxide is poisonous and natural gas can explode, so detectors are used and a smell is added to natural gas to warn of leaks.',
       hotspots: [
         {
-          x: 25,
-          y: 50,
-          label: 'Evaporation · Lỏng hóa Khí',
-          text: 'Nước lỏng chuyển thành hơi nước (<span class="sci-term">water vapour</span>) làm vũng nước khô cạn. Nhớ thí nghiệm Lucy: phải dùng 2 cốc cùng miệng mới công bằng!',
-          ttsEn: 'Evaporation is when a liquid turns into a gas, like liquid water turning into water vapour.'
+          x: 26,
+          y: 72,
+          label: 'Evaporation · Vũng nước bay hơi',
+          text: 'Nước lỏng chuyển thành hơi nước (<span class="sci-term">water vapour</span>) làm vũng nước khô cạn dưới ánh nắng.',
+          ttsEn: 'Evaporation is when liquid water turns into invisible water vapour under the sun.'
         },
         {
-          x: 76,
-          y: 48,
-          label: 'Jody ngửi đầu tiên',
-          text: 'Nước hoa bay hơi thành khí rồi lan dần trong không khí, nên Jody ngồi gần thầy Hamilton nhất ngửi thấy mùi đầu tiên.',
-          ttsEn: 'Jody smells the aftershave first because she sits closest to Mr Hamilton as the smelly gas starts spreading.'
+          x: 28,
+          y: 44,
+          label: 'Water Vapour · Hơi nước bay lên',
+          text: 'Lượng nước càng nhiều bay hơi càng lâu. Nhớ bẫy Lucy: thí nghiệm công bằng phải dùng 2 cốc cùng độ rộng miệng!',
+          ttsEn: 'Liquid water turns into water vapour gas and spreads into the air.'
         },
         {
-          x: 57,
-          y: 48,
-          label: 'Bill ngửi sau cùng',
-          text: 'Khí mất thời gian để lan tỏa (<span class="sci-term">spread</span>) tới cuối lớp nên Bill ngửi thấy sau cùng, hệt như khí bromine nâu lan dần kín bình.',
-          ttsEn: 'Bill sits furthest away so the spreading gas takes the longest time to reach him.'
+          x: 60,
+          y: 66,
+          label: 'Smelly Gases · Nước hoa bay hơi',
+          text: 'Chất lỏng thơm bay hơi thành khí có mùi rồi <span class="sci-term">spread out</span> lan tỏa khắp phòng (Jody ngửi đầu tiên, Bill ngửi sau cùng).',
+          ttsEn: 'Perfume evaporates into a smelly gas that spreads through the room.'
         },
         {
-          x: 50,
-          y: 84,
-          label: 'Cảnh báo CO & Natural Gas',
-          text: '<span class="sci-term">Carbon monoxide</span> là khí độc cần máy báo (xưa dùng chim hoàng yến); <span class="sci-term">natural gas</span> dễ nổ nên được thêm mùi phát hiện rò rỉ.',
-          ttsEn: 'Carbon monoxide is poisonous and detected by alarms, while a smell is added to explosive natural gas to warn of leaks.'
+          x: 82,
+          y: 46,
+          label: 'Detecting Gases · Cảnh báo CO & Gas',
+          text: '<span class="sci-term">Carbon monoxide</span> là khí độc cần máy báo; <span class="sci-term">natural gas</span> dễ nổ nên được thêm mùi hăng để phát hiện rò rỉ.',
+          ttsEn: 'Carbon monoxide needs alarms, while a smell is added to natural gas to warn of leaks.'
         }
       ],
       quickPoints: [
@@ -540,6 +546,8 @@
       num: 'Lesson 5',
       name: '5Ce: States matter (Squashing, Flowing & Shape — Nén, Chảy & Hình dạng)',
       pages: 'tr. 40–41',
+      thumbImg: 'assets/img/u5c-l5-squashing.jpg',
+      heroImg: 'assets/img/u5c-l5-squashing.jpg',
       teaser: 'Sao bình thợ lặn nhỏ gọn chứa đủ khí thở 1 giờ, còn tay máy xúc lại phải dùng chất lỏng thay vì khí?',
       core: 'Bảng 3 tiêu chí vàng phân biệt 3 thể vật chất: <strong>Nén được (<span class="sci-term">squashed</span>)</strong> chỉ có Gas; <strong>Chảy được (<span class="sci-term">flow</span>)</strong> &amp; <strong>Đổi hình theo vật chứa</strong> có cả Liquid và Gas; còn <strong>Solid</strong> không nén, không chảy và giữ nguyên hình dạng.',
       example: 'Bình khí thợ lặn (<span class="sci-term">diver’s tank</span>) nén được lượng không khí đủ thở 1 giờ; cánh tay máy xúc (<span class="sci-term">digger</span>) dùng chất lỏng không nén được; ống dẫn khí thiên nhiên uốn quanh góc cua nhờ khí dễ đổi hình dạng.',
@@ -552,25 +560,25 @@
       ttsEn: 'Each state of matter has a different set of properties. Gases can be squashed easily into a smaller volume, like air in a diver’s tank, whereas liquids and solids cannot be squashed. Both gases and liquids flow and take the shape of their containers, while solids keep a fixed shape and do not flow.',
       hotspots: [
         {
-          x: 84,
-          y: 51,
-          label: 'Chỉ Gas nén được (Squashed ✓)',
-          text: 'Chỉ <span class="sci-term">gases</span> mới nén nhỏ thể tích được dễ dàng như bình khí thợ lặn. Chất rắn và lỏng không thể bị nén lún.',
-          ttsEn: 'Only gases can be squashed into a smaller volume, such as air inside a diver tank.'
+          x: 25,
+          y: 56,
+          label: 'Solid · Không nén, không chảy (✗ ✗ ✗)',
+          text: 'Chất rắn giữ dáng cứng, không nén nhỏ và không chảy qua đường ống uốn cong được.',
+          ttsEn: 'Solids keep a fixed shape and cannot be squashed or flow through curved pipes.'
         },
         {
-          x: 70,
+          x: 50,
+          y: 56,
+          label: 'Liquid · Không nén, nhưng chảy (✗ ✓ ✓)',
+          text: 'Chất lỏng chảy và đổi hình theo vật chứa, nhưng <strong>không nén được</strong> nên dùng làm cánh tay thủy lực máy xúc cực khỏe!',
+          ttsEn: 'Liquids flow and take the shape of containers, but cannot be squashed, making them ideal for digger arms.'
+        },
+        {
+          x: 75,
           y: 68,
-          label: 'Liquid & Gas chảy được (Flow ✓)',
-          text: 'Cả lỏng và khí đều chảy dễ dàng: chất lỏng chảy theo sườn dốc và đáy bình, còn khí lan đi mọi hướng trong phòng.',
-          ttsEn: 'Both liquids and gases can flow, though liquids pour downwards while gases spread in all directions.'
-        },
-        {
-          x: 54,
-          y: 83,
-          label: 'Solid giữ dáng cứng (✗ ✗ ✗)',
-          text: 'Chất rắn không nén, không chảy và không uốn theo khúc cua đường ống. Ngược lại, chất lỏng không nén được giúp tay máy xúc nâng gầu mạnh.',
-          ttsEn: 'Solids keep a fixed shape and cannot flow or be squashed, whereas unsquashable liquids power digger arms.'
+          label: 'Gas · Chỉ Gas nén được (✓ ✓ ✓)',
+          text: 'Chỉ <span class="sci-term">gases</span> mới nén nhỏ thể tích dễ dàng (<span class="sci-term">squashed</span>) như bình khí thợ lặn, đồng thời chảy lan mọi hướng!',
+          ttsEn: 'Only gases can be squashed easily into a smaller volume, like air inside a diver tank.'
         }
       ],
       quickPoints: [

@@ -18,6 +18,8 @@
       num: 'Lesson 1',
       name: '5Da: Evaporation & Using evaporation (Bay hơi & Sơn khô)',
       pages: 'tr. 42–43',
+      thumbImg: 'assets/img/u5d-l1-evaporation-paint.jpg',
+      heroImg: 'assets/img/u5d-l1-evaporation-paint.jpg',
       teaser: 'Vũng nước sau mưa trốn đi đâu mất và vì sao sơn ướt tự khô lại? Cùng Khải khám phá phép màu bay hơi quanh nhà!',
       core: '<strong>Sự bay hơi (<span class="sci-term">evaporation</span>)</strong> là quá trình chất lỏng chuyển thành chất khí rồi hòa lẫn vào không khí. Nước khi ở thể khí gọi là <strong>hơi nước (<span class="sci-term">water vapour</span>)</strong> vô hình. Sơn là hỗn hợp chất lỏng + <strong>chất màu (<span class="sci-term">pigment</span>)</strong>, khô lại nhờ chất lỏng bay hơi.',
       example: 'Vũng nước sau mưa khô cạn, quần áo ướt khô trên dây phơi; một cái cây lớn có thể cho bay hơi hơn <strong>1000 lít nước/ngày</strong>! Khi dùng sơn bóng (<span class="sci-term">gloss paint</span>), phải <strong>mở cửa sổ</strong> để hơi dung môi độc hại thoát ra ngoài.',
@@ -31,31 +33,31 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Nước bay hơi thành hơi nước và sơn khô để lại lớp pigment"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="18" y="22" width="134" height="114" rx="10" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><text x="85" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Puddle → Vapour</text><ellipse cx="85" cy="114" rx="44" ry="11" fill="var(--sci-part1)" opacity="0.78"/><path d="M62 98 Q56 80 64 64" fill="none" stroke="var(--sci-part1)" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M85 96 Q79 76 87 58" fill="none" stroke="var(--sci-part1)" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M108 98 Q102 80 110 64" fill="none" stroke="var(--sci-part1)" stroke-width="2.4" stroke-dasharray="4 3"/><rect x="166" y="22" width="136" height="114" rx="10" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><text x="234" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">Paint = Liquid + Pigment</text><rect x="186" y="96" width="96" height="24" rx="6" fill="var(--sci-exam)" opacity="0.88"/><text x="234" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Dry Pigment Left</text><path d="M210 90 Q204 72 212 58" fill="none" stroke="var(--sci-lab)" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M256 90 Q250 72 258 58" fill="none" stroke="var(--sci-lab)" stroke-width="2.4" stroke-dasharray="4 3"/><text x="160" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">1 tree: &gt;1000 L/day · Open windows for gloss paint!</text></svg>',
       hotspots: [
         {
-          x: 26,
-          y: 65,
-          label: 'Vũng nước hóa khí (Water vapour)',
+          x: 25,
+          y: 76,
+          label: 'Vũng nước thu nhỏ (Puddle drying)',
           text: 'Nước trong vũng không biến mất đâu nhé! Nó bay hơi thành <span class="sci-term">water vapour</span> vô hình rồi hòa vào không khí.',
           ttsEn: 'Puddles dry up as liquid water evaporates into invisible water vapour and mixes with the air.'
         },
         {
-          x: 26,
-          y: 38,
-          label: 'Khí thơm lan tới mũi',
-          text: 'Nước hoa, cà phê và <span class="sci-term">aftershave</span> bay hơi rất nhanh thành khí bay vào không khí nên mũi mình ngửi thấy ngay.',
+          x: 25,
+          y: 48,
+          label: 'Hơi bay lên & Mùi thơm lan tới mũi',
+          text: 'Không chỉ nước mà nước hoa, cà phê và <span class="sci-term">aftershave</span> cũng bay hơi thành khí lan tới mũi nên ta ngửi thấy ngay.',
           ttsEn: 'Perfume, aftershave and coffee evaporate into gases that travel through the air to your nose.'
         },
         {
-          x: 73,
-          y: 62,
+          x: 74,
+          y: 58,
           label: 'Lớp chất màu khô (Pigment)',
-          text: 'Sơn gồm chất lỏng trộn với chất màu <span class="sci-term">pigment</span>. Khi chất lỏng bay đi hết, lớp màu khô bám chặt trên tường.',
+          text: 'Sơn gồm chất lỏng trộn với chất màu <span class="sci-term">pigment</span>. Khi chất lỏng bay đi hết, lớp màu khô bám chặt trên hàng rào.',
           ttsEn: 'Paint is a mixture of liquid and coloured pigment; when the liquid evaporates, dry pigment stays behind.'
         },
         {
-          x: 73,
-          y: 38,
-          label: 'An toàn với sơn bóng (Gloss paint)',
-          text: 'Sơn bóng dùng dung môi khác nước có mùi nồng. Hít nhiều sẽ có hại nên Khải nhớ mở cửa sổ cho hơi thoát ra.',
+          x: 75,
+          y: 24,
+          label: 'Hơi sơn bóng · Nhớ mở cửa sổ!',
+          text: 'Sơn bóng (<span class="sci-term">gloss paint</span>) dùng dung môi khác nước có mùi nồng. Hít nhiều có hại nên phải mở cửa sổ cho hơi thoát ra.',
           ttsEn: 'Gloss paint uses a non-water liquid whose vapour can be harmful, so open windows to let it escape.'
         }
       ],
@@ -150,6 +152,8 @@
       num: 'Lesson 2',
       name: '5Db: Investigating evaporation & Dry it faster! (4 Yếu tố bay hơi)',
       pages: 'tr. 44–45',
+      thumbImg: 'assets/img/u5d-l2-dry-faster.jpg',
+      heroImg: 'assets/img/u5d-l2-dry-faster.jpg',
       teaser: 'Sáng mai đá bóng mà chiếc áo đấu vẫn còn ướt sũng! Khải cần mẹo khoa học gì để phơi khô áo nhanh nhất?',
       core: 'Nước bay hơi nhanh hơn nhờ <strong>3 yếu tố cốt lõi</strong>: nhiệt độ <strong>ấm (<span class="sci-term">warm</span>)</strong>, <strong>diện tích bề mặt lớn (<span class="sci-term">large area</span>)</strong> và có <strong>gió thổi bay hơi nước đi (<span class="sci-term">wind blows vapour away</span>)</strong>. Khi thử nghiệm phải lập <span class="sci-term">fair test</span> — chỉ đổi 1 yếu tố duy nhất!',
       example: 'Phơi quần áo <strong>trải phẳng</strong> (không gấp gọn) vào ngày nắng ấm có gió sẽ khô nhanh nhất. <strong>Máy sấy quần áo (<span class="sci-term">tumble dryer</span>)</strong> và <strong>máy sấy tóc (<span class="sci-term">hairdryer</span>)</strong> kết hợp cùng lúc 2 cơ chế: thổi <strong>khí ấm</strong> + <strong>đẩy hơi nước đi</strong>.',
@@ -163,32 +167,32 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="3 yếu tố tăng tốc độ bay hơi: ấm, diện tích rộng và gió"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="16" y="22" width="90" height="112" rx="10" fill="var(--sci-exam-soft)" stroke="var(--sci-exam)" stroke-width="1.5"/><circle cx="61" cy="60" r="16" fill="var(--sci-exam)"/><text x="61" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">1. Warm</text><text x="61" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Nhiệt độ cao</text><rect x="115" y="22" width="90" height="112" rx="10" fill="var(--sci-part2-soft)" stroke="var(--sci-part2)" stroke-width="1.5"/><rect x="131" y="44" width="58" height="36" rx="5" fill="var(--sci-part2)" opacity="0.82"/><text x="160" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">2. Big Area</text><text x="160" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Trải phẳng</text><rect x="214" y="22" width="90" height="112" rx="10" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><path d="M228 54 Q254 44 282 54 M228 68 Q254 58 282 68" fill="none" stroke="var(--sci-part1)" stroke-width="3" stroke-linecap="round"/><text x="259" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">3. Wind</text><text x="259" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Thổi bay hơi</text><text x="160" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Tumble dryer &amp; Hairdryer = Warm air + Blowing vapour away</text></svg>',
       hotspots: [
         {
-          x: 20,
-          y: 36,
-          label: '1. Nhiệt độ ấm (Warm)',
+          x: 32,
+          y: 17,
+          label: '1. Nhiệt độ ấm (Warm Sun)',
           text: 'Nước càng ấm thì bay hơi càng nhanh. Ngày nắng ấm lúc nào cũng giúp vũng nước và quần áo khô mau hơn trời lạnh.',
           ttsEn: 'Water evaporates faster when it is warm.'
         },
         {
-          x: 50,
-          y: 36,
+          x: 31,
+          y: 54,
           label: '2. Diện tích trải rộng (Big Area)',
-          text: 'Phơi đồ phải trải phẳng ra thay vì gấp gọn để nước có <span class="sci-term">large area</span> tiếp xúc với không khí.',
+          text: 'Áo vàng phơi trải phẳng có <span class="sci-term">large area</span> tiếp xúc với không khí nên khô nhanh gấp bội.',
           ttsEn: 'Spreading wet clothes flat creates a bigger surface area so water evaporates faster.'
         },
         {
-          x: 80,
-          y: 36,
-          label: '3. Gió thổi (Wind)',
-          text: 'Gió thổi <span class="sci-term">water vapour</span> ra xa mặt vải, dọn chỗ trống để thêm nước lỏng tiếp tục bay hơi.',
-          ttsEn: 'Wind blows the evaporated water vapour away so more liquid water can evaporate.'
+          x: 16,
+          y: 68,
+          label: '3. Gió & Máy sấy 2 trong 1 (Wind + Warm Air)',
+          text: 'Gió và máy sấy (<span class="sci-term">hairdryer</span> / <span class="sci-term">tumble dryer</span>) thổi khí ấm và đẩy <span class="sci-term">water vapour</span> ra xa mặt vải.',
+          ttsEn: 'Wind, hairdryers and tumble dryers blow warm air and carry water vapour away so more water can evaporate.'
         },
         {
-          x: 50,
-          y: 80,
-          label: 'Máy sấy 2 trong 1 (Tumble dryer)',
-          text: 'Cả <span class="sci-term">tumble dryer</span> lẫn máy sấy tóc đều làm khô siêu tốc nhờ kết hợp khí ấm và luồng gió thổi bay hơi nước.',
-          ttsEn: 'Tumble dryers and hairdryers dry quickly by blowing warm air and carrying water vapour away.'
+          x: 70,
+          y: 54,
+          label: '4. Gấp dày trong bóng râm (Khô rất chậm)',
+          text: 'Khăn xanh gấp nhiều lớp, đặt trong bóng mát không có gió nên diện tích tiếp xúc nhỏ và khô cực kỳ chậm!',
+          ttsEn: 'A thick folded towel in cool shady still air has a small exposed area and dries very slowly.'
         }
       ],
       quickPoints: [
@@ -281,6 +285,8 @@
       num: 'Lesson 3',
       name: '5Dc: Condensation (Ngưng tụ — Ấm nước, Lon lạnh & Vệt máy bay)',
       pages: 'tr. 46–47',
+      thumbImg: 'assets/img/u5d-l3-condensation.jpg',
+      heroImg: 'assets/img/u5d-l3-condensation.jpg',
       teaser: 'Lon Cola lấy từ tủ lạnh bỗng "đổ mồ hôi" ướt đẫm bên ngoài! Nước đó thấm từ trong lon ra hay từ đâu tới?',
       core: '<strong>Sự ngưng tụ (<span class="sci-term">condensation</span>)</strong> là quá trình chất khí lạnh đi và chuyển ngược lại thành chất lỏng. Hơi nước (<span class="sci-term">water vapour</span>) vốn vô hình; đám mây trắng ngoài vòi ấm (<em>steam</em>), hơi thở trời lạnh và vệt trắng sau máy bay (<strong><span class="sci-term">contrails</span></strong>) đều là <strong>các giọt nước lỏng li ti</strong> đã ngưng tụ!',
       example: 'Chỉ <strong>vòi nước lạnh</strong> trong phòng tắm đọng giọt nước (vòi nóng không có); giọt nước ngoài vỏ <strong>lon Cola lạnh</strong> hay cốc nước của <strong>Sally</strong> không thấm từ trong ra mà ngưng tụ từ hơi nước trong không khí!',
@@ -294,29 +300,29 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Ấm đun nước có khoảng trống hơi vô hình và đám mây giọt nước ngưng tụ cùng lon lạnh"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><rect x="18" y="22" width="160" height="114" rx="10" fill="var(--sci-lab-soft)" stroke="var(--sci-lab)" stroke-width="1.5"/><text x="98" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Kettle Spout (tr. 46)</text><path d="M36 118 L36 74 Q36 62 50 62 L86 62 L104 48 L112 56 L98 76 L98 118 Z" fill="var(--sci-part1)" opacity="0.82"/><text x="66" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Kettle</text><text x="116" y="46" font-size="10" font-weight="700" fill="var(--muted)">Gap (Gas)</text><circle cx="138" cy="64" r="11" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="1.6"/><circle cx="152" cy="58" r="13" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="1.6"/><circle cx="162" cy="70" r="10" fill="var(--surface)" stroke="var(--sci-lab)" stroke-width="1.6"/><text x="148" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-lab)">Tiny liquid</text><text x="148" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-lab)">drops!</text><rect x="190" y="22" width="112" height="114" rx="10" fill="var(--sci-part1-soft)" stroke="var(--sci-part1)" stroke-width="1.5"/><text x="246" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">Cold Can</text><rect x="224" y="54" width="44" height="66" rx="8" fill="#DC2626" opacity="0.85"/><text x="246" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">COLA</text><circle cx="220" cy="72" r="3.5" fill="var(--sci-part1)"/><circle cx="272" cy="82" r="3.5" fill="var(--sci-part1)"/><circle cx="220" cy="98" r="3.5" fill="var(--sci-part1)"/><circle cx="272" cy="104" r="3.5" fill="var(--sci-part1)"/><text x="160" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Contrails = Condensation trails (tiny liquid drops, NOT gas)</text></svg>',
       hotspots: [
         {
-          x: 35,
-          y: 30,
+          x: 19,
+          y: 47,
           label: 'Khoảng trong sát miệng vòi (Gas)',
           text: 'Chỗ trong suốt ngay đầu vòi ấm là <span class="sci-term">water vapour</span> nóng dạng khí nên mắt thường không nhìn thấy.',
           ttsEn: 'The clear gap right at the kettle spout is invisible hot water vapour gas.'
         },
         {
-          x: 48,
-          y: 50,
-          label: 'Đám mây trắng "Steam" (Tiny drops)',
-          text: 'Ra gặp không khí lạnh hơn, hơi nước ngưng tụ ngay thành hàng triệu giọt nước lỏng li ti trắng xóa.',
-          ttsEn: 'When hot water vapour cools in the air, it condenses into tiny drops of liquid water.'
+          x: 23,
+          y: 34,
+          label: 'Gương lạnh đọng giọt & "Steam" (Tiny drops)',
+          text: 'Hơi nước nóng gặp gương lạnh hoặc không khí lạnh liền ngưng tụ thành hàng triệu giọt nước lỏng li ti.',
+          ttsEn: 'When hot water vapour cools on a cold mirror or in cool air, it condenses into tiny drops of liquid water.'
         },
         {
-          x: 77,
-          y: 48,
-          label: 'Lon Cola lạnh & Thí nghiệm Sally',
+          x: 50,
+          y: 50,
+          label: 'Lon nước lạnh & Thí nghiệm Sally',
           text: 'Giọt nước bám ngoài lon lạnh không hề thấm từ bên trong, mà ngưng tụ từ hơi nước sẵn có trong không khí quanh lon.',
           ttsEn: 'Water drops on a cold drink can condense from water vapour in the surrounding air.'
         },
         {
-          x: 50,
-          y: 82,
+          x: 82,
+          y: 46,
           label: 'Vệt máy bay (Contrails)',
           text: 'Hơi nước từ động cơ máy bay gặp khí lạnh trên cao tạo <span class="sci-term">contrails</span> gồm các giọt nước lỏng li ti, không phải khí vô hình.',
           ttsEn: 'Aeroplane contrails are condensation trails made of tiny condensed liquid water droplets.'
@@ -411,6 +417,8 @@
       num: 'Lesson 4',
       name: '5Dd: Changing state (Chuyển thể thuận nghịch · 0 °C · 20 °C · 100 °C)',
       pages: 'tr. 48–49',
+      thumbImg: 'assets/img/u5d-l4-heating-curve.jpg',
+      heroImg: 'assets/img/u5d-l4-heating-curve.jpg',
       teaser: 'Đun nước sôi ùng ục thêm 10 phút nữa thì nhiệt kế có vượt 100 °C không? Mở bí mật 2 bậc phẳng nhiệt độ!',
       core: 'Chuyển thể là quá trình <strong>thuận nghịch (<span class="sci-term">reversible</span>)</strong> bằng cách gia nhiệt (<span class="sci-term">heating</span>: melting, evaporating) hoặc làm lạnh (<span class="sci-term">cooling</span>: freezing, condensing). <strong>Điểm nóng chảy &amp; đông đặc của nước = 0 °C</strong>, <strong>nhiệt độ phòng ≈ 20 °C</strong>, <strong>điểm sôi = 100 °C</strong>. Nhiệt độ nước <strong>KHÔNG ĐỔI</strong> suốt lúc đang tan (0 °C) hoặc đang sôi (100 °C)!',
       example: 'Đặt cốc đá ngoài phòng: đá ấm dần lên 0 °C → <strong>nằm ngang tại 0 °C</strong> cho tới khi tan hết → nước ấm lên 20 °C rồi dừng lại. Đun nước sôi: nhiệt độ tăng tới 100 °C rồi <strong>nằm ngang vĩnh viễn tại 100 °C</strong> (không bao giờ vượt 100 °C làm nổ nhiệt kế!).',
@@ -424,31 +432,31 @@
       visualSvg: '<svg viewBox="0 0 320 180" class="w-full h-auto" role="img" aria-label="Đồ thị gia nhiệt nước có hai bậc phẳng tại 0 độ C và 100 độ C"><rect x="6" y="6" width="308" height="168" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/><line x1="42" y1="22" x2="42" y2="146" stroke="var(--ink)" stroke-width="1.8"/><line x1="42" y1="146" x2="302" y2="146" stroke="var(--ink)" stroke-width="1.8"/><text x="36" y="38" text-anchor="end" font-size="11" font-weight="800" fill="#DC2626">100°C</text><text x="36" y="100" text-anchor="end" font-size="11" font-weight="700" fill="var(--sci-part2)">20°C</text><text x="36" y="122" text-anchor="end" font-size="11" font-weight="800" fill="var(--sci-part1)">0°C</text><line x1="42" y1="34" x2="296" y2="34" stroke="#DC2626" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/><line x1="42" y1="118" x2="296" y2="118" stroke="var(--sci-part1)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/><polyline points="48,136 74,118 134,118 172,96 226,34 294,34" fill="none" stroke="var(--sci-lab)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="104" y="110" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part1)">Melting 0°C</text><text x="260" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">Boiling 100°C</text><text x="172" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">Flat plateaus: Temp stays constant while melting or boiling!</text></svg>',
       hotspots: [
         {
-          x: 33,
-          y: 66,
+          x: 20,
+          y: 60,
           label: 'Bậc phẳng 0 °C (Melting & Freezing)',
-          text: 'Cả điểm nóng chảy lẫn đông đặc của nước đều là 0 °C. Lúc đá đang tan, nhiệt dùng để đổi thể nên đồ thị nằm ngang.',
+          text: 'Cả điểm nóng chảy lẫn đông đặc của nước đều là 0 °C. Lúc đá đang tan, nhiệt dùng để đổi thể nên nhiệt kế đứng yên tại 0 °C.',
           ttsEn: 'Ice melts and water freezes at 0 degrees Celsius; temperature stays flat while ice is melting.'
         },
         {
-          x: 54,
-          y: 53,
-          label: 'Nhiệt độ phòng (~20 °C)',
-          text: 'Khi tan hết thành nước lỏng, nước ấm dần lên đến 20 °C bằng nhiệt độ phòng rồi dừng lại nếu không đun thêm.',
-          ttsEn: 'After melting, liquid water warms up to room temperature, around 20 degrees Celsius.'
+          x: 35,
+          y: 27,
+          label: 'Thuận nghịch (Heating ↔ Cooling)',
+          text: 'Mũi tên đỏ (gia nhiệt) làm tan chảy & bay hơi; mũi tên xanh (làm lạnh) làm ngưng tụ & đông đặc. Mọi chuyển thể đều <span class="sci-term">reversible</span>!',
+          ttsEn: 'Heating causes melting and evaporation; cooling reverses them by condensation and freezing.'
         },
         {
-          x: 64,
-          y: 37,
-          label: 'Bay hơi ở mọi nhiệt độ (Evaporation)',
-          text: 'Trên đoạn nước ấm dần này, <span class="sci-term">evaporation</span> vẫn diễn ra đều trên mặt thoáng ngay cả khi nước chưa sôi.',
-          ttsEn: 'Evaporation can happen at any temperature while water is a liquid.'
+          x: 50,
+          y: 60,
+          label: 'Nước lỏng & Nhiệt độ phòng (~20 °C)',
+          text: 'Khi tan hết thành nước lỏng, nước ấm dần lên đến ~20 °C bằng nhiệt độ phòng; <span class="sci-term">evaporation</span> diễn ra ở mọi nhiệt độ.',
+          ttsEn: 'After melting, liquid water warms up to room temperature around 20 degrees Celsius, and evaporation happens at any temperature.'
         },
         {
-          x: 80,
-          y: 22,
+          x: 81,
+          y: 52,
           label: 'Bậc phẳng 100 °C (Boiling point)',
-          text: 'Tại 100 °C nước sôi sục tạo bọt khí hơi nước ngay bên trong chất lỏng và nhiệt độ nước lỏng không bao giờ vượt 100 °C.',
+          text: 'Tại 100 °C nước sôi tạo bọt khí hơi nước ngay bên trong chất lỏng và nhiệt độ nước lỏng không bao giờ vượt 100 °C.',
           ttsEn: 'Water boils at 100 degrees Celsius with vapour bubbles inside the liquid, never rising above 100 degrees.'
         }
       ],
