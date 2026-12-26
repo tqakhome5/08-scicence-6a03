@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Unit 5A · Keeping healthy (Sống khỏe mạnh) — Science 6 (6A03)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="part-1">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 khtn-header-inner">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">❤️</span>
+        <span class="font-extrabold text-base truncate">Unit 5A · Keeping healthy</span>
+      </a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="hidden sm:inline-flex items-center px-3 min-h-[36px] rounded-xl text-sm font-bold khtn-nums" style="background: var(--page-accent-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn min-h-[44px] text-sm font-bold">🔗 Chia sẻ</button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn min-h-[44px] text-sm font-bold" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <div class="space-y-1.5">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Unit 5A · Keeping healthy (Sống khỏe mạnh)</h1>
+      <p class="text-base khtn-muted">Part 1 · Biology (SGK tr. 4–17) — Học sâu từ Nguyên lý gốc: Balanced diet, Tim mạch, Cơ đối kháng &amp; Phòng tránh chất độc hại.</p>
+    </div>
+
+    <section id="panel-ly-thuyet" class="space-y-6"><div id="chTheoryMount" class="space-y-6"></div></section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng thí nghiệm SVG tương tác Unit 5A">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-lab);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🧪 Lab SVG Tương tác — Tim mạch &amp; Cơ cánh tay</h2>
+            <p class="text-base khtn-muted">Bấm đổi chế độ và kéo/chạm điều khiển để quan sát ngay biến đổi của tim, mạch vành và cặp cơ đối kháng.</p>
+          </div>
+          <div class="khtn-seg-group" role="tablist" aria-label="Chọn chế độ phòng thí nghiệm">
+            <button id="labModeA" type="button" role="tab" aria-selected="true" class="khtn-seg-btn is-active text-sm">❤️ Heart Pump &amp; Bypass</button>
+            <button id="labModeB" type="button" role="tab" aria-selected="false" class="khtn-seg-btn text-sm">💪 Arm Muscles &amp; Recovery</button>
+          </div>
+        </div>
+
+        <div id="labPaneA" class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="heartLabSvg" viewBox="0 0 420 270" class="w-full h-auto" role="img" aria-label="Mô phỏng tim bơm máu và phẫu thuật bắc cầu mạch vành">
+              <rect x="6" y="6" width="408" height="258" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="210" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">HEART PUMP &amp; CORONARY ARTERY LAB</text>
+              <rect x="132" y="42" width="156" height="174" rx="24" fill="none" stroke="var(--muted)" stroke-dasharray="6 5" stroke-width="1.4"/>
+              <text x="210" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">Protected by Ribcage</text>
+              <path d="M24 134 L144 134" stroke="var(--sci-part1)" stroke-width="10" stroke-linecap="round" stroke-opacity="0.26"/>
+              <path d="M24 134 L144 134" stroke="var(--sci-part1)" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="146,134 132,126 132,142" fill="var(--sci-part1)"/>
+              <circle id="veinPulseDot" cx="44" cy="134" r="5" fill="var(--sci-part1)"/>
+              <text x="76" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--sci-part1)">VEIN (Blood IN)</text>
+              <text x="76" y="156" text-anchor="middle" font-size="10" fill="var(--muted)">fills heart</text>
+              <path d="M276 134 L396 134" stroke="var(--active-beacon)" stroke-width="10" stroke-linecap="round" stroke-opacity="0.26"/>
+              <path d="M276 134 L396 134" stroke="var(--active-beacon)" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="398,134 384,126 384,142" fill="var(--active-beacon)"/>
+              <circle id="arteryPulseDot" cx="296" cy="134" r="5.5" fill="var(--active-beacon)"/>
+              <text x="342" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--active-beacon)">ARTERY (OUT)</text>
+              <text x="342" y="156" text-anchor="middle" font-size="10" fill="var(--muted)">Food + Oxygen</text>
+              <g id="heartGroup" transform="translate(210 132) scale(1)">
+                <path d="M0 56 C-46 28 -60 -8 -42 -34 C-26 -54 -6 -44 0 -24 C6 -44 26 -54 42 -34 C60 -8 46 28 0 56 Z" fill="var(--active-beacon)" fill-opacity="0.22" stroke="var(--active-beacon)" stroke-width="2.6"/>
+                <path id="coronaryMain" d="M-24 -12 Q0 4 24 22" fill="none" stroke="var(--active-beacon)" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse id="coronaryPlaque" cx="0" cy="5" rx="13" ry="7" fill="var(--sci-exam)" stroke="var(--ink)" stroke-width="1.4" visibility="hidden"/>
+                <circle id="heartStarveZone" cx="24" cy="24" r="14" fill="var(--sci-exam)" fill-opacity="0.32" stroke="var(--sci-exam)" stroke-dasharray="3 2" visibility="hidden"/>
+                <path id="coronaryBypass" d="M-24 -12 C-34 26 -6 44 24 22" fill="none" stroke="var(--sci-lab)" stroke-width="4.5" stroke-dasharray="6 3" stroke-linecap="round" visibility="hidden"/>
+                <text x="0" y="-4" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">HEART</text>
+                <text id="heartBpmTag" x="0" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="var(--sci-part1)">75 bpm</text>
+              </g>
+              <text id="heartSvgCaption" x="210" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Healthy coronary artery: smooth blood flow feeds heart muscle</text>
+            </svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--sci-part1);">1. Mức vận động (Activity level)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-act="rest" class="toan-preset-btn is-active text-sm">🪑 Rest<br/>75 bpm</button>
+                <button type="button" data-act="jog" class="toan-preset-btn text-sm">🏃 Jogging<br/>110 bpm</button>
+                <button type="button" data-act="sprint" class="toan-preset-btn text-sm">⚡ Sprint<br/>145 bpm</button>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--sci-lab);">2. Động mạch vành (Coronary artery)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-cor="healthy" class="toan-preset-btn is-active text-sm">✅ Healthy</button>
+                <button type="button" data-cor="blocked" class="toan-preset-btn text-sm">⚠️ Blocked</button>
+                <button type="button" data-cor="bypass" class="toan-preset-btn text-sm">🩺 Bypass Vein</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="khtn-surface-soft p-2.5 rounded-xl border" style="border-color: var(--border);"><div class="text-sm khtn-muted font-semibold">Heart rate</div><div id="readoutBpm" class="text-lg font-extrabold khtn-nums" style="color: var(--sci-part1);">75 bpm</div></div>
+              <div class="khtn-surface-soft p-2.5 rounded-xl border" style="border-color: var(--border);"><div class="text-sm khtn-muted font-semibold">Blood flow</div><div id="readoutFlow" class="text-base font-extrabold" style="color: var(--ok);">Steady</div></div>
+              <div class="khtn-surface-soft p-2.5 rounded-xl border" style="border-color: var(--border);"><div class="text-sm khtn-muted font-semibold">O₂ to muscles</div><div id="readoutO2" class="text-base font-extrabold" style="color: var(--sci-lab);">Normal</div></div>
+            </div>
+            <div id="heartReadoutBox" class="khtn-lab-readout"><strong>💡 Chốt nhanh:</strong> Ở trạng thái nghỉ (Rest · 75 bpm), tim co bóp (contracts) đều đặn đẩy máu qua arteries và đón máu về qua veins.</div>
+          </div>
+        </div>
+
+        <div id="labPaneB" class="hidden khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="armLabSvg" viewBox="0 0 420 270" class="w-full h-auto" role="img" aria-label="Mô phỏng cặp cơ nhị đầu tam đầu cánh tay và đồ thị Anita Bethany">
+              <rect x="6" y="6" width="408" height="258" rx="14" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="110" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-part1)">ANTAGONISTIC ARM PAIR</text>
+              <circle cx="88" cy="46" r="9" fill="var(--surface-soft)" stroke="var(--muted)" stroke-width="2"/>
+              <line x1="88" y1="52" x2="88" y2="152" stroke="var(--muted)" stroke-width="10" stroke-linecap="round"/>
+              <path id="tricepsPath" d="M77 60 Q64 104 77 146" fill="var(--sci-part1)" fill-opacity="0.28" stroke="var(--sci-part1)" stroke-width="2.4"/>
+              <path id="bicepsPath" d="M99 62 Q122 102 102 142" fill="var(--active-beacon)" fill-opacity="0.34" stroke="var(--active-beacon)" stroke-width="2.4"/>
+              <line id="forearmBone" x1="88" y1="152" x2="168" y2="122" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+              <circle id="handFist" cx="174" cy="120" r="9.5" fill="var(--sci-lab)" fill-opacity="0.3" stroke="var(--sci-lab)" stroke-width="2"/>
+              <circle cx="88" cy="152" r="7" fill="var(--sci-exam)" stroke="var(--surface)" stroke-width="2"/>
+              <text id="bicepsSvgTag" x="150" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--active-beacon)">Biceps: CONTRACTS</text>
+              <text x="40" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--sci-part1)">Triceps</text>
+              <text id="tricepsSvgSub" x="40" y="122" text-anchor="middle" font-size="9.5" fill="var(--muted)">relaxes</text>
+              <text x="48" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sci-exam)">Joint (<tspan id="elbowDegSvg">70°</tspan>)</text>
+              <line x1="214" y1="22" x2="214" y2="248" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="312" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="var(--sci-lab)">PULSE RECOVERY GRAPH</text>
+              <line x1="242" y1="204" x2="394" y2="204" stroke="var(--muted)" stroke-width="1.5"/>
+              <line x1="242" y1="48" x2="242" y2="204" stroke="var(--muted)" stroke-width="1.5"/>
+              <text x="236" y="56" text-anchor="end" font-size="9.5" fill="var(--muted)">150</text><text x="236" y="116" text-anchor="end" font-size="9.5" fill="var(--muted)">120</text><text x="236" y="176" text-anchor="end" font-size="9.5" fill="var(--muted)">90</text>
+              <text x="248" y="220" text-anchor="middle" font-size="9.5" fill="var(--muted)">0m</text><text x="282" y="220" text-anchor="middle" font-size="9.5" fill="var(--muted)">2m</text><text x="316" y="220" text-anchor="middle" font-size="9.5" fill="var(--muted)">4m</text><text x="350" y="220" text-anchor="middle" font-size="9.5" fill="var(--muted)">6m</text><text x="384" y="220" text-anchor="middle" font-size="9.5" fill="var(--muted)">8m</text>
+              <g id="bethanyLine"><polyline points="248,62 282,122 316,160 350,180 384,180" fill="none" stroke="var(--active-beacon)" stroke-width="2.8"/><circle cx="248" cy="62" r="3.5" fill="var(--active-beacon)"/><circle cx="282" cy="122" r="3.5" fill="var(--active-beacon)"/><circle cx="316" cy="160" r="3.5" fill="var(--active-beacon)"/><circle cx="350" cy="180" r="3.5" fill="var(--active-beacon)"/><circle cx="384" cy="180" r="3.5" fill="var(--active-beacon)"/></g>
+              <g id="anitaLine"><polyline points="248,92 282,144 316,176 350,176 384,176" fill="none" stroke="var(--sci-part1)" stroke-width="2.8"/><circle cx="248" cy="92" r="3.5" fill="var(--sci-part1)"/><circle cx="282" cy="144" r="3.5" fill="var(--sci-part1)"/><circle cx="316" cy="176" r="3.5" fill="var(--sci-part1)"/><circle cx="350" cy="176" r="3.5" fill="var(--sci-part1)"/><circle cx="384" cy="176" r="3.5" fill="var(--sci-part1)"/></g>
+              <text x="316" y="46" text-anchor="middle" font-size="10" font-weight="800" fill="var(--active-beacon)">Bethany: 145→86 (6 min)</text>
+              <text x="316" y="242" text-anchor="middle" font-size="10" font-weight="800" fill="var(--sci-part1)">Anita: 130→88 (4 min)</text>
+            </svg>
+          </div>
+          <div class="khtn-lab-controls">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-sm font-extrabold">
+                <label for="elbowRange" style="color: var(--sci-part1);">1. Góc gập khớp khuỷu (Elbow flexion)</label>
+                <span id="elbowValText" class="khtn-nums" style="color: var(--sci-lab);">70°</span>
+              </div>
+              <input id="elbowRange" type="range" min="25" max="160" value="70" class="w-full min-h-[44px] cursor-pointer" />
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-deg="35" class="toan-preset-btn text-sm">💪 Gập 35°</button>
+                <button type="button" data-deg="90" class="toan-preset-btn text-sm">📐 Vuông 90°</button>
+                <button type="button" data-deg="155" class="toan-preset-btn text-sm">✋ Duỗi 155°</button>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold" style="color: var(--sci-lab);">2. So sánh hồi phục (SGK tr. 14)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-rec="both" class="toan-preset-btn is-active text-sm">📊 Cả 2 bạn</button>
+                <button type="button" data-rec="anita" class="toan-preset-btn text-sm">🔵 Anita (4m)</button>
+                <button type="button" data-rec="bethany" class="toan-preset-btn text-sm">🔴 Bethany (6m)</button>
+              </div>
+            </div>
+            <div id="armReadoutBox" class="khtn-lab-readout"><strong>💪 Cặp cơ đối kháng:</strong> Góc khuỷu <strong>70°</strong> — <strong>Biceps contracts</strong> còn <strong>Triceps relaxes</strong>.</div>
+            <div id="recoveryReadoutBox" class="khtn-surface-soft p-3.5 rounded-xl border text-base" style="border-color: var(--border);"><strong>📈 So sánh:</strong> <strong>Bethany</strong> tập nặng hơn (đỉnh <strong>145 bpm</strong>, mất <strong>6 phút</strong>) so với <strong>Anita</strong> (đỉnh <strong>130 bpm</strong>, mất <strong>4 phút</strong>).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-6"><div id="chEssayMount" class="space-y-6"></div></section>
+    <section id="panel-quiz" class="hidden space-y-6"><div id="chQuizMount" class="space-y-6"></div></section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/p1-u01-data.js"></script>
+  <script>
+    (function () {
+      var meta = (window.SCIENCE6_UNIT_META && window.SCIENCE6_UNIT_META['p1-u01']) || {};
+      var lessons = (window.SCIENCE6_CHAPTER_LESSONS && window.SCIENCE6_CHAPTER_LESSONS['p1-u01']) || [];
+      var ACT = meta.labActivity || { rest: { bpm: 75, ms: 800, flow: 'Steady', o2: 'Normal', vi: '' } };
+      var st = { act: 'rest', cor: 'healthy', deg: 70, rec: 'both', phase: 0, timer: null };
+      var $ = function (id) { return document.getElementById(id); };
+      function markLab() { if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('lab-p1-u01', true); }
+
+      function renderHeart() {
+        var a = ACT[st.act] || ACT.rest, blk = st.cor === 'blocked', byp = st.cor === 'bypass';
+        $('readoutBpm').textContent = a.bpm + ' bpm'; $('heartBpmTag').textContent = a.bpm + ' bpm';
+        $('coronaryPlaque').setAttribute('visibility', (blk || byp) ? 'visible' : 'hidden');
+        $('heartStarveZone').setAttribute('visibility', blk ? 'visible' : 'hidden');
+        $('coronaryBypass').setAttribute('visibility', byp ? 'visible' : 'hidden');
+        $('readoutFlow').textContent = blk ? 'Blocked!' : (byp ? 'Detoured OK' : a.flow);
+        $('readoutFlow').style.color = blk ? 'var(--active-beacon)' : (byp ? 'var(--sci-lab)' : 'var(--ok)');
+        $('readoutO2').textContent = blk ? 'Starved!' : a.o2;
+        $('readoutO2').style.color = blk ? 'var(--active-beacon)' : 'var(--sci-lab)';
+        $('heartSvgCaption').textContent = blk ? 'Blocked artery: fat starves heart muscle of O₂!'
+          : (byp ? 'Heart bypass: leg vein detours blood around blockage!' : 'Healthy coronary artery: smooth flow (' + a.bpm + ' bpm)');
+        $('heartReadoutBox').innerHTML = blk ? '<strong>⚠️ Tắc động mạch vành (Blocked):</strong> Mỡ chặn máu nuôi cơ tim → thiếu <em>food &amp; oxygen</em> dễ gây <em>heart disease</em>. Thử bấm <strong>🩺 Bypass Vein</strong>!'
+          : (byp ? '<strong>🩺 Phẫu thuật bắc cầu (Heart bypass):</strong> Bác sĩ ghép đoạn <strong>vein</strong> (từ chân) nối vòng qua chỗ tắc để máu nuôi lại cơ tim!' : '<strong>💡 Chốt nhanh:</strong> ' + a.vi);
+        if (st.timer) clearInterval(st.timer);
+        st.timer = setInterval(function () {
+          st.phase = (st.phase + 1) % 2;
+          $('heartGroup').setAttribute('transform', 'translate(210 132) scale(' + (st.phase ? 0.91 : 1.04) + ')');
+          $('veinPulseDot').setAttribute('cx', st.phase ? 112 : 44);
+          $('arteryPulseDot').setAttribute('cx', st.phase ? 368 : 296);
+        }, Math.round(a.ms / 2));
+      }
+
+      function renderArm() {
+        var d = st.deg, r = ((d - 90) * Math.PI) / 180, ex = 88 + Math.round(Math.cos(r) * 86), ey = 152 + Math.round(Math.sin(r) * 86);
+        $('forearmBone').setAttribute('x2', ex); $('forearmBone').setAttribute('y2', ey);
+        $('handFist').setAttribute('cx', ex + Math.round(Math.cos(r) * 7)); $('handFist').setAttribute('cy', ey + Math.round(Math.sin(r) * 7));
+        var f = (160 - d) / 135;
+        $('bicepsPath').setAttribute('d', 'M99 62 Q' + Math.round(106 + f * 24) + ' 102 102 142');
+        $('tricepsPath').setAttribute('d', 'M77 60 Q' + Math.round(72 - (1 - f) * 18) + ' 104 77 146');
+        $('elbowDegSvg').textContent = d + '°'; $('elbowValText').textContent = d + '°';
+        var bent = d <= 95;
+        $('bicepsSvgTag').textContent = bent ? 'Biceps: CONTRACTS' : 'Biceps: relaxes';
+        $('tricepsSvgSub').textContent = bent ? 'relaxes' : 'CONTRACTS';
+        $('armReadoutBox').innerHTML = bent
+          ? '<strong>💪 Gập tay (' + d + '°):</strong> <strong>Biceps contracts</strong> (co ngắn, phồng kéo cẳng tay lên) &amp; <strong>Triceps relaxes</strong> (giãn dài).'
+          : '<strong>✋ Duỗi tay (' + d + '°):</strong> <strong>Triceps contracts</strong> (kéo cẳng tay xuống) &amp; <strong>Biceps relaxes</strong>. Cơ chỉ kéo, không đẩy!';
+        $('anitaLine').setAttribute('opacity', st.rec === 'bethany' ? '0.2' : '1');
+        $('bethanyLine').setAttribute('opacity', st.rec === 'anita' ? '0.2' : '1');
+        $('recoveryReadoutBox').innerHTML = st.rec === 'anita'
+          ? '<strong>🔵 Anita (SGK tr. 14):</strong> 0m: <strong>130</strong> → 2m: <strong>104</strong> → 4m: <strong>88</strong> → 6m: <strong>88</strong> → 8m: <strong>88 bpm</strong> (hồi phục sau <strong>4 phút</strong>).'
+          : (st.rec === 'bethany' ? '<strong>🔴 Bethany (SGK tr. 14):</strong> 0m: <strong>145</strong> → 2m: <strong>115</strong> → 4m: <strong>96</strong> → 6m: <strong>86</strong> → 8m: <strong>86 bpm</strong> (mất <strong>6 phút</strong> → tập nặng hơn!).'
+            : '<strong>📈 So sánh cả 2:</strong> <strong>Bethany</strong> tập nặng hơn (đỉnh <strong>145 vs 130 bpm</strong>, hồi phục <strong>6 phút vs 4 phút</strong>).');
+      }
+
+      function initLab() {
+        var setMode = function (m) {
+          $('labModeA').classList.toggle('is-active', m === 'A'); $('labModeB').classList.toggle('is-active', m === 'B');
+          $('labModeA').setAttribute('aria-selected', m === 'A' ? 'true' : 'false'); $('labModeB').setAttribute('aria-selected', m === 'B' ? 'true' : 'false');
+          $('labPaneA').classList.toggle('hidden', m !== 'A'); $('labPaneB').classList.toggle('hidden', m !== 'B'); markLab();
+        };
+        $('labModeA').addEventListener('click', function () { setMode('A'); });
+        $('labModeB').addEventListener('click', function () { setMode('B'); });
+        document.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { st.act = b.getAttribute('data-act'); document.querySelectorAll('[data-act]').forEach(function (x) { x.classList.toggle('is-active', x === b); }); renderHeart(); markLab(); }); });
+        document.querySelectorAll('[data-cor]').forEach(function (b) { b.addEventListener('click', function () { st.cor = b.getAttribute('data-cor'); document.querySelectorAll('[data-cor]').forEach(function (x) { x.classList.toggle('is-active', x === b); }); renderHeart(); markLab(); }); });
+        $('elbowRange').addEventListener('input', function (e) { st.deg = parseInt(e.target.value, 10); renderArm(); markLab(); });
+        document.querySelectorAll('[data-deg]').forEach(function (b) { b.addEventListener('click', function () { st.deg = parseInt(b.getAttribute('data-deg'), 10); $('elbowRange').value = st.deg; renderArm(); markLab(); }); });
+        document.querySelectorAll('[data-rec]').forEach(function (b) { b.addEventListener('click', function () { st.rec = b.getAttribute('data-rec'); document.querySelectorAll('[data-rec]').forEach(function (x) { x.classList.toggle('is-active', x === b); }); renderArm(); markLab(); }); });
+        renderHeart(); renderArm();
+      }
+
+      window.ChapterEngine.init(Object.assign({ id: 'p1-u01', lessons: lessons, onLabInit: initLab, onLabShow: function () { renderHeart(); renderArm(); } }, meta));
+    })();
+  </script>
+</body>
+</html>

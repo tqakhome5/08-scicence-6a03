@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Unit 5F · Changing sounds (Âm thanh &amp; Dao động) — Science 6 Song ngữ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="part-2" data-part="part-2">
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link min-h-[44px]" aria-label="Về Bản đồ tổng Science 6">
+        <span>🏠</span><span class="hidden sm:inline">Science 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums px-2.5 py-1.5 rounded-lg border" style="border-color: var(--border); background: var(--surface-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="shareBtn" type="button" onclick="window.copyShareLink && window.copyShareLink('shareBtn')" class="khtn-icon-btn min-h-[44px]" aria-label="Sao chép liên kết bài học">🔗 <span class="hidden sm:inline">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn min-h-[44px]" aria-label="Đổi giao diện Sáng Tối"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <section class="space-y-1.5">
+      <div class="text-sm font-extrabold" style="color: var(--sci-part2);">📗 Part 2 · Physics · SGK tr. 66–77</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Unit 5F · Changing sounds (Âm thanh &amp; Dao động)</h1>
+      <p class="text-base khtn-muted">Nắm chắc <strong>Nguyên lý gốc</strong> về dao động tạo âm, tốc độ truyền âm qua rắn–lỏng–khí, cấu tạo 6 chặng tai người và quy luật <strong>Pitch vs Loudness</strong> qua phòng thí nghiệm SVG có âm thanh thật.</p>
+    </section>
+
+    <section id="panel-ly-thuyet" aria-label="Lý thuyết và Ôn nhanh 5 phút Unit 5F">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng thí nghiệm SVG Unit 5F">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-lab);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--sci-lab);">🧪 PHÒNG THÍ NGHIỆM SÓNG ÂM SVG &amp; WEB AUDIO · UNIT 5F</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Đàn Dây (Pitch vs Loudness) &amp; 5 Chai Nước / Tốc Độ Âm</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnAudioToggle" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold" aria-pressed="true">🔊 Âm thanh: Bật</button>
+            <div class="khtn-seg-group" role="tablist" aria-label="Chọn chế độ phòng thí nghiệm âm thanh">
+              <button id="btnLabModeA" type="button" class="khtn-seg-btn is-active" aria-pressed="true">🎸 Mode A: Đàn dây</button>
+              <button id="btnLabModeB" type="button" class="khtn-seg-btn" aria-pressed="false">🍾 Mode B: 5 Chai &amp; Tốc độ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE A: Virtual Guitar String (Pitch vs Loudness) -->
+        <div id="labWrapA" class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="labSvgA" viewBox="0 0 472 244" class="w-full h-auto" role="img" aria-label="Mô phỏng dây đàn guitar và sóng dao động Pitch với Loudness"></svg>
+            <div id="labReadoutA" class="khtn-lab-readout w-full">Kéo 3 thanh Pitch (Ngắn–Căng–Mảnh) và thanh Lực gảy rồi bấm Gảy dây nghe thử!</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="text-sm font-extrabold" style="color: var(--sci-part2);">1. Ba biến số đổi Pitch (Cao–Trầm)</div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-sm font-bold">
+                  <label for="labLenRange">Độ dài dây (String Length)</label>
+                  <span id="labLenVal" class="khtn-nums" style="color: var(--sci-part2);">70%</span>
+                </div>
+                <input id="labLenRange" type="range" min="35" max="100" value="70" class="w-full accent-emerald-600 min-h-[44px] cursor-pointer" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-sm font-bold">
+                  <label for="labTightRange">Độ căng dây (Tightness · Pegs)</label>
+                  <span id="labTightVal" class="khtn-nums" style="color: var(--sci-part2);">55%</span>
+                </div>
+                <input id="labTightRange" type="range" min="0" max="100" value="55" class="w-full accent-emerald-600 min-h-[44px] cursor-pointer" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-sm font-bold">
+                  <label for="labThickRange">Độ dày dây (Thickness: 1 Mảnh → 5 Dày)</label>
+                  <span id="labThickVal" class="khtn-nums" style="color: var(--sci-part2);">Mức 3 (Vừa)</span>
+                </div>
+                <input id="labThickRange" type="range" min="1" max="5" value="3" class="w-full accent-emerald-600 min-h-[44px] cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="text-sm font-extrabold" style="color: var(--sci-lab);">2. Biến số đổi Loudness (KHÔNG đổi Pitch!)</div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-sm font-bold">
+                  <label for="labForceRange">Lực gảy dây (Pluck Force)</label>
+                  <span id="labForceVal" class="khtn-nums" style="color: var(--sci-lab);">65%</span>
+                </div>
+                <input id="labForceRange" type="range" min="15" max="100" value="65" class="w-full accent-violet-600 min-h-[44px] cursor-pointer" />
+              </div>
+              <button id="btnPluckGuitar" type="button" class="khtn-cta w-full min-h-[44px] text-sm font-extrabold">🎸 Gảy dây nghe thử (Pluck String)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: 5 Water Bottles (Air Column) & Speed of Sound -->
+        <div id="labWrapB" class="hidden khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="labSvgB" viewBox="0 0 472 260" class="w-full h-auto" role="img" aria-label="Mô phỏng 5 chai nước kiểm tra Air Column và bảng tốc độ truyền âm"></svg>
+            <div id="labReadoutB" class="khtn-lab-readout w-full">Chạm vào từng chai trên hình hoặc bấm nút bên phải để nghe sự khác biệt giữa Thổi ngang miệng và Gõ thân chai!</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="text-sm font-extrabold" style="color: var(--sci-lab);">1. Chọn cách tạo âm (Giải mã Bẫy 5 Chai Nước!)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="btnActBlow" type="button" class="khtn-cta min-h-[44px] text-sm font-bold">💨 Thổi ngang miệng (Air column)</button>
+                <button id="btnActTap" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🥄 Gõ thân chai (Water + Glass)</button>
+              </div>
+              <div class="text-sm font-extrabold pt-1" style="color: var(--sci-part2);">2. Chọn chai (Ít nước → Gần đầy) để nghe thử</div>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" data-bottle-btn="0" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Chai 1</button>
+                <button type="button" data-bottle-btn="1" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Chai 2</button>
+                <button type="button" data-bottle-btn="2" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Chai 3</button>
+                <button type="button" data-bottle-btn="3" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Chai 4</button>
+                <button type="button" data-bottle-btn="4" class="khtn-cta min-h-[44px] text-sm font-bold">Chai 5</button>
+              </div>
+              <p id="labBottleNote" class="text-base leading-relaxed rounded-xl border p-3" style="border-color: var(--border); background: var(--surface);">Khi <strong>thổi ngang miệng</strong>, cột khí phía trên mặt nước rung: chai nhiều nước nhất (Chai 5) có <strong>air column ngắn nhất</strong> → <strong>pitch CAO nhất</strong>!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden" aria-label="Bẫy đề và Giải thích Khoa học Song ngữ Unit 5F">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden" aria-label="Thử thách 5 sao Unit 5F">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/p2-u03-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var meta = (window.SCIENCE6_UNIT_META && window.SCIENCE6_UNIT_META['p2-u03']) || {};
+      var lessons = (window.SCIENCE6_CHAPTER_LESSONS && window.SCIENCE6_CHAPTER_LESSONS['p2-u03']) || [];
+      var lab = window.SCIENCE6_U5F_LAB;
+      var s = { mode: 'A', audioOn: true, length: 70, tightness: 55, thickness: 3, force: 65, bottleIdx: 4, action: 'blow' };
+      var thickNames = ['', '1 (Rất mảnh)', '2 (Mảnh)', '3 (Vừa)', '4 (Dày)', '5 (Rất dày)'];
+      var $ = function (id) { return document.getElementById(id); };
+
+      function updateModeA(shouldPlay) {
+        if ($('labLenVal')) $('labLenVal').textContent = s.length + '%';
+        if ($('labTightVal')) $('labTightVal').textContent = s.tightness + '%';
+        if ($('labThickVal')) $('labThickVal').textContent = thickNames[s.thickness] || ('Mức ' + s.thickness);
+        if ($('labForceVal')) $('labForceVal').textContent = s.force + '%';
+        if (!lab) return;
+        var info = lab.calcGuitar(s);
+        lab.renderModeA($('labSvgA'), s);
+        if (shouldPlay) lab.playTone(info.hz, s.force, 'guitar', s.audioOn);
+        if ($('labReadoutA')) {
+          $('labReadoutA').innerHTML = '<strong>🎸 Kết quả sống:</strong> Pitch = <strong class="khtn-nums">' + info.hz + ' Hz (' + info.note + ' · ' + info.pitchBand + ')</strong> · Loudness = <strong class="khtn-nums">~' + info.db + ' dB (' + info.loudBand + ')</strong>. Thử kéo riêng thanh <em>Pluck Force</em>: sóng cao lên nhưng số vòng sóng (Pitch) giữ nguyên 100%!';
+        }
+      }
+
+      function updateModeB(shouldPlay) {
+        if (!lab) return;
+        var info = lab.calcBottle(s.bottleIdx, s.action);
+        lab.renderModeB($('labSvgB'), s);
+        if (shouldPlay) lab.playTone(info.hz, 75, s.action, s.audioOn);
+        if ($('btnActBlow')) $('btnActBlow').className = (s.action === 'blow' ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        if ($('btnActTap')) $('btnActTap').className = (s.action === 'tap' ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        document.querySelectorAll('[data-bottle-btn]').forEach(function (btn) {
+          var idx = parseInt(btn.getAttribute('data-bottle-btn'), 10);
+          btn.className = (idx === s.bottleIdx ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        });
+        if ($('labBottleNote')) {
+          $('labBottleNote').innerHTML = s.action === 'blow'
+            ? '<strong>💨 Bẫy kinh điển (Thổi ngang miệng):</strong> Phần rung là <strong>cột không khí (<span class="sci-term">air column</span>)</strong> phía trên nước. Nhiều nước hơn → cột khí <strong>NGẮN hơn</strong> → <strong>Pitch CAO hơn</strong>!'
+            : '<strong>🥄 So sánh ngược lại (Gõ thân chai):</strong> Khi gõ bằng thìa, <strong>thủy tinh và khối nước</strong> rung cùng nhau → càng nhiều nước càng nặng, rung chậm hơn → <strong>Pitch TRẦM hơn</strong>!';
+        }
+        if ($('labReadoutB')) {
+          $('labReadoutB').innerHTML = '<strong>🍾 Chai ' + (s.bottleIdx + 1) + ' (' + info.waterPct + '% nước · ' + info.airPct + '% air column):</strong> <strong class="khtn-nums">' + info.hz + ' Hz (' + info.note + ')</strong> — ' + info.rankText + '.';
+        }
+      }
+
+      function setMode(m) {
+        s.mode = m;
+        if ($('labWrapA')) $('labWrapA').classList.toggle('hidden', m !== 'A');
+        if ($('labWrapB')) $('labWrapB').classList.toggle('hidden', m !== 'B');
+        if ($('btnLabModeA')) { $('btnLabModeA').classList.toggle('is-active', m === 'A'); $('btnLabModeA').setAttribute('aria-pressed', m === 'A' ? 'true' : 'false'); }
+        if ($('btnLabModeB')) { $('btnLabModeB').classList.toggle('is-active', m === 'B'); $('btnLabModeB').setAttribute('aria-pressed', m === 'B' ? 'true' : 'false'); }
+        if (m === 'A') updateModeA(false); else updateModeB(false);
+      }
+
+      function initLab() {
+        if ($('btnAudioToggle')) {
+          $('btnAudioToggle').addEventListener('click', function () {
+            s.audioOn = !s.audioOn;
+            this.textContent = s.audioOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+            this.setAttribute('aria-pressed', s.audioOn ? 'true' : 'false');
+          });
+        }
+        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); });
+        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); });
+        if ($('labLenRange')) $('labLenRange').addEventListener('input', function () { s.length = parseInt(this.value, 10) || 70; updateModeA(false); });
+        if ($('labTightRange')) $('labTightRange').addEventListener('input', function () { s.tightness = parseInt(this.value, 10) || 55; updateModeA(false); });
+        if ($('labThickRange')) $('labThickRange').addEventListener('input', function () { s.thickness = parseInt(this.value, 10) || 3; updateModeA(false); });
+        if ($('labForceRange')) $('labForceRange').addEventListener('input', function () { s.force = parseInt(this.value, 10) || 65; updateModeA(false); });
+        if ($('btnPluckGuitar')) $('btnPluckGuitar').addEventListener('click', function () { updateModeA(true); });
+        if ($('btnActBlow')) $('btnActBlow').addEventListener('click', function () { s.action = 'blow'; updateModeB(true); });
+        if ($('btnActTap')) $('btnActTap').addEventListener('click', function () { s.action = 'tap'; updateModeB(true); });
+        document.querySelectorAll('[data-bottle-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            s.bottleIdx = parseInt(btn.getAttribute('data-bottle-btn'), 10) || 0;
+            updateModeB(true);
+          });
+        });
+        if ($('labSvgB')) {
+          $('labSvgB').addEventListener('click', function (ev) {
+            var g = ev.target && ev.target.closest ? ev.target.closest('[data-bottle-idx]') : null;
+            if (!g) return;
+            s.bottleIdx = parseInt(g.getAttribute('data-bottle-idx'), 10) || 0;
+            updateModeB(true);
+          });
+        }
+        updateModeA(false); updateModeB(false);
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('p2-u03-lab-ready', true);
+      }
+
+      if (window.ChapterEngine) {
+        window.ChapterEngine.init(Object.assign({ id: 'p2-u03', lessons: lessons, onLabInit: initLab, onLabShow: function () { if (s.mode === 'A') updateModeA(false); else updateModeB(false); } }, meta));
+      }
+    })();
+  </script>
+</body>
+</html>

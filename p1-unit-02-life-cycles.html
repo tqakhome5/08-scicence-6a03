@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Unit 5B · Life cycles — Science 6 Song ngữ (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="part-1">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="khtn-legacy-header-left flex items-center gap-2 min-w-0">
+        <a href="index.html" class="khtn-back-link">← Bản đồ Science 6</a>
+      </div>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="khtn-star-pill">0/5 ⭐</span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" title="Sao chép liên kết bài học">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false" title="Đổi giao diện Sáng/Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <section class="space-y-1.5">
+      <div class="text-sm font-extrabold" style="color: var(--sci-part1);">📘 Part 1 · Biology · SGK tr. 18–29</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Unit 5B · Life cycles (Vòng đời sinh vật)</h1>
+      <p class="text-base khtn-muted">Khám phá Nguyên lý gốc của sự sinh trưởng, sinh sản, phát tán hạt, nảy mầm và bảo tồn các loài sinh vật.</p>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5">
+      <div id="chTheoryMount" class="space-y-5"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-lab);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--sci-lab);">🔬 PHÒNG THÍ NGHIỆM SVG TƯƠNG TÁC · UNIT 5B</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Lab: Hoa → Thụ tinh → Quả &amp; Đĩa Nảy Mầm Fair Test</h2>
+          </div>
+          <div class="khtn-seg-group" role="tablist" aria-label="Chọn chế độ phòng thí nghiệm">
+            <button id="labModeFlower" type="button" role="tab" aria-selected="true" class="khtn-seg-btn is-active">🌸 A: Flower → Fruit</button>
+            <button id="labModeGerm" type="button" role="tab" aria-selected="false" class="khtn-seg-btn">🌱 B: Germination Dish</button>
+          </div>
+        </div>
+
+        <div class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <div id="labStageWrap" class="w-full"></div>
+            <div id="labStageHint" class="text-sm font-semibold khtn-muted text-center">Chạm trực tiếp vào bộ phận trên hình hoa hoặc chọn bước bên phải.</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div id="labControlsFlower" class="space-y-3">
+              <div class="space-y-1.5">
+                <div class="text-sm font-extrabold" style="color: var(--sci-lab);">4 Bước: Hoa → Thụ phấn → Thụ tinh → Quả</div>
+                <div id="labStepBtns" class="grid grid-cols-2 gap-2"></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-extrabold" style="color: var(--sci-part1);">Soi từng bộ phận (Click Organ)</div>
+                <div id="labOrganBtns" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <div id="labControlsGerm" class="hidden space-y-3">
+              <div class="space-y-1.5">
+                <div class="text-sm font-extrabold" style="color: var(--sci-part1);">Bật / Tắt 4 yếu tố độc lập (Fair Test)</div>
+                <div id="labFactorBtns" class="grid grid-cols-2 gap-2"></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-extrabold" style="color: var(--sci-lab);">Thử nhanh tình huống SGK tr. 20–21</div>
+                <div id="labPresetBtns" class="grid grid-cols-2 gap-2"></div>
+              </div>
+            </div>
+
+            <div id="labReadout" class="khtn-lab-readout space-y-2"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="labTtsEnBtn" type="button" class="sci-tts-btn sci-tts-en">🔊 Nghe giải thích (EN)</button>
+              <button id="labResetBtn" type="button" class="khtn-cta-subtle min-h-[44px]">↺ Đặt lại Lab</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5">
+      <div id="chEssayMount" class="space-y-5"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-5">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/p1-u02-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var META = window.SCIENCE6_UNIT_META['p1-u02'];
+      var LESSONS = window.SCIENCE6_CHAPTER_LESSONS['p1-u02'];
+      var LAB = window.SCIENCE6_U5B_LAB;
+      var st = { mode: 'flower', step: 1, organ: null, water: true, warmth: true, light: false, soil: false, lastEn: '' };
+
+      function renderLab() {
+        var stage = document.getElementById('labStageWrap');
+        var readout = document.getElementById('labReadout');
+        var isFlower = st.mode === 'flower';
+
+        document.getElementById('labModeFlower').classList.toggle('is-active', isFlower);
+        document.getElementById('labModeFlower').setAttribute('aria-selected', isFlower ? 'true' : 'false');
+        document.getElementById('labModeGerm').classList.toggle('is-active', !isFlower);
+        document.getElementById('labModeGerm').setAttribute('aria-selected', !isFlower ? 'true' : 'false');
+        document.getElementById('labControlsFlower').classList.toggle('hidden', !isFlower);
+        document.getElementById('labControlsGerm').classList.toggle('hidden', isFlower);
+        document.getElementById('labStageHint').textContent = isFlower
+          ? 'Chạm trực tiếp vào Cánh hoa, Nhị, Nhụy, Bầu nhụy trên hình hoặc chọn 4 bước bên phải.'
+          : 'Bật/tắt 4 yếu tố để kiểm chứng: Ánh sáng & Đất KHÔNG cần khi hạt nảy mầm!';
+
+        if (isFlower) {
+          stage.innerHTML = LAB.buildFlowerSvg(st.step, st.organ);
+          stage.querySelectorAll('[data-organ]').forEach(function (el) {
+            el.addEventListener('click', function () { st.organ = el.getAttribute('data-organ'); renderLab(); });
+          });
+          document.getElementById('labStepBtns').innerHTML = LAB.steps.map(function (s) {
+            return '<button type="button" data-step="' + s.id + '" class="toan-preset-btn' + (st.step === s.id ? ' is-active' : '') + '">' + s.label + '</button>';
+          }).join('');
+          document.getElementById('labStepBtns').querySelectorAll('[data-step]').forEach(function (b) {
+            b.addEventListener('click', function () { st.step = parseInt(b.getAttribute('data-step'), 10); st.organ = null; renderLab(); });
+          });
+          var orgLabels = { petal: 'Petal', sepal: 'Sepal', stamen: 'Stamen', carpel: 'Carpel', ovary: 'Ovary & Ovum' };
+          document.getElementById('labOrganBtns').innerHTML = Object.keys(orgLabels).map(function (k) {
+            return '<button type="button" data-org-btn="' + k + '" class="toan-preset-btn' + (st.organ === k ? ' is-active' : '') + '">' + orgLabels[k] + '</button>';
+          }).join('');
+          document.getElementById('labOrganBtns').querySelectorAll('[data-org-btn]').forEach(function (b) {
+            b.addEventListener('click', function () { st.organ = b.getAttribute('data-org-btn'); renderLab(); });
+          });
+          var info = st.organ ? LAB.organs[st.organ] : LAB.steps[st.step - 1];
+          st.lastEn = info.en;
+          readout.innerHTML =
+            '<div class="text-base font-extrabold" style="color: var(--sci-lab);">' + (info.name || info.title) + '</div>' +
+            '<div class="sci-en-line"><strong>EN:</strong> ' + info.en + '</div><p class="text-base">' + info.vi + '</p>';
+        } else {
+          stage.innerHTML = LAB.buildGermSvg(st);
+          var factors = [
+            { k: 'water', label: '💧 Water (Nước)' }, { k: 'warmth', label: '🌡️ Warmth (Ấm)' },
+            { k: 'light', label: '☀️ Light (Ánh sáng)' }, { k: 'soil', label: '🪴 Soil (Đất)' }
+          ];
+          document.getElementById('labFactorBtns').innerHTML = factors.map(function (f) {
+            return '<button type="button" data-fac="' + f.k + '" class="toan-preset-btn' + (st[f.k] ? ' is-active' : '') + '">' + f.label + ': ' + (st[f.k] ? 'ON' : 'OFF') + '</button>';
+          }).join('');
+          document.getElementById('labFactorBtns').querySelectorAll('[data-fac]').forEach(function (b) {
+            b.addEventListener('click', function () { var k = b.getAttribute('data-fac'); st[k] = !st[k]; renderLab(); });
+          });
+          document.getElementById('labPresetBtns').innerHTML = LAB.presets.map(function (p) {
+            return '<button type="button" data-pre="' + p.id + '" class="toan-preset-btn">' + p.label + '</button>';
+          }).join('');
+          document.getElementById('labPresetBtns').querySelectorAll('[data-pre]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var pre = LAB.presets.filter(function (x) { return x.id === b.getAttribute('data-pre'); })[0];
+              if (pre) { st.water = pre.water; st.warmth = pre.warmth; st.light = pre.light; st.soil = pre.soil; renderLab(); }
+            });
+          });
+          var ok = st.water && st.warmth;
+          var enMsg = ok
+            ? 'The seeds germinate because they have both water and warmth! Light and soil are NOT required for germination (only needed later for the seedling).'
+            : (!st.water && !st.warmth ? 'No germination: the seeds are missing both water and warmth.'
+              : (!st.water ? 'No germination: seeds cannot germinate without water (like dry seed packets or a dry desert).'
+                : 'No germination: it is too cold — seeds need warmth (like oak acorns in winter).'));
+          var viMsg = ok
+            ? '<strong>✅ Nảy mầm thành công!</strong> Dù ' + (st.light ? 'có nắng' : 'tối om') + ' và dùng ' + (st.soil ? 'đất' : 'bông ẩm không đất') + ', hạt vẫn nảy mầm vì có đủ <strong>Water + Warmth</strong>. (Chỉ khi ra lá thành <em>seedling</em> mới cần thêm ánh sáng &amp; dưỡng chất!)'
+            : '<strong>⏸️ Chưa nảy mầm:</strong> Thiếu ' + (!st.water && !st.warmth ? 'cả Nước và Độ ấm' : (!st.water ? 'Nước (như gói hạt khô / sa mạc)' : 'Độ ấm (như hạt sồi mùa đông)')) + '. Bật đủ cả Water và Warmth để xem rễ &amp; chồi mọc lên!';
+          st.lastEn = enMsg;
+          readout.innerHTML = '<div class="sci-en-line"><strong>Fair-Test Verdict (EN):</strong> ' + enMsg + '</div><p class="text-base">' + viMsg + '</p>';
+        }
+      }
+
+      document.getElementById('labModeFlower').addEventListener('click', function () { st.mode = 'flower'; renderLab(); });
+      document.getElementById('labModeGerm').addEventListener('click', function () { st.mode = 'germ'; renderLab(); });
+      document.getElementById('labTtsEnBtn').addEventListener('click', function () {
+        if (window.startTTS && st.lastEn) window.startTTS('u5b-lab-en', 'Unit 5B Lab (EN)', st.lastEn, 'en-US');
+      });
+      document.getElementById('labResetBtn').addEventListener('click', function () {
+        st.step = 1; st.organ = null; st.water = true; st.warmth = true; st.light = false; st.soil = false; renderLab();
+      });
+
+      if (window.SubjectProgress && window.SubjectProgress.saveLastVisited) {
+        window.SubjectProgress.saveLastVisited('p1-unit-02-life-cycles.html', 'Unit 5B · Life cycles');
+      }
+
+      window.ChapterEngine.init({
+        id: 'p1-u02', code: META.code, title: META.title, principleTitle: META.principleTitle,
+        principle: META.principle, principleEn: META.principleEn, ttsSummary: META.ttsSummary, ttsEnSummary: META.ttsEnSummary,
+        bridge: META.bridge, lessons: LESSONS, formulaHeading: META.formulaHeading, formulaCols: META.formulaCols,
+        formulaTable: META.formulaTable, trapsHeading: META.trapsHeading, traps: META.traps,
+        essaysHeading: META.essaysHeading, essays: META.essays, quiz: META.quiz, onLabInit: renderLab, onLabShow: renderLab
+      });
+    })();
+  </script>
+</body>
+</html>

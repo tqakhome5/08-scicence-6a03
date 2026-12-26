@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Unit 5D · Changing states (Chuyển thể vật chất) — Science 6 Song ngữ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="part-2" data-part="part-2">
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link min-h-[44px]" aria-label="Về Bản đồ tổng Science 6">
+        <span>🏠</span><span class="hidden sm:inline">Science 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums px-2.5 py-1.5 rounded-lg border" style="border-color: var(--border); background: var(--surface-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="shareBtn" type="button" onclick="window.copyShareLink && window.copyShareLink('shareBtn')" class="khtn-icon-btn min-h-[44px]" aria-label="Sao chép liên kết bài học">🔗 <span class="hidden sm:inline">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn min-h-[44px]" aria-label="Đổi giao diện Sáng Tối"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <section class="space-y-1.5">
+      <div class="text-sm font-extrabold" style="color: var(--sci-part2);">📗 Part 2 · Chemistry · SGK tr. 42–53</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Unit 5D · Changing states (Chuyển thể vật chất)</h1>
+      <p class="text-base khtn-muted">Khám phá <strong>Nguyên lý gốc</strong> về bay hơi, ngưng tụ, hai bậc phẳng 0 °C &amp; 100 °C, vòng tuần hoàn nước và mưa địa hình qua phòng thí nghiệm SVG tương tác.</p>
+    </section>
+
+    <section id="panel-ly-thuyet" aria-label="Lý thuyết và Ôn nhanh 5 phút Unit 5D">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng thí nghiệm SVG Unit 5D">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-lab);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--sci-lab);">🧪 PHÒNG THÍ NGHIỆM TƯƠNG TÁC SVG · UNIT 5D</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Đồ Thị Nhiệt (-10 → 100 °C) &amp; Tuần Hoàn Nước</h2>
+          </div>
+          <div class="khtn-seg-group" role="tablist" aria-label="Chọn chế độ phòng thí nghiệm">
+            <button id="btnLabModeA" type="button" class="khtn-seg-btn is-active" aria-pressed="true">🌡️ Mode A: Đồ thị nhiệt</button>
+            <button id="btnLabModeB" type="button" class="khtn-seg-btn" aria-pressed="false">🌧️ Mode B: Tuần hoàn &amp; Phơi đồ</button>
+          </div>
+        </div>
+
+        <!-- MODE A: Heating Curve (-10 °C -> 100 °C) -->
+        <div id="labWrapA" class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="labSvgA" viewBox="0 0 472 220" class="w-full h-auto" role="img" aria-label="Mô phỏng cốc đá, nhiệt kế và đồ thị gia nhiệt từ -10 đến 100 độ C"></svg>
+            <div id="labReadoutA" class="khtn-lab-readout w-full">Kéo thanh Thời gian / Nhiệt lượng hoặc bấm 4 mốc nhanh để xem nhiệt kế đứng phẳng tại 0 °C và 100 °C!</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between text-sm font-extrabold">
+                <label for="labHeatRange" style="color: var(--sci-lab);">1. Thời gian / Nhiệt lượng (Heat / Time)</label>
+                <span id="labHeatVal" class="khtn-nums" style="color: var(--sci-part2);">0% · -10 °C</span>
+              </div>
+              <input id="labHeatRange" type="range" min="0" max="100" value="24" class="w-full accent-violet-600 min-h-[44px] cursor-pointer" />
+              <div class="text-sm font-extrabold pt-1" style="color: var(--sci-part2);">2. Chọn nhanh 4 mốc vàng SGK (tr. 48–49)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-heat-jump="0" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🧊 Ice (-10 °C)</button>
+                <button type="button" data-heat-jump="24" class="khtn-cta min-h-[44px] text-sm font-bold">💧 Melting (0 °C)</button>
+                <button type="button" data-heat-jump="52" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🏠 Room (20 °C)</button>
+                <button type="button" data-heat-jump="88" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">♨️ Boiling (100 °C)</button>
+              </div>
+            </div>
+
+            <div class="khtn-surface p-4 rounded-2xl space-y-2" style="border-left: 3px solid var(--sci-part2);">
+              <div id="labStageBadge" class="text-sm font-extrabold" style="color: var(--sci-lab);">Melting Plateau · 0 °C</div>
+              <p id="labStageVi" class="text-base leading-relaxed">Đá đang tan! Nhiệt truyền vào dùng để đổi rắn → lỏng nên nhiệt kế đứng yên ở 0 °C.</p>
+              <p id="labStageEn" class="text-sm khtn-muted italic">Melting plateau: heat melts the ice instead of raising temperature.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: Water Cycle, Relief Rainfall (X vs Y) & Evaporation Fair Test -->
+        <div id="labWrapB" class="hidden khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="labSvgB" viewBox="0 0 472 220" class="w-full h-auto" role="img" aria-label="Mô phỏng Vòng tuần hoàn nước, mưa địa hình sườn đón gió X vs khuất gió Y và thí nghiệm phơi đồ"></svg>
+            <div id="labReadoutB" class="khtn-lab-readout w-full">Bật/tắt Nhiệt độ, Gió và Diện tích phơi để thấy ngay tốc độ bay hơi, mây mưa tại sườn X và thời gian khô!</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="text-sm font-extrabold" style="color: var(--sci-part2);">1. Bảng điều khiển Fair Test (SGK tr. 44–45)</div>
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold">Nhiệt độ (Temp)</span>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button id="btnTempCool" type="button" class="khtn-cta-subtle min-h-[44px] px-3 text-sm font-bold">❄️ Cool</button>
+                    <button id="btnTempWarm" type="button" class="khtn-cta min-h-[44px] px-3 text-sm font-bold">☀️ Warm</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold">Gió (Wind)</span>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button id="btnWindCalm" type="button" class="khtn-cta-subtle min-h-[44px] px-3 text-sm font-bold">🍃 Calm</button>
+                    <button id="btnWindWindy" type="button" class="khtn-cta min-h-[44px] px-3 text-sm font-bold">💨 Windy</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold">Diện tích (Area)</span>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button id="btnAreaFold" type="button" class="khtn-cta-subtle min-h-[44px] px-3 text-sm font-bold">📦 Folded</button>
+                    <button id="btnAreaFlat" type="button" class="khtn-cta min-h-[44px] px-3 text-sm font-bold">🧺 Flat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="khtn-surface p-3.5 rounded-2xl space-y-1.5" style="border-left: 3px solid var(--sci-lab);">
+              <div class="text-sm font-extrabold" style="color: var(--sci-lab);">2. Đối chiếu Mưa Địa Hình (SGK tr. 52–53)</div>
+              <p class="text-base leading-relaxed"><strong>X (Đón gió · Bắc Ấn Độ):</strong> tới <strong class="khtn-nums">2400 mm</strong> (4 tháng gió Tây Nam) · <strong>Y (Khuất gió · Tây Tạng):</strong> khô lạnh chỉ <strong class="khtn-nums">430 mm/năm</strong> · <strong>UK:</strong> <strong class="khtn-nums">1000 mm/năm</strong> (mild).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden" aria-label="Bẫy đề và Giải thích Khoa học Song ngữ Unit 5D">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden" aria-label="Thử thách 5 sao Unit 5D">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/p2-u01-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var meta = (window.SCIENCE6_UNIT_META && window.SCIENCE6_UNIT_META['p2-u01']) || {};
+      var lessons = (window.SCIENCE6_CHAPTER_LESSONS && window.SCIENCE6_CHAPTER_LESSONS['p2-u01']) || [];
+      var lab = window.SCIENCE6_U5D_LAB;
+      var s = { mode: 'A', heat: 24, warm: true, windy: true, flat: true };
+      var $ = function (id) { return document.getElementById(id); };
+
+      function updateModeA() {
+        if (!lab) return;
+        var st = lab.getHeatState(s.heat);
+        if ($('labHeatRange')) $('labHeatRange').value = String(s.heat);
+        if ($('labHeatVal')) $('labHeatVal').textContent = s.heat + '% · ' + st.temp + ' °C';
+        if ($('labStageBadge')) { $('labStageBadge').textContent = st.stageTitle; $('labStageBadge').style.color = st.accent; }
+        if ($('labStageVi')) $('labStageVi').textContent = st.stageVi;
+        if ($('labStageEn')) $('labStageEn').textContent = st.stageEn;
+        lab.renderModeA($('labSvgA'), s.heat);
+        document.querySelectorAll('[data-heat-jump]').forEach(function (btn) {
+          var v = parseInt(btn.getAttribute('data-heat-jump'), 10);
+          var active = (v === 0 && st.stageKey === 'ice') || (v === 24 && st.stageKey === 'melting') || (v === 52 && (st.stageKey === 'room' || st.stageKey === 'warming')) || (v === 88 && st.stageKey === 'boiling');
+          btn.className = (active ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        });
+        if ($('labReadoutA')) {
+          $('labReadoutA').innerHTML = '<strong>🌡️ ' + st.temp + ' °C · ' + st.stageTitle + ':</strong> ' + st.stageVi;
+        }
+      }
+
+      function setTogglePair(idOff, idOn, isOn) {
+        if ($(idOff)) $(idOff).className = (!isOn ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] px-3 text-sm font-bold';
+        if ($(idOn)) $(idOn).className = (isOn ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] px-3 text-sm font-bold';
+      }
+
+      function updateModeB() {
+        if (!lab) return;
+        setTogglePair('btnTempCool', 'btnTempWarm', s.warm);
+        setTogglePair('btnWindCalm', 'btnWindWindy', s.windy);
+        setTogglePair('btnAreaFold', 'btnAreaFlat', s.flat);
+        lab.renderModeB($('labSvgB'), s.warm, s.windy, s.flat);
+        var m = lab.calcEvapMetrics(s.warm, s.windy, s.flat);
+        if ($('labReadoutB')) {
+          $('labReadoutB').innerHTML = '<strong>🌧️ Kết quả:</strong> Khăn khô trong <strong class="khtn-nums">' + m.hours + ' giờ</strong> (' + m.rateLabel + '). ' +
+            (s.warm ? 'Biển ấm bay hơi mạnh → mây dày trút <strong>mưa lớn tại sườn X</strong>' : 'Trời lạnh bay hơi chậm → mây lạnh rơi thành <strong>mưa / tuyết ở đỉnh núi X</strong>') +
+            ', còn sườn khuất gió <strong>Y</strong> luôn khô ráo!';
+        }
+      }
+
+      function setMode(m) {
+        s.mode = m;
+        if ($('labWrapA')) $('labWrapA').classList.toggle('hidden', m !== 'A');
+        if ($('labWrapB')) $('labWrapB').classList.toggle('hidden', m !== 'B');
+        if ($('btnLabModeA')) { $('btnLabModeA').classList.toggle('is-active', m === 'A'); $('btnLabModeA').setAttribute('aria-pressed', m === 'A' ? 'true' : 'false'); }
+        if ($('btnLabModeB')) { $('btnLabModeB').classList.toggle('is-active', m === 'B'); $('btnLabModeB').setAttribute('aria-pressed', m === 'B' ? 'true' : 'false'); }
+        if (m === 'A') updateModeA(); else updateModeB();
+      }
+
+      function initLab() {
+        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); });
+        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); });
+        if ($('labHeatRange')) $('labHeatRange').addEventListener('input', function () { s.heat = parseInt(this.value, 10) || 0; updateModeA(); });
+        document.querySelectorAll('[data-heat-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () { s.heat = parseInt(btn.getAttribute('data-heat-jump'), 10) || 0; updateModeA(); });
+        });
+        if ($('btnTempCool')) $('btnTempCool').addEventListener('click', function () { s.warm = false; updateModeB(); });
+        if ($('btnTempWarm')) $('btnTempWarm').addEventListener('click', function () { s.warm = true; updateModeB(); });
+        if ($('btnWindCalm')) $('btnWindCalm').addEventListener('click', function () { s.windy = false; updateModeB(); });
+        if ($('btnWindWindy')) $('btnWindWindy').addEventListener('click', function () { s.windy = true; updateModeB(); });
+        if ($('btnAreaFold')) $('btnAreaFold').addEventListener('click', function () { s.flat = false; updateModeB(); });
+        if ($('btnAreaFlat')) $('btnAreaFlat').addEventListener('click', function () { s.flat = true; updateModeB(); });
+        updateModeA(); updateModeB();
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('p2-u01-lab-ready', true);
+      }
+
+      if (window.ChapterEngine) {
+        window.ChapterEngine.init(Object.assign({ id: 'p2-u01', lessons: lessons, onLabInit: initLab, onLabShow: function () { if (s.mode === 'A') updateModeA(); else updateModeB(); } }, meta));
+      }
+    })();
+  </script>
+</body>
+</html>

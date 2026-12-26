@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Unit 5E · Earth, Sun and Moon (Trái Đất, Mặt Trời &amp; Mặt Trăng) — Science 6 Song ngữ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="part-2" data-part="part-2">
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 khtn-header-inner">
+      <a href="index.html" class="khtn-back-link min-h-[44px]" aria-label="Về Bản đồ tổng Science 6">
+        <span>🏠</span><span class="hidden sm:inline">Science 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <span id="chStarStatus" class="text-sm font-extrabold khtn-nums px-2.5 py-1.5 rounded-lg border" style="border-color: var(--border); background: var(--surface-soft); color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</span>
+        <button id="shareBtn" type="button" onclick="window.copyShareLink && window.copyShareLink('shareBtn')" class="khtn-icon-btn min-h-[44px]" aria-label="Sao chép liên kết bài học">🔗 <span class="hidden sm:inline">Chia sẻ</span></button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn min-h-[44px]" aria-label="Đổi giao diện Sáng Tối"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Tối</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <section class="space-y-1.5">
+      <div class="text-sm font-extrabold" style="color: var(--sci-part2);">📗 Part 2 · Physics · SGK tr. 54–65</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Unit 5E · Earth, Sun and Moon (Trái Đất, Mặt Trời &amp; Mặt Trăng)</h1>
+      <p class="text-base khtn-muted">Nắm trọn <strong>Nguyên lý gốc</strong> về Trái Đất hình cầu, tự quay 24h tạo Ngày–Đêm &amp; bóng đồng hồ Mặt Trời, trục nghiêng tạo 4 Mùa đối lập và quỹ đạo 28 ngày tạo các pha Mặt Trăng.</p>
+    </section>
+
+    <section id="panel-ly-thuyet" aria-label="Lý thuyết và Ôn nhanh 5 phút Unit 5E">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng thí nghiệm SVG Unit 5E">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-lab);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold" style="color: var(--sci-lab);">🔭 PHÒNG THÍ NGHIỆM THIÊN VĂN SVG · UNIT 5E</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Quỹ Đạo Trái Đất, Sundial &amp; 28 Ngày Pha Mặt Trăng</h2>
+          </div>
+          <div class="khtn-seg-group" role="tablist" aria-label="Chọn chế độ phòng thí nghiệm thiên văn">
+            <button id="btnLabModeA" type="button" class="khtn-seg-btn is-active" aria-pressed="true">☀️ Mode A: Ngày–Đêm, Sundial &amp; 4 Mùa</button>
+            <button id="btnLabModeB" type="button" class="khtn-seg-btn" aria-pressed="false">🌙 Mode B: 28 Ngày &amp; Pha Mặt Trăng</button>
+          </div>
+        </div>
+
+        <!-- MODE A: Day-Night, Sundial & 4 Seasons Orbit -->
+        <div id="labWrapA" class="khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="labSvgA" viewBox="0 0 472 250" class="w-full h-auto" role="img" aria-label="Mô phỏng Mặt Trời mọc Đông lặn Tây, bóng đồng hồ Sundial và quỹ đạo 4 mùa trục nghiêng"></svg>
+            <div id="labReadoutA" class="khtn-lab-readout w-full">Kéo thanh giờ để xem bóng gnomon quét qua mặt dial, hoặc kéo tháng và bật/tắt trục nghiêng 23.5° để thấy 4 mùa UK vs. Australia!</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between text-sm font-bold">
+                <label for="labHourRange" style="color: var(--sci-part2);">1. Giờ trong ngày (24h Spin &amp; Sundial)</label>
+                <span id="labHourVal" class="khtn-nums" style="color: var(--sci-lab);">12:00 (Trưa)</span>
+              </div>
+              <input id="labHourRange" type="range" min="6" max="18" value="12" class="w-full accent-violet-600 min-h-[44px] cursor-pointer" />
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-hour="7" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🌅 07:00</button>
+                <button type="button" data-hour="12" class="khtn-cta min-h-[44px] text-sm font-bold">☀️ 12:00</button>
+                <button type="button" data-hour="17" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🌇 17:00</button>
+              </div>
+            </div>
+
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between text-sm font-bold">
+                <label for="labMonthRange" style="color: var(--sci-lab);">2. Quỹ đạo 365¼ ngày (Tháng Jan–Dec)</label>
+                <span id="labMonthVal" class="khtn-nums" style="color: var(--sci-part2);">Tháng 6 (Jun)</span>
+              </div>
+              <input id="labMonthRange" type="range" min="0" max="11" value="5" class="w-full accent-emerald-600 min-h-[44px] cursor-pointer" />
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnTiltOn" type="button" class="khtn-cta min-h-[44px] text-sm font-bold">🧭 23.5° Tilted</button>
+                <button id="btnTiltOff" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">⬆️ 0° Upright</button>
+              </div>
+              <div id="labSeasonStats" class="rounded-xl border p-3 text-base leading-relaxed" style="border-color: var(--border); background: var(--surface);">
+                <strong>UK:</strong> Summer (Hè) · <strong>Australia:</strong> Winter (Đông) · Ban ngày: <strong class="khtn-nums">16.5 giờ</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE B: Dual-View 28-Day Moon Orbit & Phases -->
+        <div id="labWrapB" class="hidden khtn-lab-split">
+          <div class="khtn-lab-stage">
+            <svg id="labSvgB" viewBox="0 0 472 240" class="w-full h-auto" role="img" aria-label="Mô phỏng góc nhìn không gian và góc nhìn từ Trái Đất cho 28 ngày pha Mặt Trăng"></svg>
+            <div id="labReadoutB" class="khtn-lab-readout w-full">Kéo thanh ngày 0 → 28 hoặc bấm 4 pha chính để đối chiếu góc nhìn từ không gian và hình dạng Mặt Trăng nhìn từ Trái Đất!</div>
+          </div>
+
+          <div class="khtn-lab-controls">
+            <div class="khtn-surface-soft p-4 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between text-sm font-bold">
+                <label for="labMoonRange" style="color: var(--sci-lab);">1. Ngày trên quỹ đạo 28 ngày (Moon Orbit)</label>
+                <span id="labMoonVal" class="khtn-nums" style="color: var(--sci-part2);">Day 14 / 28 · Full Moon</span>
+              </div>
+              <input id="labMoonRange" type="range" min="0" max="28" value="14" class="w-full accent-violet-600 min-h-[44px] cursor-pointer" />
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-moon-day="0" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🌑 New Moon · Day 0</button>
+                <button type="button" data-moon-day="7" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🌓 First Quarter · Day 7</button>
+                <button type="button" data-moon-day="14" class="khtn-cta min-h-[44px] text-sm font-bold">🌕 Full Moon · Day 14</button>
+                <button type="button" data-moon-day="21" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🌗 Last Quarter · Day 21</button>
+              </div>
+            </div>
+
+            <div class="khtn-surface p-4 rounded-2xl space-y-2" style="border-left: 3px solid var(--sci-part2);">
+              <div class="text-sm font-extrabold" style="color: var(--sci-part2);">🔑 Chốt Nguyên Lý Pha Mặt Trăng (5Ee)</div>
+              <p id="labMoonNote" class="text-base leading-relaxed">Mặt Trăng phản xạ ánh sáng Mặt Trời (luôn chỉ 1 nửa hướng về Mặt Trời sáng). Quỹ đạo 28 ngày = tự quay 28 ngày nên chấm đỏ luôn hướng về Trái Đất!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden" aria-label="Bẫy đề và Giải thích Khoa học Song ngữ Unit 5E">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden" aria-label="Thử thách 5 sao Unit 5E">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/p2-u02-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var meta = (window.SCIENCE6_UNIT_META && window.SCIENCE6_UNIT_META['p2-u02']) || {};
+      var lessons = (window.SCIENCE6_CHAPTER_LESSONS && window.SCIENCE6_CHAPTER_LESSONS['p2-u02']) || [];
+      var lab = window.SCIENCE6_U5E_LAB;
+      var s = { mode: 'A', hour: 12, month: 5, tilted: true, moonDay: 14 };
+      var $ = function (id) { return document.getElementById(id); };
+
+      function updateModeA() {
+        var hText = (s.hour < 10 ? '0' : '') + s.hour + ':00';
+        var part = s.hour < 11 ? 'Sáng (East)' : (s.hour <= 13 ? 'Trưa (South)' : 'Chiều (West)');
+        if ($('labHourVal')) $('labHourVal').textContent = hText + ' · ' + part;
+        if (lab) lab.renderModeA($('labSvgA'), s.hour, s.month, s.tilted);
+        var mInfo = lab ? lab.getMonthInfo(s.month, s.tilted) : { name: 'Tháng 6', uk: 'Summer', aus: 'Winter', daylight: '16.5 giờ' };
+        if ($('labMonthVal')) $('labMonthVal').textContent = mInfo.name;
+        document.querySelectorAll('[data-hour]').forEach(function (btn) {
+          var active = parseInt(btn.getAttribute('data-hour'), 10) === s.hour;
+          btn.className = (active ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        });
+        if ($('btnTiltOn')) $('btnTiltOn').className = (s.tilted ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        if ($('btnTiltOff')) $('btnTiltOff').className = (!s.tilted ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        if ($('labSeasonStats')) {
+          $('labSeasonStats').innerHTML = s.tilted
+            ? '<strong>UK (Bắc):</strong> ' + mInfo.uk + ' · <strong>Australia (Nam):</strong> ' + mInfo.aus + '<br/>Ánh sáng ban ngày UK: <strong class="khtn-nums">' + mInfo.daylight + '</strong>'
+            : '<strong>Trục thẳng đứng 0°:</strong> Không còn 4 mùa! Mọi tháng trong năm độ cao Mặt Trời trưa và độ dài ngày đều như nhau (<strong class="khtn-nums">12 giờ</strong>).';
+        }
+        if ($('labReadoutA')) {
+          var shDir = s.hour < 12 ? 'phía Tây (ngược Mặt Trời ở Đông)' : (s.hour === 12 ? 'ngắn nhất lúc 12h trưa' : 'phía Đông (ngược Mặt Trời ở Tây)');
+          $('labReadoutA').innerHTML = '<strong>☀️ ' + hText + ' · ' + mInfo.name + ':</strong> Bóng <span class="sci-term">gnomon</span> đang đổ về <strong>' + shDir + '</strong>. ' + (s.tilted ? ('UK đang là <strong>' + mInfo.uk + '</strong> còn Australia là <strong>' + mInfo.aus + '</strong>.') : 'Khi tắt độ nghiêng trục về 0°, 4 mùa biến mất!');
+        }
+      }
+
+      function updateModeB() {
+        var mInfo = lab ? lab.getMoonInfo(s.moonDay) : { en: 'Full Moon', vi: 'Trăng tròn', pct: 100, note: '' };
+        if ($('labMoonVal')) $('labMoonVal').textContent = 'Day ' + s.moonDay + ' / 28 · ' + mInfo.en;
+        if (lab) lab.renderModeB($('labSvgB'), s.moonDay);
+        document.querySelectorAll('[data-moon-day]').forEach(function (btn) {
+          var active = parseInt(btn.getAttribute('data-moon-day'), 10) === s.moonDay;
+          btn.className = (active ? 'khtn-cta' : 'khtn-cta-subtle') + ' min-h-[44px] text-sm font-bold';
+        });
+        if ($('labMoonNote')) $('labMoonNote').textContent = mInfo.note + ' (Luôn nhớ: chấm đỏ trên Mặt Trăng luôn hướng vào Trái Đất vì tự quay 28 ngày = quỹ đạo 28 ngày!)';
+        if ($('labReadoutB')) {
+          $('labReadoutB').innerHTML = '<strong>🌙 Day ' + s.moonDay + ' / 28 — ' + mInfo.en + ' (' + mInfo.vi + '):</strong> Phần sáng nhìn thấy từ Trái Đất đạt <strong class="khtn-nums">' + mInfo.pct + '%</strong>. Mặt Trăng không đổi hình — chỉ là góc nhìn nửa được Mặt Trời chiếu sáng thay đổi!';
+        }
+      }
+
+      function setMode(m) {
+        s.mode = m;
+        if ($('labWrapA')) $('labWrapA').classList.toggle('hidden', m !== 'A');
+        if ($('labWrapB')) $('labWrapB').classList.toggle('hidden', m !== 'B');
+        if ($('btnLabModeA')) { $('btnLabModeA').classList.toggle('is-active', m === 'A'); $('btnLabModeA').setAttribute('aria-pressed', m === 'A' ? 'true' : 'false'); }
+        if ($('btnLabModeB')) { $('btnLabModeB').classList.toggle('is-active', m === 'B'); $('btnLabModeB').setAttribute('aria-pressed', m === 'B' ? 'true' : 'false'); }
+        if (m === 'A') updateModeA(); else updateModeB();
+      }
+
+      function initLab() {
+        if ($('btnLabModeA')) $('btnLabModeA').addEventListener('click', function () { setMode('A'); });
+        if ($('btnLabModeB')) $('btnLabModeB').addEventListener('click', function () { setMode('B'); });
+        if ($('labHourRange')) $('labHourRange').addEventListener('input', function () { s.hour = parseInt(this.value, 10) || 12; updateModeA(); });
+        document.querySelectorAll('[data-hour]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            s.hour = parseInt(btn.getAttribute('data-hour'), 10) || 12;
+            if ($('labHourRange')) $('labHourRange').value = s.hour;
+            updateModeA();
+          });
+        });
+        if ($('labMonthRange')) $('labMonthRange').addEventListener('input', function () { s.month = parseInt(this.value, 10) || 0; updateModeA(); });
+        if ($('btnTiltOn')) $('btnTiltOn').addEventListener('click', function () { s.tilted = true; updateModeA(); });
+        if ($('btnTiltOff')) $('btnTiltOff').addEventListener('click', function () { s.tilted = false; updateModeA(); });
+        if ($('labMoonRange')) $('labMoonRange').addEventListener('input', function () { s.moonDay = parseInt(this.value, 10) || 0; updateModeB(); });
+        document.querySelectorAll('[data-moon-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            s.moonDay = parseInt(btn.getAttribute('data-moon-day'), 10) || 0;
+            if ($('labMoonRange')) $('labMoonRange').value = s.moonDay;
+            updateModeB();
+          });
+        });
+        updateModeA(); updateModeB();
+        if (window.SubjectProgress && window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('p2-u02-lab-ready', true);
+      }
+
+      if (window.ChapterEngine) {
+        window.ChapterEngine.init(Object.assign({ id: 'p2-u02', lessons: lessons, onLabInit: initLab, onLabShow: function () { if (s.mode === 'A') updateModeA(); else updateModeB(); } }, meta));
+      }
+    })();
+  </script>
+</body>
+</html>

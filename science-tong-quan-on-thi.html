@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Đấu trường Tổng ôn Song ngữ — Science 6 (6A03)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="on-thi">
+  <header class="khtn-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 khtn-header-inner">
+      <a href="index.html" class="khtn-brand">
+        <span class="khtn-brand-mark" aria-hidden="true">🏆</span>
+        <span class="font-extrabold text-base truncate">Đấu trường Tổng ôn Science 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <span id="arenaRankBadge" class="hidden sm:inline-flex items-center px-3 min-h-[36px] rounded-xl text-sm font-bold khtn-nums" style="background: var(--page-accent-soft); color: var(--page-accent);">🧭 Tân binh · 0%</span>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn min-h-[44px] text-sm font-bold">🔗 Chia sẻ</button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn min-h-[44px] text-sm font-bold" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Tiêu đề gọn -->
+    <div class="space-y-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-exam-soft); color: var(--sci-exam);">🏆 Tổng ôn Song ngữ · 6A03</span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Part 1 &amp; Part 2 · Units 5A–5F</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Đấu trường Tổng ôn &amp; Luyện thi 10 Điểm — Science 6</h1>
+      <p class="text-base khtn-muted">Ghi nhớ 6 Nguyên lý gốc Anh–Việt, bứt tốc Đấu Phản xạ 60 giây, lật 36 Flashcard chuẩn Glossary, luyện 12 câu Tự luận barem và thử sức Phòng Thi Thử 20 câu.</p>
+    </div>
+
+    <!-- ==================== PANEL 1: CẤP BẬC, PHẢN XẠ 60S & 6 NGUYÊN LÝ GỐC ==================== -->
+    <section id="panel-chien-luoc" class="space-y-6" aria-label="Cấp bậc, Đấu phản xạ 60 giây và 6 Nguyên lý gốc">
+      <!-- Lớp 1: Thanh Cấp bậc & Danh hiệu sống -->
+      <div class="khtn-rank-card">
+        <div class="khtn-rank-row">
+          <div id="rankTitleMain" class="khtn-rank-badge">🧭 Hạng hiện tại: Tân binh</div>
+          <div id="rankPctText" class="khtn-rank-pct">0% tinh thông</div>
+        </div>
+        <div class="khtn-rank-track" role="progressbar" aria-label="Tiến độ tinh thông Science 6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rankProgressBar">
+          <div id="rankFillBar" class="khtn-rank-fill" style="width: 0%;"></div>
+        </div>
+        <div id="rankTiersRow" class="khtn-rank-tiers">
+          <span data-tier="0">🧭 Tân binh (0–24%)</span>
+          <span data-tier="25">⚔️ Thám hiểm (25–54%)</span>
+          <span data-tier="55">🛡️ Chuyên gia 9+ (55–84%)</span>
+          <span data-tier="85">👑 Huyền thoại 10 Điểm (85–100%)</span>
+        </div>
+        <div id="rankStatsStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+          <div class="khtn-surface p-3 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">⭐ Sao 6 Units</div>
+            <div id="statStarsVal" class="text-lg font-extrabold khtn-nums" style="color: var(--sci-part1);">0 / 30</div>
+          </div>
+          <div class="khtn-surface p-3 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">🃏 Thuật ngữ thuộc</div>
+            <div id="statFcVal" class="text-lg font-extrabold khtn-nums" style="color: var(--sci-lab);">0 / 36</div>
+          </div>
+          <div class="khtn-surface p-3 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">✍️ Tự luận thuộc</div>
+            <div id="statEssayVal" class="text-lg font-extrabold khtn-nums" style="color: var(--sci-part2);">0 / 12</div>
+          </div>
+          <div class="khtn-surface p-3 rounded-xl">
+            <div class="text-sm khtn-muted font-semibold">📝 Thi thử / ⚡ 60s</div>
+            <div id="statExamVal" class="text-lg font-extrabold khtn-nums" style="color: var(--sci-exam);">Chưa thi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lớp 2: Đấu Phản xạ 60 giây (Combo Streak) -->
+      <div class="khtn-blitz-box" aria-label="Đấu Phản xạ 60 giây Combo Streak">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">⚡ Đấu Phản xạ 60 giây — Combo Streak 🔥</h2>
+            <p class="text-base khtn-muted">30 câu siêu tốc phủ đều Units 5A–5F. Trả lời đúng liên tiếp để nhân điểm ×2, ×3, ×4 và xem danh sách câu sai ngay khi hết giờ!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="sprintBestBadge" class="inline-flex items-center px-3 min-h-[44px] rounded-xl text-sm font-bold khtn-nums" style="background: var(--sci-exam-soft); color: var(--sci-exam);">🏅 Kỉ lục: 0 điểm</span>
+            <button id="sprintAudioBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold" aria-pressed="true">🔊 Âm thanh: Bật</button>
+          </div>
+        </div>
+
+        <div class="khtn-blitz-hud">
+          <div class="khtn-blitz-stat">⏱️ Thời gian: <span id="sprintTimer" class="khtn-nums" style="color: var(--active-beacon);">60s</span></div>
+          <div class="khtn-blitz-stat">🎯 Điểm: <span id="sprintScore" class="khtn-nums" style="color: var(--sci-exam);">0</span></div>
+          <div class="khtn-blitz-stat">🔥 Combo: <span id="sprintCombo" class="khtn-nums" style="color: var(--sci-lab);">0 (×1)</span></div>
+          <div class="khtn-blitz-stat">📊 Đã làm: <span id="sprintCount" class="khtn-nums">0 / 30</span></div>
+        </div>
+
+        <!-- Màn hình chờ bắt đầu -->
+        <div id="sprintStartView" class="khtn-surface-soft p-5 rounded-2xl border text-center space-y-4" style="border-color: var(--border);">
+          <p class="text-base font-semibold">Sẵn sàng chưa Khải? Mỗi câu đúng cộng <strong>10 điểm × hệ số Combo</strong> (3 câu đúng liên tiếp → ×2, 6 câu → ×3, 9 câu → ×4).</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button id="sprintStartBtn" type="button" class="khtn-cta min-h-[48px] px-6 text-base font-extrabold">⚡ Bắt đầu 60 giây!</button>
+          </div>
+        </div>
+
+        <!-- Màn hình đang chơi -->
+        <div id="sprintPlayView" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="sprintUnitTag" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Unit 5A</span>
+            <button id="sprintRestartMidBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🔄 Chơi lại từ đầu</button>
+          </div>
+          <div id="sprintQuestionText" class="text-lg sm:text-xl font-extrabold leading-snug"></div>
+          <div id="sprintOptionsMount" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="sprintFeedback" class="hidden p-3.5 rounded-xl border text-base font-semibold" style="border-color: var(--border); background: var(--surface-soft);"></div>
+        </div>
+
+        <!-- Màn hình tổng kết & danh sách câu sai -->
+        <div id="sprintResultView" class="hidden space-y-4">
+          <div id="sprintSummaryBanner" class="p-4 sm:p-5 rounded-2xl border space-y-2" style="border-color: var(--sci-exam); background: var(--sci-exam-soft);"></div>
+          <div class="flex flex-wrap gap-3">
+            <button id="sprintReplayBtn" type="button" class="khtn-cta min-h-[48px] px-5 text-base font-extrabold">⚡ Đấu lại 60 giây!</button>
+          </div>
+          <div id="sprintWrongList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- 6 Nguyên lý gốc 6 Units (Song ngữ) -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold">🔑 6 Nguyên lý gốc toàn bộ Science 6 (Units 5A–5F)</h2>
+          <span class="text-sm font-bold khtn-muted">Hiểu 6 câu lõi này → tự suy luận được mọi đề</span>
+        </div>
+        <div id="corePrinciplesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 2: FLASHCARD THUẬT NGỮ & BẢNG MA TRẬN CHE Ô ==================== -->
+    <section id="panel-flashcard" class="hidden space-y-6" aria-label="Flashcard thuật ngữ Anh Việt và bảng ma trận che ô">
+      <!-- Phần A: 36 Flashcard Glossary -->
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-lab);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">🃏 Flashcard Thuật ngữ Anh–Việt (36 từ chuẩn Glossary)</h2>
+            <p class="text-base khtn-muted">Nhìn thuật ngữ tiếng Anh, bấm nghe phát âm, tự nhẩm nghĩa 5 giây rồi lật thẻ chấm điểm để lưu tiến độ.</p>
+          </div>
+          <div id="fcStatusText" class="text-sm font-extrabold px-3 py-2 rounded-xl khtn-nums" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Đã thuộc 0 / 36 từ</div>
+        </div>
+
+        <!-- Bộ lọc không sticky -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="fcFilterGroup" class="khtn-seg-group" role="tablist" aria-label="Lọc bộ Flashcard">
+            <button type="button" data-fc-filter="all" class="khtn-seg-btn is-active text-sm">Tất cả (36)</button>
+            <button type="button" data-fc-filter="part-1" class="khtn-seg-btn text-sm">📘 Part 1 (18)</button>
+            <button type="button" data-fc-filter="part-2" class="khtn-seg-btn text-sm">📗 Part 2 (18)</button>
+            <button type="button" data-fc-filter="retry" class="khtn-seg-btn text-sm">😅 Luyện lại (<span id="fcRetryCount">0</span>)</button>
+          </div>
+          <button id="fcShuffleBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🔀 Xáo thẻ</button>
+        </div>
+
+        <!-- Thẻ Flashcard 2 mặt -->
+        <div id="fcCardMount"></div>
+
+        <!-- Điều hướng thẻ -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button id="fcPrevBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">← Thẻ trước</button>
+          <div id="fcIndexLabel" class="text-base font-extrabold khtn-nums">Thẻ 1 / 36</div>
+          <button id="fcNextBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Thẻ tiếp →</button>
+        </div>
+      </div>
+
+      <!-- Phần B: Bảng Ma trận 18 mục Che ô -->
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-exam);">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🙈 Bảng Ma trận Thuật ngữ &amp; Khái niệm Che ô (18 mục cốt lõi)</h2>
+          <p class="text-base khtn-muted">Bật chế độ Che ô để tự kiểm tra trí nhớ chủ động (Active Recall). Cột thuật ngữ và nút nghe 🔊 EN luôn giữ mở; chạm vào từng ô bị che để lật đáp án!</p>
+        </div>
+
+        <div class="khtn-mask-bar">
+          <div id="matrixPartGroup" class="khtn-seg-group" role="tablist" aria-label="Lọc bảng ma trận theo Part">
+            <button type="button" data-mx-part="all" class="khtn-seg-btn is-active text-sm">Tất cả (18)</button>
+            <button type="button" data-mx-part="part-1" class="khtn-seg-btn text-sm">📘 Part 1 (9)</button>
+            <button type="button" data-mx-part="part-2" class="khtn-seg-btn text-sm">📗 Part 2 (9)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="matrixMaskToggle" type="button" class="khtn-cta min-h-[44px] text-sm font-bold">🙈 Bật Che ô</button>
+            <button id="matrixRevealAll" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">👁️ Mở hết</button>
+          </div>
+        </div>
+
+        <div id="matrixTableWrap" class="overflow-x-auto rounded-xl border" style="border-color: var(--border);">
+          <table class="toan-table">
+            <thead>
+              <tr>
+                <th class="min-w-[210px]">Unit &amp; Thuật ngữ (🔊 EN)</th>
+                <th class="min-w-[260px]">Bản chất khoa học (EN + VI)</th>
+                <th class="min-w-[260px]">Bẫy đề &amp; Ví dụ thực tế</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: 12 CÂU TỰ LUẬN & GIẢI THÍCH SONG NGỮ ==================== -->
+    <section id="panel-tu-luan" class="hidden space-y-6" aria-label="12 câu tự luận và giải thích khoa học song ngữ">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-part2);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">✍️ 12 Câu Tự luận &amp; Giải thích Khoa học Trọng tâm</h2>
+            <p class="text-base khtn-muted">Giữ trọn 100% từ khóa tiếng Anh ăn điểm barem và giải thích bản chất tiếng Việt cho cả 6 Units (2 câu / Unit).</p>
+          </div>
+          <div id="essayMasteryText" class="text-sm font-extrabold px-3 py-2 rounded-xl khtn-nums" style="background: var(--sci-part2-soft); color: var(--sci-part2);">Đã thuộc 0 / 12 câu</div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="essayModeGroup" class="khtn-seg-group" role="tablist" aria-label="Chế độ học tự luận">
+            <button type="button" data-es-mode="list" class="khtn-seg-btn is-active text-sm">📋 Danh sách dàn ý đầy đủ</button>
+            <button type="button" data-es-mode="flashcard" class="khtn-seg-btn text-sm">🃏 Lật thẻ Flashcard</button>
+          </div>
+          <div id="essayPartGroup" class="khtn-seg-group" role="tablist" aria-label="Lọc tự luận theo Part">
+            <button type="button" data-es-part="all" class="khtn-seg-btn is-active text-sm">Tất cả (12)</button>
+            <button type="button" data-es-part="Part 1" class="khtn-seg-btn text-sm">📘 Part 1 (6)</button>
+            <button type="button" data-es-part="Part 2" class="khtn-seg-btn text-sm">📗 Part 2 (6)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="essayContentMount" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== PANEL 4: PHÒNG THI THỬ 20 CÂU (1 CÂU / MÀN HÌNH) ==================== -->
+    <section id="panel-thi-thu" class="hidden space-y-6" aria-label="Phòng thi thử 20 câu song ngữ thang 10">
+      <div class="khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-exam);">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">📝 Phòng Thi Thử Song ngữ — 20 câu (Thang 10)</h2>
+            <p class="text-base khtn-muted">10 câu Part 1 + 10 câu Part 2 (0,5 điểm/câu), tập trung 1 câu trên mỗi màn hình gồm thuật ngữ EN, Fair Test, đồ thị và vận dụng mới.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mockBestBadge" class="inline-flex items-center px-3 min-h-[44px] rounded-xl text-sm font-bold khtn-nums" style="background: var(--sci-exam-soft); color: var(--sci-exam);">🏆 Kỉ lục: Chưa thi</span>
+            <span id="mockModeBadge" class="inline-flex items-center px-3 min-h-[44px] rounded-xl text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Đề chuẩn 20 câu</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="mockAnsweredText" class="text-base font-bold khtn-nums">Đã chọn: 0 / 20 câu</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="mockSubmitBtn" type="button" class="khtn-cta min-h-[44px] text-sm font-extrabold">✅ Nộp bài chấm điểm</button>
+            <button id="mockResetAllBtn" type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🔄 Làm lại đủ 20 câu</button>
+          </div>
+        </div>
+
+        <!-- Dải nhảy nhanh 20 câu -->
+        <div id="mockJumpStrip" class="flex flex-wrap gap-2" aria-label="Chọn nhanh số câu hỏi"></div>
+      </div>
+
+      <!-- Khung kết quả sau khi nộp bài -->
+      <div id="mockResultBanner" class="hidden khtn-surface p-5 space-y-4" style="border-top: 3px solid var(--sci-part2);"></div>
+
+      <!-- Sân khấu 1 câu / màn hình -->
+      <div id="mockQuestionStage" class="khtn-surface p-5 sm:p-6 space-y-5"></div>
+
+      <!-- Danh sách chữa chi tiết sau khi nộp bài -->
+      <div id="mockReviewMount" class="hidden space-y-4"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/data/exam-arena-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DATA = window.SCIENCE6_EXAM_ARENA || {};
+      var UNIT_IDS = ['p1-u01', 'p1-u02', 'p1-u03', 'p2-u01', 'p2-u02', 'p2-u03'];
+      var SPRINT_BEST_KEY = 'science6_sprint_best';
+      var SPRINT_OK_KEY = 'science6_sprint_best_ok';
+      var PANELS = {
+        '#chien-luoc': 'panel-chien-luoc',
+        '#flashcard': 'panel-flashcard',
+        '#tu-luan': 'panel-tu-luan',
+        '#thi-thu': 'panel-thi-thu'
+      };
+
+      function byId(id) { return document.getElementById(id); }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function shuffleCopy(arr) {
+        var copy = (arr || []).slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getSprintBest() {
+        try { return Math.max(0, parseInt(localStorage.getItem(SPRINT_BEST_KEY) || '0', 10) || 0); } catch (e) { return 0; }
+      }
+
+      function saveSprintBest(score, okCount) {
+        try {
+          var prev = getSprintBest();
+          if (score > prev) localStorage.setItem(SPRINT_BEST_KEY, String(score));
+          var prevOk = parseInt(localStorage.getItem(SPRINT_OK_KEY) || '0', 10) || 0;
+          if (okCount > prevOk) localStorage.setItem(SPRINT_OK_KEY, String(okCount));
+        } catch (e) {}
+      }
+
+      function refreshAtlasSafe() {
+        if (window.SubjectAtlas && typeof window.SubjectAtlas.refresh === 'function') {
+          window.SubjectAtlas.refresh();
+        }
+      }
+
+      /* =====================================================================
+       * 1. ĐIỀU HƯỚNG SINGLE-TREE ATLAS (window.onAtlasRoute)
+       * ===================================================================== */
+      var activeRoute = '#chien-luoc';
+
+      function normalizeRoute(hash) {
+        var h = String(hash || '').trim();
+        if (h === '#glossary') return '#flashcard';
+        if (PANELS[h]) return h;
+        return '#chien-luoc';
+      }
+
+      function applyRoute(hash) {
+        var target = normalizeRoute(hash);
+        activeRoute = target;
+        Object.keys(PANELS).forEach(function (k) {
+          var sec = byId(PANELS[k]);
+          if (sec) sec.classList.toggle('hidden', k !== target);
+        });
+        if (target === '#chien-luoc') renderRankCard();
+        if (target === '#flashcard') { renderFlashcard(); renderMatrixTable(); }
+        if (target === '#tu-luan') renderEssays();
+        if (target === '#thi-thu') renderMockExam();
+      }
+
+      window.onAtlasRoute = function (hash) {
+        applyRoute(hash);
+      };
+
+      /* =====================================================================
+       * 2. LỚP 1: THANH CẤP BẬC & DANH HIỆU SỐNG (0%–100%)
+       * ===================================================================== */
+      function computeRankData() {
+        var api = window.SubjectProgress;
+        var all = api && api.getAll ? api.getAll() : { lessons: {}, hk1Tasks: {}, exams: {} };
+        var tasks = all.hk1Tasks || {};
+        var totalStars = 0;
+        UNIT_IDS.forEach(function (uid) {
+          var rec = api && api.getLessonStars ? api.getLessonStars(uid) : (all.lessons && all.lessons[uid]);
+          if (rec && rec.stars) totalStars += Math.min(5, Number(rec.stars) || 0);
+        });
+
+        var fcList = DATA.flashcards || [];
+        var fcDone = 0;
+        fcList.forEach(function (f) { if (tasks['fc-' + f.id]) fcDone += 1; });
+
+        var esList = DATA.essays || [];
+        var esDone = 0;
+        esList.forEach(function (e) { if (tasks['es-' + e.id]) esDone += 1; });
+
+        var sprintBest = getSprintBest();
+        var mockRec = api && api.getBestScore ? api.getBestScore('final') : null;
+        var mockBest = mockRec ? Number(mockRec.best) || 0 : 0;
+
+        var pct = Math.round(
+          (totalStars / 30) * 40 +
+          (fcList.length ? (fcDone / fcList.length) * 20 : 0) +
+          (esList.length ? (esDone / esList.length) * 15 : 0) +
+          Math.min(1, sprintBest / 150) * 10 +
+          (mockBest / 10) * 15
+        );
+        pct = Math.max(0, Math.min(100, pct));
+
+        var tier = { icon: '🧭', name: 'Tân binh', min: 0 };
+        if (pct >= 85) tier = { icon: '👑', name: 'Huyền thoại 10 Điểm', min: 85 };
+        else if (pct >= 55) tier = { icon: '🛡️', name: 'Chuyên gia 9+', min: 55 };
+        else if (pct >= 25) tier = { icon: '⚔️', name: 'Thám hiểm', min: 25 };
+
+        return {
+          pct: pct, tier: tier, totalStars: totalStars,
+          fcDone: fcDone, fcTotal: fcList.length,
+          esDone: esDone, esTotal: esList.length,
+          sprintBest: sprintBest, mockBest: mockBest, hasMock: !!mockRec
+        };
+      }
+
+      function renderRankCard() {
+        var r = computeRankData();
+        var headerBadge = byId('arenaRankBadge');
+        if (headerBadge) headerBadge.textContent = r.tier.icon + ' ' + r.tier.name + ' · ' + r.pct + '%';
+
+        var titleEl = byId('rankTitleMain');
+        if (titleEl) titleEl.textContent = r.tier.icon + ' Hạng hiện tại: ' + r.tier.name;
+
+        var pctEl = byId('rankPctText');
+        if (pctEl) pctEl.textContent = r.pct + '% tinh thông';
+
+        var bar = byId('rankProgressBar');
+        if (bar) bar.setAttribute('aria-valuenow', String(r.pct));
+
+        var fill = byId('rankFillBar');
+        if (fill) fill.style.width = r.pct + '%';
+
+        var tiers = document.querySelectorAll('#rankTiersRow [data-tier]');
+        tiers.forEach(function (sp) {
+          var min = parseInt(sp.getAttribute('data-tier'), 10) || 0;
+          sp.classList.toggle('is-reached', r.pct >= min);
+        });
+
+        var stStars = byId('statStarsVal');
+        if (stStars) stStars.textContent = r.totalStars + ' / 30';
+        var stFc = byId('statFcVal');
+        if (stFc) stFc.textContent = r.fcDone + ' / ' + r.fcTotal;
+        var stEs = byId('statEssayVal');
+        if (stEs) stEs.textContent = r.esDone + ' / ' + r.esTotal;
+        var stEx = byId('statExamVal');
+        if (stEx) {
+          var exPart = r.hasMock ? (r.mockBest + '/10') : 'Chưa thi';
+          stEx.textContent = exPart + ' · ' + r.sprintBest + 'đ';
+        }
+        var spBadge = byId('sprintBestBadge');
+        if (spBadge) spBadge.textContent = '🏅 Kỉ lục: ' + r.sprintBest + ' điểm';
+      }
+
+      /* =====================================================================
+       * 3. 6 NGUYÊN LÝ GỐC SONG NGỮ (UNITS 5A–5F)
+       * ===================================================================== */
+      function renderCorePrinciples() {
+        var grid = byId('corePrinciplesGrid');
+        if (!grid) return;
+        var items = DATA.corePrinciples || [];
+        grid.innerHTML = items.map(function (p, idx) {
+          return (
+            '<article class="khtn-surface p-5 flex flex-col justify-between gap-3.5" style="border-top: 3px solid ' + p.accent + ';">' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-sm font-bold" style="background: var(--surface-soft); color: ' + p.accent + ';">' + escapeHtml(p.part + ' · ' + p.branch) + '</span>' +
+                  '<span class="text-sm font-extrabold" style="color: var(--muted);">Nguyên lý #' + (idx + 1) + '</span>' +
+                '</div>' +
+                '<h3 class="text-lg font-extrabold">' + escapeHtml(p.title) + '</h3>' +
+                '<p class="text-base">' + escapeHtml(p.vi) + '</p>' +
+                '<div class="sci-en-line"><strong>Core Principle (EN):</strong> ' + escapeHtml(p.en) + '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<button type="button" class="sci-tts-btn sci-tts-vi" data-pr-tts="vi" data-pr-idx="' + idx + '">🔊 VI</button>' +
+                  '<button type="button" class="sci-tts-btn sci-tts-en" data-pr-tts="en" data-pr-idx="' + idx + '">🔊 EN</button>' +
+                '</div>' +
+                '<a href="' + escapeHtml(p.href) + '" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Mở Unit ' + escapeHtml(p.unit) + ' →</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-pr-tts]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-pr-idx'), 10);
+            var mode = btn.getAttribute('data-pr-tts');
+            var p = items[idx];
+            if (!p || !window.startTTS) return;
+            if (mode === 'en') window.startTTS('pr-en-' + p.unit, p.title + ' (EN)', p.en, 'en-US');
+            else window.startTTS('pr-vi-' + p.unit, p.title + ' (VI)', p.vi, 'vi-VN');
+          });
+        });
+      }
+
+      /* =====================================================================
+       * 4. LỚP 2: ĐẤU PHẢN XẠ 60 GIÂY (COMBO STREAK + WEB AUDIO SYNTH)
+       * ===================================================================== */
+      var sprint = {
+        running: false,
+        soundOn: true,
+        audioCtx: null,
+        queue: [],
+        idx: 0,
+        timeLeft: 60,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correct: 0,
+        answered: 0,
+        wrongs: [],
+        locked: false,
+        timerId: null,
+        nextTimerId: null
+      };
+
+      function getMultiplier(streak) {
+        if (streak >= 9) return 4;
+        if (streak >= 6) return 3;
+        if (streak >= 3) return 2;
+        return 1;
+      }
+
+      function playSynthSound(kind, streak) {
+        if (!sprint.soundOn) return;
+        try {
+          var AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          if (!sprint.audioCtx) sprint.audioCtx = new AudioCtor();
+          var ctx = sprint.audioCtx;
+          if (ctx.state === 'suspended') ctx.resume();
+
+          var now = ctx.currentTime;
+          function tone(freq, startOffset, dur, type, vol) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            gain.gain.setValueAtTime(vol || 0.12, now + startOffset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + dur);
+          }
+
+          if (kind === 'ok') {
+            var base = 520 + Math.min(streak, 10) * 28;
+            tone(base, 0, 0.12, 'triangle', 0.13);
+            tone(base * 1.25, 0.08, 0.16, 'triangle', 0.11);
+            if (streak > 0 && streak % 3 === 0) {
+              tone(base * 1.5, 0.16, 0.2, 'sine', 0.12);
+            }
+          } else if (kind === 'err') {
+            tone(240, 0, 0.16, 'sawtooth', 0.08);
+            tone(195, 0.1, 0.18, 'sine', 0.09);
+          } else if (kind === 'done') {
+            tone(523, 0, 0.14, 'triangle', 0.12);
+            tone(659, 0.12, 0.14, 'triangle', 0.12);
+            tone(784, 0.24, 0.28, 'triangle', 0.14);
+          }
+        } catch (e) {}
+      }
+
+      function updateSprintHud() {
+        var mult = getMultiplier(sprint.streak);
+        byId('sprintTimer').textContent = sprint.timeLeft + 's';
+        byId('sprintScore').textContent = String(sprint.score);
+        byId('sprintCombo').textContent = sprint.streak + ' (×' + mult + ')';
+        byId('sprintCount').textContent = sprint.answered + ' / ' + sprint.queue.length;
+      }
+
+      function renderSprintQuestion() {
+        if (!sprint.running) return;
+        if (sprint.idx >= sprint.queue.length) {
+          finishSprint();
+          return;
+        }
+        sprint.locked = false;
+        var q = sprint.queue[sprint.idx];
+        byId('sprintUnitTag').textContent = 'Unit ' + q.unit + ' · Câu ' + (sprint.idx + 1) + ' / ' + sprint.queue.length;
+        byId('sprintQuestionText').textContent = q.q;
+
+        var optMount = byId('sprintOptionsMount');
+        var letters = ['A', 'B', 'C', 'D'];
+        optMount.innerHTML = q.options.map(function (opt, i) {
+          return (
+            '<button type="button" class="khtn-blitz-opt" data-sp-opt="' + i + '">' +
+              '<span class="font-extrabold mr-1.5" style="color: var(--sci-lab);">' + letters[i] + '.</span> ' + escapeHtml(opt) +
+            '</button>'
+          );
+        }).join('');
+
+        optMount.querySelectorAll('[data-sp-opt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            handleSprintAnswer(parseInt(btn.getAttribute('data-sp-opt'), 10));
+          });
+        });
+      }
+
+      function handleSprintAnswer(choiceIdx) {
+        if (!sprint.running || sprint.locked) return;
+        sprint.locked = true;
+        var q = sprint.queue[sprint.idx];
+        var isCorrect = choiceIdx === q.ans;
+        sprint.answered += 1;
+
+        var btns = document.querySelectorAll('#sprintOptionsMount [data-sp-opt]');
+        btns.forEach(function (b) {
+          var idx = parseInt(b.getAttribute('data-sp-opt'), 10);
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add('is-ok');
+          else if (idx === choiceIdx && !isCorrect) b.classList.add('is-err');
+        });
+
+        var fb = byId('sprintFeedback');
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+          sprint.streak += 1;
+          if (sprint.streak > sprint.maxStreak) sprint.maxStreak = sprint.streak;
+          var mult = getMultiplier(sprint.streak);
+          var pts = 10 * mult;
+          sprint.score += pts;
+          sprint.correct += 1;
+          playSynthSound('ok', sprint.streak);
+          fb.style.borderColor = 'var(--ok)';
+          fb.innerHTML = '✅ <strong>Chính xác (+' + pts + ' điểm · Combo ×' + mult + ')!</strong> ' + escapeHtml(q.explain);
+        } else {
+          sprint.streak = 0;
+          sprint.wrongs.push({
+            unit: q.unit,
+            q: q.q,
+            chosen: q.options[choiceIdx],
+            correct: q.options[q.ans],
+            explain: q.explain
+          });
+          playSynthSound('err', 0);
+          fb.style.borderColor = '#E11D48';
+          fb.innerHTML = '❌ <strong>Chưa trúng!</strong> Đáp án đúng: <strong>' + escapeHtml(q.options[q.ans]) + '</strong> — ' + escapeHtml(q.explain);
+        }
+
+        updateSprintHud();
+        clearTimeout(sprint.nextTimerId);
+        sprint.nextTimerId = setTimeout(function () {
+          if (!sprint.running) return;
+          sprint.idx += 1;
+          renderSprintQuestion();
+        }, 850);
+      }
+
+      function startSprint() {
+        clearInterval(sprint.timerId);
+        clearTimeout(sprint.nextTimerId);
+        sprint.running = true;
+        sprint.queue = shuffleCopy(DATA.sprintQuestions || []);
+        sprint.idx = 0;
+        sprint.timeLeft = 60;
+        sprint.score = 0;
+        sprint.streak = 0;
+        sprint.maxStreak = 0;
+        sprint.correct = 0;
+        sprint.answered = 0;
+        sprint.wrongs = [];
+        sprint.locked = false;
+
+        byId('sprintStartView').classList.add('hidden');
+        byId('sprintResultView').classList.add('hidden');
+        byId('sprintPlayView').classList.remove('hidden');
+        byId('sprintFeedback').classList.add('hidden');
+
+        updateSprintHud();
+        renderSprintQuestion();
+
+        sprint.timerId = setInterval(function () {
+          sprint.timeLeft -= 1;
+          updateSprintHud();
+          if (sprint.timeLeft <= 0) finishSprint();
+        }, 1000);
+      }
+
+      function finishSprint() {
+        if (!sprint.running) return;
+        sprint.running = false;
+        clearInterval(sprint.timerId);
+        clearTimeout(sprint.nextTimerId);
+        playSynthSound('done', sprint.maxStreak);
+
+        var prevBest = getSprintBest();
+        var isNewRecord = sprint.score > prevBest && sprint.score > 0;
+        saveSprintBest(sprint.score, sprint.correct);
+
+        if (window.SubjectProgress) {
+          if (window.SubjectProgress.markTaskDone) window.SubjectProgress.markTaskDone('sprint-played', true);
+          if (window.SubjectProgress.markNodeVisited) window.SubjectProgress.markNodeVisited('exam-sprint');
+        }
+        refreshAtlasSafe();
+        renderRankCard();
+
+        byId('sprintPlayView').classList.add('hidden');
+        byId('sprintResultView').classList.remove('hidden');
+
+        var banner = byId('sprintSummaryBanner');
+        banner.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="text-xl sm:text-2xl font-extrabold">🏁 Hết giờ! Điểm của Khải: <span class="khtn-nums" style="color: var(--sci-exam);">' + sprint.score + ' điểm</span></div>' +
+            (isNewRecord ? '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-extrabold" style="background: var(--sci-lab); color: #FFFFFF;">🎉 KỈ LỤC MỚI!</span>' : '') +
+          '</div>' +
+          '<p class="text-base">Đúng <strong>' + sprint.correct + ' / ' + sprint.answered + '</strong> câu · Chuỗi Combo cao nhất: <strong>🔥 ' + sprint.maxStreak + '</strong> · Kỉ lục cá nhân: <strong>' + getSprintBest() + ' điểm</strong>.</p>';
+
+        var wrongMount = byId('sprintWrongList');
+        if (!sprint.wrongs.length) {
+          wrongMount.innerHTML =
+            '<div class="khtn-sol-drawer"><strong>🌟 Không sai câu nào!</strong> Phản xạ cực bén trên cả 6 Units. Hãy thử vượt kỉ lục điểm số bằng cách tăng tốc độ chạm ở lượt tiếp theo nhé!</div>';
+        } else {
+          wrongMount.innerHTML =
+            '<h3 class="text-lg font-extrabold">🔎 Danh sách ' + sprint.wrongs.length + ' câu vừa sai (đọc chốt ngay để không lặp lại):</h3>' +
+            sprint.wrongs.map(function (w, i) {
+              return (
+                '<div class="khtn-surface-soft p-4 rounded-xl border space-y-1.5" style="border-color: var(--border); border-left: 3px solid #E11D48;">' +
+                  '<div class="text-sm font-bold" style="color: var(--sci-lab);">Câu sai #' + (i + 1) + ' · Unit ' + escapeHtml(w.unit) + '</div>' +
+                  '<div class="text-base font-extrabold">' + escapeHtml(w.q) + '</div>' +
+                  '<p class="text-base">Bạn chọn: <strong style="color: #E11D48;">' + escapeHtml(w.chosen) + '</strong> · Đáp án đúng: <strong style="color: var(--ok);">' + escapeHtml(w.correct) + '</strong></p>' +
+                  '<p class="text-base khtn-muted">💡 ' + escapeHtml(w.explain) + '</p>' +
+                '</div>'
+              );
+            }).join('');
+        }
+      }
+
+      /* =====================================================================
+       * 5. LỚP 3A: FLASHCARD 36 THUẬT NGỮ GLOSSARY & BẢNG MA TRẬN CHE Ô
+       * ===================================================================== */
+      var fcState = {
+        filter: 'all',
+        order: (DATA.flashcards || []).slice(),
+        idx: 0,
+        flipped: false
+      };
+
+      function getTaskMap() {
+        var all = window.SubjectProgress && window.SubjectProgress.getAll ? window.SubjectProgress.getAll() : {};
+        return all.hk1Tasks || {};
+      }
+
+      function getFilteredFlashcards() {
+        var tasks = getTaskMap();
+        return fcState.order.filter(function (item) {
+          if (fcState.filter === 'part-1') return item.part === 'part-1';
+          if (fcState.filter === 'part-2') return item.part === 'part-2';
+          if (fcState.filter === 'retry') return !!tasks['fc-retry-' + item.id];
+          return true;
+        });
+      }
+
+      function renderFlashcard() {
+        var tasks = getTaskMap();
+        var allCards = DATA.flashcards || [];
+        var masteredCount = 0;
+        var retryCount = 0;
+        allCards.forEach(function (c) {
+          if (tasks['fc-' + c.id]) masteredCount += 1;
+          if (tasks['fc-retry-' + c.id]) retryCount += 1;
+        });
+
+        byId('fcStatusText').textContent = 'Đã thuộc ' + masteredCount + ' / ' + allCards.length + ' từ';
+        byId('fcRetryCount').textContent = String(retryCount);
+
+        var list = getFilteredFlashcards();
+        var mount = byId('fcCardMount');
+        if (!list.length) {
+          byId('fcIndexLabel').textContent = '0 / 0 thẻ';
+          mount.innerHTML =
+            '<div class="khtn-surface-soft p-6 rounded-2xl border text-center space-y-3" style="border-color: var(--border);">' +
+              '<p class="text-base font-bold">🎉 Tuyệt vời! Không có thuật ngữ nào trong danh sách Luyện lại.</p>' +
+              '<p class="text-base khtn-muted">Khi lật mặt sau Flashcard, bấm nút "😅 Luyện lại" với từ nào chưa nhớ để gom vào luyện tập riêng tại đây.</p>' +
+              '<button type="button" id="fcBackAllBtn" class="khtn-cta min-h-[44px] text-sm font-bold">Xem lại đủ 36 thuật ngữ</button>' +
+            '</div>';
+          var backBtn = byId('fcBackAllBtn');
+          if (backBtn) backBtn.addEventListener('click', function () { setFcFilter('all'); });
+          return;
+        }
+
+        if (fcState.idx >= list.length) fcState.idx = 0;
+        if (fcState.idx < 0) fcState.idx = list.length - 1;
+        var item = list[fcState.idx];
+        var isMastered = !!tasks['fc-' + item.id];
+        var isRetry = !!tasks['fc-retry-' + item.id];
+        var statusTag = isMastered
+          ? '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-part2-soft); color: var(--sci-part2);">😎 Đã trúng phóc</span>'
+          : (isRetry
+            ? '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-exam-soft); color: var(--sci-exam);">😅 Đang luyện lại</span>'
+            : '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold khtn-muted" style="background: var(--surface-soft);">Chưa tự đánh giá</span>');
+
+        byId('fcIndexLabel').textContent = 'Thẻ ' + (fcState.idx + 1) + ' / ' + list.length;
+
+        var frontHtml =
+          '<div class="khtn-essay-fc-card">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Unit ' + escapeHtml(item.unit) + ' · ' + (item.part === 'part-1' ? 'Part 1' : 'Part 2') + '</span>' +
+              statusTag +
+            '</div>' +
+            '<div class="py-3 text-center space-y-2.5">' +
+              '<div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--ink);">' + escapeHtml(item.term) + '</div>' +
+              (item.pron ? '<div class="text-base font-semibold khtn-muted">Phát âm SGK: ' + escapeHtml(item.pron) + '</div>' : '') +
+              '<div class="pt-1 flex justify-center">' +
+                '<button type="button" id="fcSpeakEnFront" class="sci-tts-btn sci-tts-en">🔊 Nghe EN</button>' +
+              '</div>' +
+              '<p class="text-base khtn-muted pt-1">⏱️ Tự nhẩm nghĩa tiếng Việt và bản chất trong 5 giây rồi lật thẻ kiểm tra nhé!</p>' +
+            '</div>' +
+            '<div class="flex justify-center">' +
+              '<button type="button" id="fcFlipBtn" class="khtn-cta min-h-[48px] px-6 text-base font-extrabold">🔄 Lật xem đáp án</button>' +
+            '</div>' +
+          '</div>';
+
+        var backHtml =
+          '<div class="khtn-essay-fc-card" style="border-top-color: var(--sci-part2);">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-part2-soft); color: var(--sci-part2);">Unit ' + escapeHtml(item.unit) + ' · ' + escapeHtml(item.term) + '</span>' +
+              statusTag +
+            '</div>' +
+            '<div class="space-y-3">' +
+              '<div class="text-xl sm:text-2xl font-extrabold" style="color: var(--sci-part1);">' + escapeHtml(item.vi) + '</div>' +
+              '<div class="khtn-surface-soft p-4 rounded-xl border space-y-2" style="border-color: var(--border);">' +
+                '<p class="text-base"><strong>🔑 Bản chất khoa học:</strong> ' + escapeHtml(item.principle) + '</p>' +
+                '<p class="text-base"><strong>🌍 Ví dụ thực tế:</strong> ' + escapeHtml(item.example) + '</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-3 pt-1">' +
+                '<div class="flex flex-wrap gap-2">' +
+                  '<button type="button" id="fcSpeakEnBack" class="sci-tts-btn sci-tts-en">🔊 Nghe EN</button>' +
+                  '<button type="button" id="fcSpeakViBack" class="sci-tts-btn sci-tts-vi">🔊 Nghe VI</button>' +
+                  '<button type="button" id="fcFlipBackBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">↩️ Về mặt trước</button>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-2">' +
+                  '<button type="button" id="fcRateOk" class="khtn-cta min-h-[44px] text-sm font-extrabold" style="background: var(--ok); color: #FFFFFF;">😎 Trúng phóc</button>' +
+                  '<button type="button" id="fcRateRetry" class="khtn-cta-subtle min-h-[44px] text-sm font-extrabold">😅 Luyện lại</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        mount.innerHTML = fcState.flipped ? backHtml : frontHtml;
+
+        if (!fcState.flipped) {
+          byId('fcFlipBtn').addEventListener('click', function () { fcState.flipped = true; renderFlashcard(); });
+          byId('fcSpeakEnFront').addEventListener('click', function () {
+            if (window.startTTS) window.startTTS('fc-en-' + item.id, item.term, item.ttsEn, 'en-US');
+          });
+        } else {
+          byId('fcFlipBackBtn').addEventListener('click', function () { fcState.flipped = false; renderFlashcard(); });
+          byId('fcSpeakEnBack').addEventListener('click', function () {
+            if (window.startTTS) window.startTTS('fc-en-' + item.id, item.term, item.ttsEn, 'en-US');
+          });
+          byId('fcSpeakViBack').addEventListener('click', function () {
+            if (window.startTTS) window.startTTS('fc-vi-' + item.id, item.vi, item.ttsVi, 'vi-VN');
+          });
+          byId('fcRateOk').addEventListener('click', function () {
+            if (window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+              window.SubjectProgress.markTaskDone('fc-' + item.id, true);
+              window.SubjectProgress.markTaskDone('fc-retry-' + item.id, false);
+              if (window.SubjectProgress.markNodeVisited) window.SubjectProgress.markNodeVisited('exam-flashcard');
+            }
+            fcState.flipped = false;
+            fcState.idx = (fcState.idx + 1) % Math.max(1, getFilteredFlashcards().length);
+            renderRankCard();
+            renderFlashcard();
+            refreshAtlasSafe();
+          });
+          byId('fcRateRetry').addEventListener('click', function () {
+            if (window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+              window.SubjectProgress.markTaskDone('fc-' + item.id, false);
+              window.SubjectProgress.markTaskDone('fc-retry-' + item.id, true);
+            }
+            fcState.flipped = false;
+            fcState.idx = (fcState.idx + 1) % Math.max(1, list.length);
+            renderRankCard();
+            renderFlashcard();
+          });
+        }
+      }
+
+      function setFcFilter(key) {
+        fcState.filter = key;
+        fcState.idx = 0;
+        fcState.flipped = false;
+        document.querySelectorAll('#fcFilterGroup [data-fc-filter]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-fc-filter') === key);
+        });
+        renderFlashcard();
+      }
+
+      /* Bảng Ma trận 18 mục Che ô */
+      var mxState = { part: 'all', masked: false };
+
+      function renderMatrixTable() {
+        var rows = (DATA.matrixRows || []).filter(function (r) {
+          return mxState.part === 'all' || r.part === mxState.part;
+        });
+        var wrap = byId('matrixTableWrap');
+        wrap.classList.toggle('khtn-mask-active', mxState.masked);
+        byId('matrixMaskToggle').textContent = mxState.masked ? '🔓 Tắt Che ô' : '🙈 Bật Che ô';
+
+        var tbody = byId('matrixTableBody');
+        tbody.innerHTML = rows.map(function (r, idx) {
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="sci-term-cell">' +
+                  '<div>' +
+                    '<div class="text-sm font-bold" style="color: var(--sci-lab);">Unit ' + escapeHtml(r.unit) + ' · ' + (r.part === 'part-1' ? 'Part 1' : 'Part 2') + '</div>' +
+                    '<div class="text-base font-extrabold">' + escapeHtml(r.term) + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="sci-tts-btn sci-tts-en shrink-0" data-mx-tts="' + idx + '" aria-label="Nghe phát âm tiếng Anh">🔊 EN</button>' +
+                '</div>' +
+              '</td>' +
+              '<td class="khtn-mask-cell" tabindex="0">' + escapeHtml(r.core) + '</td>' +
+              '<td class="khtn-mask-cell" tabindex="0">' + escapeHtml(r.trap) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('[data-mx-tts]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var r = rows[parseInt(btn.getAttribute('data-mx-tts'), 10)];
+            if (r && window.startTTS) window.startTTS('mx-' + r.unit + '-' + r.term, r.term, r.ttsEn, 'en-US');
+          });
+        });
+
+        tbody.querySelectorAll('.khtn-mask-cell').forEach(function (cell) {
+          function toggleCell() {
+            if (!mxState.masked) return;
+            cell.classList.toggle('is-revealed');
+          }
+          cell.addEventListener('click', toggleCell);
+          cell.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCell(); }
+          });
+        });
+      }
+
+      /* =====================================================================
+       * 6. LỚP 3B: 12 CÂU TỰ LUẬN SONG NGỮ (DANH SÁCH <-> FLASHCARD)
+       * ===================================================================== */
+      var esState = { mode: 'list', part: 'all', idx: 0, flipped: false };
+
+      function getFilteredEssays() {
+        return (DATA.essays || []).filter(function (item) {
+          return esState.part === 'all' || item.part === esState.part;
+        });
+      }
+
+      function renderEssayBodyHtml(item) {
+        var kwHtml = (item.keywords || []).map(function (kw) {
+          return '<span class="sci-term">' + escapeHtml(kw) + '</span>';
+        }).join(' ');
+        return (
+          '<div class="space-y-3">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="text-sm font-extrabold" style="color: var(--sci-exam);">🔑 Từ khóa ăn điểm barem:</span>' + kwHtml +
+            '</div>' +
+            '<div class="sci-en-line"><strong>📝 Đáp án mẫu tiếng Anh (Model Answer):</strong> ' + escapeHtml(item.modelEn) + '</div>' +
+            '<div class="khtn-sol-drawer"><strong>🇻🇳 Giải thích bản chất:</strong> ' + escapeHtml(item.explainVi) + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderEssays() {
+        var tasks = getTaskMap();
+        var allEssays = DATA.essays || [];
+        var doneCount = 0;
+        allEssays.forEach(function (e) { if (tasks['es-' + e.id]) doneCount += 1; });
+        byId('essayMasteryText').textContent = 'Đã thuộc ' + doneCount + ' / ' + allEssays.length + ' câu';
+
+        var list = getFilteredEssays();
+        var mount = byId('essayContentMount');
+
+        if (esState.mode === 'list') {
+          mount.innerHTML = list.map(function (item, idx) {
+            var isDone = !!tasks['es-' + item.id];
+            return (
+              '<article class="khtn-surface p-5 space-y-3.5" style="border-left: 3.5px solid ' + (isDone ? 'var(--ok)' : 'var(--sci-part2)') + ';">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Câu ' + (idx + 1) + ' · Unit ' + escapeHtml(item.unit) + ' · ' + escapeHtml(item.part) + '</span>' +
+                  (isDone
+                    ? '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-part2-soft); color: var(--sci-part2);">😎 Đã trúng phóc</span>'
+                    : '<span class="text-sm font-semibold khtn-muted">Chưa đánh dấu thuộc</span>') +
+                '</div>' +
+                '<div class="space-y-1">' +
+                  '<h3 class="text-lg font-extrabold">' + escapeHtml(item.questionEn) + '</h3>' +
+                  '<p class="text-base khtn-muted">' + escapeHtml(item.questionVi) + '</p>' +
+                '</div>' +
+                renderEssayBodyHtml(item) +
+                '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    '<button type="button" class="sci-tts-btn sci-tts-en" data-es-tts="en" data-es-id="' + item.id + '">🔊 EN</button>' +
+                    '<button type="button" class="sci-tts-btn sci-tts-vi" data-es-tts="vi" data-es-id="' + item.id + '">🔊 VI</button>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap gap-2">' +
+                    '<button type="button" class="khtn-cta min-h-[44px] text-sm font-bold" style="background: var(--ok); color: #FFFFFF;" data-es-rate="ok" data-es-id="' + item.id + '">😎 Trúng phóc</button>' +
+                    '<button type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold" data-es-rate="retry" data-es-id="' + item.id + '">😅 Luyện lại</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        } else {
+          if (esState.idx >= list.length) esState.idx = 0;
+          if (esState.idx < 0) esState.idx = list.length - 1;
+          var cur = list[esState.idx];
+          var curDone = !!tasks['es-' + cur.id];
+          mount.innerHTML =
+            '<div class="khtn-essay-fc-card">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">Thẻ ' + (esState.idx + 1) + ' / ' + list.length + ' · Unit ' + escapeHtml(cur.unit) + ' · ' + escapeHtml(cur.part) + '</span>' +
+                (curDone
+                  ? '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-part2-soft); color: var(--sci-part2);">😎 Đã trúng phóc</span>'
+                  : '<span class="text-sm font-semibold khtn-muted">Thử tự nói ý chính trong 5 giây!</span>') +
+              '</div>' +
+              '<div class="space-y-1.5">' +
+                '<h3 class="text-xl font-extrabold">' + escapeHtml(cur.questionEn) + '</h3>' +
+                '<p class="text-base khtn-muted">' + escapeHtml(cur.questionVi) + '</p>' +
+              '</div>' +
+              (esState.flipped
+                ? (
+                  renderEssayBodyHtml(cur) +
+                  '<div class="flex flex-wrap items-center justify-between gap-2 pt-2">' +
+                    '<div class="flex flex-wrap gap-2">' +
+                      '<button type="button" class="sci-tts-btn sci-tts-en" data-es-tts="en" data-es-id="' + cur.id + '">🔊 EN</button>' +
+                      '<button type="button" class="sci-tts-btn sci-tts-vi" data-es-tts="vi" data-es-id="' + cur.id + '">🔊 VI</button>' +
+                      '<button type="button" id="esFlipBackBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">🙈 Úp lại câu hỏi</button>' +
+                    '</div>' +
+                    '<div class="flex flex-wrap gap-2">' +
+                      '<button type="button" class="khtn-cta min-h-[44px] text-sm font-bold" style="background: var(--ok); color: #FFFFFF;" data-es-rate="ok" data-es-id="' + cur.id + '">😎 Trúng phóc</button>' +
+                      '<button type="button" class="khtn-cta-subtle min-h-[44px] text-sm font-bold" data-es-rate="retry" data-es-id="' + cur.id + '">😅 Luyện lại</button>' +
+                    '</div>' +
+                  '</div>'
+                )
+                : (
+                  '<div class="khtn-surface-soft p-5 rounded-xl border text-center space-y-3" style="border-color: var(--border);">' +
+                    '<p class="text-base">🗣️ Khải hãy tự nêu 3 từ khóa tiếng Anh quan trọng nhất trước khi lật barem nhé!</p>' +
+                    '<button type="button" id="esFlipOpenBtn" class="khtn-cta min-h-[48px] px-6 text-base font-extrabold">🔄 Lật xem barem &amp; đáp án mẫu</button>' +
+                  '</div>'
+                )
+              ) +
+              '<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border);">' +
+                '<button type="button" id="esPrevBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">← Câu trước</button>' +
+                '<span class="text-base font-extrabold khtn-nums">Câu ' + (esState.idx + 1) + ' / ' + list.length + '</span>' +
+                '<button type="button" id="esNextBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">Câu tiếp →</button>' +
+              '</div>' +
+            '</div>';
+
+          var openBtn = byId('esFlipOpenBtn');
+          if (openBtn) openBtn.addEventListener('click', function () { esState.flipped = true; renderEssays(); });
+          var closeBtn = byId('esFlipBackBtn');
+          if (closeBtn) closeBtn.addEventListener('click', function () { esState.flipped = false; renderEssays(); });
+          byId('esPrevBtn').addEventListener('click', function () { esState.idx -= 1; esState.flipped = false; renderEssays(); });
+          byId('esNextBtn').addEventListener('click', function () { esState.idx += 1; esState.flipped = false; renderEssays(); });
+        }
+
+        mount.querySelectorAll('[data-es-tts]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-es-id');
+            var lang = btn.getAttribute('data-es-tts');
+            var found = allEssays.find(function (x) { return x.id === id; });
+            if (!found || !window.startTTS) return;
+            if (lang === 'en') window.startTTS('es-en-' + id, 'Unit ' + found.unit + ' (EN)', found.ttsEn, 'en-US');
+            else window.startTTS('es-vi-' + id, 'Unit ' + found.unit + ' (VI)', found.ttsVi, 'vi-VN');
+          });
+        });
+
+        mount.querySelectorAll('[data-es-rate]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-es-id');
+            var isOk = btn.getAttribute('data-es-rate') === 'ok';
+            if (window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+              window.SubjectProgress.markTaskDone('es-' + id, isOk);
+              if (isOk && window.SubjectProgress.markNodeVisited) window.SubjectProgress.markNodeVisited('exam-essay');
+            }
+            if (esState.mode === 'flashcard') {
+              esState.idx = (esState.idx + 1) % Math.max(1, list.length);
+              esState.flipped = false;
+            }
+            renderRankCard();
+            renderEssays();
+            refreshAtlasSafe();
+          });
+        });
+      }
+
+      /* =====================================================================
+       * 7. PHÒNG THI THỬ 20 CÂU (1 CÂU / MÀN HÌNH + CHỈ LÀM LẠI CÂU SAI)
+       * ===================================================================== */
+      var mock = {
+        questions: (DATA.mockExam || []).slice(),
+        isRetryWrong: false,
+        idx: 0,
+        answers: {},
+        submitted: false
+      };
+
+      function startMockRun(list, isRetryWrong) {
+        mock.questions = list.slice();
+        mock.isRetryWrong = !!isRetryWrong;
+        mock.idx = 0;
+        mock.answers = {};
+        mock.submitted = false;
+        byId('mockResultBanner').classList.add('hidden');
+        byId('mockReviewMount').classList.add('hidden');
+        byId('mockQuestionStage').classList.remove('hidden');
+        renderMockExam();
+      }
+
+      function renderMockExam() {
+        var total = mock.questions.length;
+        if (!total) return;
+        if (mock.idx >= total) mock.idx = 0;
+        if (mock.idx < 0) mock.idx = total - 1;
+
+        var bestRec = window.SubjectProgress && window.SubjectProgress.getBestScore
+          ? window.SubjectProgress.getBestScore('final') : null;
+        byId('mockBestBadge').textContent = bestRec ? ('🏆 Kỉ lục: ' + bestRec.best + ' / 10') : '🏆 Kỉ lục: Chưa thi';
+        byId('mockModeBadge').textContent = mock.isRetryWrong
+          ? ('🔁 Luyện lại ' + total + ' câu sai') : ('Đề chuẩn ' + total + ' câu');
+
+        var answeredCount = Object.keys(mock.answers).length;
+        byId('mockAnsweredText').textContent = 'Đã chọn: ' + answeredCount + ' / ' + total + ' câu';
+
+        var submitBtn = byId('mockSubmitBtn');
+        submitBtn.disabled = mock.submitted;
+        submitBtn.classList.toggle('opacity-60', mock.submitted);
+
+        /* Dải nhảy nhanh số câu */
+        var jumpStrip = byId('mockJumpStrip');
+        jumpStrip.innerHTML = mock.questions.map(function (q, i) {
+          var chosen = mock.answers[q.id];
+          var isCur = i === mock.idx;
+          var styleStr = '';
+          if (mock.submitted) {
+            var ok = chosen === q.ans;
+            styleStr = ok
+              ? 'border-color: var(--ok); background: var(--sci-part2-soft); color: var(--sci-part2);'
+              : 'border-color: #E11D48; background: rgba(225,29,72,0.12); color: #E11D48;';
+          } else if (isCur) {
+            styleStr = 'border-color: var(--sci-exam); background: var(--sci-exam); color: #FFFFFF;';
+          } else if (chosen !== undefined) {
+            styleStr = 'border-color: var(--sci-lab); background: var(--sci-lab-soft); color: var(--sci-lab);';
+          }
+          return (
+            '<button type="button" data-mq-jump="' + i + '" class="toan-preset-btn min-w-[44px] min-h-[44px] px-2 text-sm font-extrabold khtn-nums" style="' + styleStr + '">' + (i + 1) + '</button>'
+          );
+        }).join('');
+
+        jumpStrip.querySelectorAll('[data-mq-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            mock.idx = parseInt(btn.getAttribute('data-mq-jump'), 10);
+            renderMockExam();
+          });
+        });
+
+        /* Render 1 câu hỏi hiện tại */
+        var cur = mock.questions[mock.idx];
+        var chosenVal = mock.answers[cur.id];
+        var letters = ['A', 'B', 'C', 'D'];
+        var stage = byId('mockQuestionStage');
+
+        stage.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-extrabold khtn-nums" style="background: var(--sci-exam-soft); color: var(--sci-exam);">Câu ' + (mock.idx + 1) + ' / ' + total + '</span>' +
+              '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-part1-soft); color: var(--sci-part1);">' + escapeHtml(cur.part + ' · Unit ' + cur.unit) + '</span>' +
+              '<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold" style="background: var(--sci-lab-soft); color: var(--sci-lab);">' + escapeHtml(cur.type) + '</span>' +
+            '</div>' +
+            '<button type="button" id="mockSpeakEnBtn" class="sci-tts-btn sci-tts-en">🔊 Nghe EN</button>' +
+          '</div>' +
+          '<div class="space-y-1.5">' +
+            '<h3 class="text-lg sm:text-xl font-extrabold leading-snug">' + escapeHtml(cur.qEn) + '</h3>' +
+            '<p class="text-base khtn-muted">' + escapeHtml(cur.qVi) + '</p>' +
+          '</div>' +
+          '<div class="space-y-2.5">' +
+            cur.options.map(function (opt, i) {
+              var cls = 'toan-exam-opt';
+              if (mock.submitted) {
+                if (i === cur.ans) cls += ' is-ok';
+                else if (chosenVal === i && i !== cur.ans) cls += ' is-err';
+              } else if (chosenVal === i) {
+                cls += ' is-chosen';
+              }
+              return (
+                '<button type="button" class="' + cls + '" data-mq-opt="' + i + '"' + (mock.submitted ? ' disabled' : '') + '>' +
+                  '<span class="font-extrabold shrink-0" style="color: var(--sci-lab);">' + letters[i] + '.</span>' +
+                  '<span>' + escapeHtml(opt) + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+          (mock.submitted
+            ? '<div class="khtn-sol-drawer"><strong>💡 Giải thích đáp án:</strong> ' + escapeHtml(cur.explain) + '</div>'
+            : '') +
+          '<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border);">' +
+            '<button type="button" id="mockPrevBtn" class="khtn-cta-subtle min-h-[44px] text-sm font-bold"' + (mock.idx === 0 ? ' disabled' : '') + '>← Câu trước</button>' +
+            '<div class="flex flex-wrap gap-2">' +
+              (mock.idx === total - 1 && !mock.submitted
+                ? '<button type="button" id="mockSubmitBottomBtn" class="khtn-cta min-h-[44px] text-sm font-extrabold">✅ Nộp bài chấm điểm</button>'
+                : '<button type="button" id="mockNextBtn" class="khtn-cta min-h-[44px] text-sm font-bold"' + (mock.idx === total - 1 ? ' disabled' : '') + '>Câu tiếp →</button>') +
+            '</div>' +
+          '</div>';
+
+        byId('mockSpeakEnBtn').addEventListener('click', function () {
+          if (window.startTTS) window.startTTS('mq-' + cur.id, 'Question ' + (mock.idx + 1), cur.qEn, 'en-US');
+        });
+
+        stage.querySelectorAll('[data-mq-opt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (mock.submitted) return;
+            mock.answers[cur.id] = parseInt(btn.getAttribute('data-mq-opt'), 10);
+            renderMockExam();
+          });
+        });
+
+        var prevBtn = byId('mockPrevBtn');
+        if (prevBtn) prevBtn.addEventListener('click', function () { if (mock.idx > 0) { mock.idx -= 1; renderMockExam(); } });
+        var nextBtn = byId('mockNextBtn');
+        if (nextBtn) nextBtn.addEventListener('click', function () { if (mock.idx < total - 1) { mock.idx += 1; renderMockExam(); } });
+        var subBot = byId('mockSubmitBottomBtn');
+        if (subBot) subBot.addEventListener('click', submitMockExam);
+      }
+
+      function submitMockExam() {
+        if (mock.submitted) return;
+        var total = mock.questions.length;
+        var unanswered = total - Object.keys(mock.answers).length;
+        if (unanswered > 0 && !window.confirm('Khải còn ' + unanswered + ' câu chưa chọn đáp án. Bạn vẫn muốn nộp bài chấm điểm ngay chứ?')) {
+          return;
+        }
+
+        mock.submitted = true;
+        var correctCount = 0;
+        var wrongList = [];
+        mock.questions.forEach(function (q) {
+          if (mock.answers[q.id] === q.ans) correctCount += 1;
+          else wrongList.push(q);
+        });
+
+        var score10 = Math.round((correctCount / total) * 100) / 10;
+        if (!mock.isRetryWrong && window.SubjectProgress) {
+          if (window.SubjectProgress.saveExamScore) window.SubjectProgress.saveExamScore('final', score10);
+          if (window.SubjectProgress.markNodeVisited) window.SubjectProgress.markNodeVisited('exam-mock');
+          refreshAtlasSafe();
+          renderRankCard();
+        }
+
+        var praise = score10 >= 9
+          ? '👑 Đẳng cấp 9–10 điểm! Khải nắm rất chắc cả thuật ngữ tiếng Anh lẫn thí nghiệm Fair Test!'
+          : (score10 >= 7
+            ? '🛡️ Rất tốt! Chỉ cần bấm "Chỉ làm lại câu sai" để bịt kín vài lỗ hổng cuối cùng là chạm mốc 10 điểm!'
+            : '⚔️ Khởi động tốt rồi! Hãy xem kĩ phần chữa từng câu bên dưới rồi bấm "Chỉ làm lại câu sai" nhé!');
+
+        var banner = byId('mockResultBanner');
+        banner.classList.remove('hidden');
+        banner.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="space-y-1">' +
+              '<div class="text-sm font-bold" style="color: var(--sci-part2);">' + (mock.isRetryWrong ? '🔁 Kết quả lượt luyện lại câu sai' : '📊 Kết quả bài thi thử chuẩn 20 câu') + '</div>' +
+              '<div class="text-2xl sm:text-3xl font-extrabold khtn-nums">Điểm số: <span style="color: var(--sci-exam);">' + score10 + ' / 10</span> <span class="text-lg font-bold khtn-muted">(' + correctCount + ' / ' + total + ' câu đúng)</span></div>' +
+            '</div>' +
+            '<div class="flex flex-wrap gap-2">' +
+              (wrongList.length > 0
+                ? '<button type="button" id="mockRetryWrongBtn" class="khtn-cta min-h-[48px] text-sm font-extrabold">🔁 Chỉ làm lại ' + wrongList.length + ' câu sai</button>'
+                : '') +
+              '<button type="button" id="mockRedoFullBtn" class="khtn-cta-subtle min-h-[48px] text-sm font-bold">🔄 Làm lại đủ 20 câu</button>' +
+            '</div>' +
+          '</div>' +
+          '<p class="text-base">' + praise + '</p>';
+
+        var retryBtn = byId('mockRetryWrongBtn');
+        if (retryBtn) retryBtn.addEventListener('click', function () { startMockRun(wrongList, true); });
+        byId('mockRedoFullBtn').addEventListener('click', function () { startMockRun(DATA.mockExam || [], false); });
+
+        /* Chữa chi tiết toàn bộ các câu vừa làm */
+        var letters = ['A', 'B', 'C', 'D'];
+        var review = byId('mockReviewMount');
+        review.classList.remove('hidden');
+        review.innerHTML =
+          '<h3 class="text-xl font-extrabold">📋 Chữa chi tiết toàn bộ ' + total + ' câu vừa nộp</h3>' +
+          mock.questions.map(function (q, i) {
+            var chosen = mock.answers[q.id];
+            var ok = chosen === q.ans;
+            var chosenLabel = chosen === undefined ? 'Chưa chọn' : (letters[chosen] + '. ' + q.options[chosen]);
+            return (
+              '<article class="khtn-surface p-4 sm:p-5 space-y-2" style="border-left: 3.5px solid ' + (ok ? 'var(--ok)' : '#E11D48') + ';">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="text-sm font-extrabold" style="color: var(--sci-lab);">Câu ' + (i + 1) + ' · ' + escapeHtml(q.part + ' · Unit ' + q.unit + ' · ' + q.type) + '</span>' +
+                  '<span class="text-sm font-extrabold" style="color: ' + (ok ? 'var(--ok)' : '#E11D48') + ';">' + (ok ? '✅ Đúng (+0,5đ)' : '❌ Sai') + '</span>' +
+                '</div>' +
+                '<div class="text-base font-extrabold">' + escapeHtml(q.qEn) + '</div>' +
+                '<p class="text-base khtn-muted">' + escapeHtml(q.qVi) + '</p>' +
+                '<p class="text-base">Bạn chọn: <strong>' + escapeHtml(chosenLabel) + '</strong></p>' +
+                '<p class="text-base">Đáp án chuẩn: <strong style="color: var(--ok);">' + letters[q.ans] + '. ' + escapeHtml(q.options[q.ans]) + '</strong></p>' +
+                '<div class="khtn-surface-soft p-3.5 rounded-xl text-base">💡 ' + escapeHtml(q.explain) + '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+        renderMockExam();
+      }
+
+      /* =====================================================================
+       * 8. GẮN SỰ KIỆN & KHỞI CHẠY
+       * ===================================================================== */
+      function bindEvents() {
+        byId('sprintStartBtn').addEventListener('click', startSprint);
+        byId('sprintRestartMidBtn').addEventListener('click', startSprint);
+        byId('sprintReplayBtn').addEventListener('click', startSprint);
+        byId('sprintAudioBtn').addEventListener('click', function () {
+          sprint.soundOn = !sprint.soundOn;
+          var btn = byId('sprintAudioBtn');
+          btn.textContent = sprint.soundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+          btn.setAttribute('aria-pressed', sprint.soundOn ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('#fcFilterGroup [data-fc-filter]').forEach(function (b) {
+          b.addEventListener('click', function () { setFcFilter(b.getAttribute('data-fc-filter')); });
+        });
+        byId('fcShuffleBtn').addEventListener('click', function () {
+          fcState.order = shuffleCopy(fcState.order);
+          fcState.idx = 0;
+          fcState.flipped = false;
+          renderFlashcard();
+        });
+        byId('fcPrevBtn').addEventListener('click', function () { fcState.idx -= 1; fcState.flipped = false; renderFlashcard(); });
+        byId('fcNextBtn').addEventListener('click', function () { fcState.idx += 1; fcState.flipped = false; renderFlashcard(); });
+
+        document.querySelectorAll('#matrixPartGroup [data-mx-part]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            mxState.part = b.getAttribute('data-mx-part');
+            document.querySelectorAll('#matrixPartGroup [data-mx-part]').forEach(function (x) {
+              x.classList.toggle('is-active', x === b);
+            });
+            renderMatrixTable();
+          });
+        });
+        byId('matrixMaskToggle').addEventListener('click', function () {
+          mxState.masked = !mxState.masked;
+          renderMatrixTable();
+        });
+        byId('matrixRevealAll').addEventListener('click', function () {
+          document.querySelectorAll('#matrixTableBody .khtn-mask-cell').forEach(function (c) {
+            c.classList.add('is-revealed');
+          });
+        });
+
+        document.querySelectorAll('#essayModeGroup [data-es-mode]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            esState.mode = b.getAttribute('data-es-mode');
+            esState.flipped = false;
+            document.querySelectorAll('#essayModeGroup [data-es-mode]').forEach(function (x) {
+              x.classList.toggle('is-active', x === b);
+            });
+            renderEssays();
+          });
+        });
+        document.querySelectorAll('#essayPartGroup [data-es-part]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            esState.part = b.getAttribute('data-es-part');
+            esState.idx = 0;
+            esState.flipped = false;
+            document.querySelectorAll('#essayPartGroup [data-es-part]').forEach(function (x) {
+              x.classList.toggle('is-active', x === b);
+            });
+            renderEssays();
+          });
+        });
+
+        byId('mockSubmitBtn').addEventListener('click', submitMockExam);
+        byId('mockResetAllBtn').addEventListener('click', function () {
+          startMockRun(DATA.mockExam || [], false);
+        });
+      }
+
+      function init() {
+        renderCorePrinciples();
+        renderRankCard();
+        renderFlashcard();
+        renderMatrixTable();
+        renderEssays();
+        renderMockExam();
+        bindEvents();
+        applyRoute(window.location.hash || '#chien-luoc');
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>

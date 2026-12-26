@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="science_6_theme" />
+  <title>Science 6 Song ngữ · Bản đồ Cây Tri Thức (Lớp 6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .home-unit-card {
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .home-unit-card:hover {
+      transform: translateY(-2px);
+    }
+    .home-continue-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+    .home-continue-link:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+    .home-arena-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.875rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .home-arena-link:hover {
+      border-color: var(--sci-exam);
+      background-color: var(--sci-exam-soft);
+      transform: translateY(-1px);
+    }
+    .home-arena-link-primary {
+      background-color: var(--sci-exam);
+      border-color: var(--sci-exam);
+      color: #FFFFFF;
+    }
+    html.dark .home-arena-link-primary {
+      color: #0E151E;
+    }
+    .home-arena-link-primary:hover {
+      background-color: var(--sci-exam);
+      border-color: var(--sci-exam);
+      opacity: 0.94;
+      color: #FFFFFF;
+    }
+    html.dark .home-arena-link-primary:hover {
+      color: #0E151E;
+    }
+    .home-progress-fill {
+      transition: width 240ms var(--ease-out);
+    }
+    .home-unit-btn {
+      padding: 0.5rem 0.75rem;
+    }
+    .home-cta-part2 {
+      background-color: var(--sci-part2);
+    }
+    .home-cta-part2:hover {
+      background-color: #166534;
+    }
+    html.dark .home-cta-part2:hover {
+      background-color: #86EFAC;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-unit-card,
+      .home-continue-link,
+      .home-arena-link,
+      .home-progress-fill {
+        transition: none;
+      }
+      .home-unit-card:hover,
+      .home-arena-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="khtn-page" data-subject="science">
+  <header class="khtn-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 khtn-header-inner">
+      <a href="index.html" class="khtn-brand" aria-label="Trang chủ Science 6 Song ngữ">
+        <span class="khtn-brand-mark" aria-hidden="true">🧪</span>
+        <span class="font-extrabold text-base truncate">Science 6</span>
+      </a>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn min-h-[44px] text-sm font-bold" aria-label="Sao chép link trang chủ Science 6">
+          <span aria-hidden="true">🔗</span><span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn min-h-[44px] text-sm font-bold" aria-pressed="false" aria-label="Đổi giao diện Sáng Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- 1. Khối Mở Đầu Gọn & Bảng Tiến Độ Sống -->
+    <section class="space-y-4" aria-label="Tổng quan tiến độ học tập Science 6">
+      <div class="space-y-1.5">
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Science 6 Song ngữ — Bản đồ Cây Tri Thức</h1>
+        <p class="text-base khtn-muted khtn-prose">Chào Khải và lớp 6A03! Học hiểu sâu Nguyên lý gốc Anh – Việt, ôn nhanh 5 phút mỗi tối và thực hành trực tiếp 6 phòng thí nghiệm SVG.</p>
+      </div>
+
+      <div class="khtn-surface overflow-hidden" style="border-top: 3px solid var(--sci-part1);">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 sm:p-5">
+          <div class="space-y-1">
+            <div class="text-sm font-semibold khtn-muted">⭐ Tổng sao Quiz</div>
+            <div id="homeTotalStars" class="text-xl sm:text-2xl font-extrabold khtn-nums" style="color: var(--sci-exam);">0 / 30</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-sm font-semibold khtn-muted">✅ Bài đã ôn 5 phút</div>
+            <div id="homeLessonsDone" class="text-xl sm:text-2xl font-extrabold khtn-nums" style="color: var(--sci-part2);">0 / 30</div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-sm font-semibold khtn-muted">🏆 Điểm Thi thử cao nhất</div>
+            <div id="homeBestExam" class="text-xl sm:text-2xl font-extrabold khtn-nums" style="color: var(--sci-part1);">Chưa thi</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold khtn-muted">📈 Mức tinh thông</span>
+              <span id="homeMasteryPct" class="text-sm font-extrabold khtn-nums" style="color: var(--sci-lab);">0%</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full overflow-hidden" style="background: var(--surface-soft); border: 1px solid var(--border);" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeMasteryBarWrap" aria-label="Tỉ lệ tinh thông Science 6">
+              <div id="homeMasteryBar" class="h-full rounded-full home-progress-fill" style="width: 0%; background: var(--sci-part1);"></div>
+            </div>
+            <div id="homeMasteryRank" class="text-sm font-bold truncate" style="color: var(--ink);">🧭 Tân binh</div>
+          </div>
+        </div>
+
+        <div class="border-t px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color: var(--border); background: var(--surface-soft);">
+          <a id="homeContinueLink" href="p1-unit-01-keeping-healthy.html" class="home-continue-link min-h-[44px]">
+            <span class="text-lg shrink-0" aria-hidden="true">▶️</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold khtn-muted truncate" id="homeContinuePath">📘 Part 1 › Bắt đầu từ Unit đầu tiên</span>
+              <span class="block text-base font-extrabold truncate" id="homeContinueTitle">Học tiếp: Unit 5A · Keeping healthy</span>
+            </span>
+          </a>
+          <button id="homeOpenPickerBtn" type="button" class="khtn-cta min-h-[44px] shrink-0 text-sm font-bold">
+            <span aria-hidden="true">⚡</span><span>Chọn nhanh 30 Bài</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sơ Đồ Tư Duy Tổng Quan 1-đối-1 (Light/Dark Adaptive SVG) -->
+    <section class="space-y-3" aria-label="Sơ đồ tư duy tổng quan Science 6">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Bản đồ tư duy liên kết 6 Units</h2>
+        <span class="text-sm font-semibold khtn-muted">Chạm trực tiếp từng ô để mở bài học</span>
+      </div>
+
+      <div class="khtn-mindmap-stage">
+        <svg viewBox="0 0 920 350" class="w-full h-auto block" role="img" aria-label="Sơ đồ tư duy Science 6 Song ngữ gồm Part 1, Part 2, cầu nối 5C sang 5D, 6 Phòng Lab SVG và Đấu trường Tổng ôn">
+          <defs>
+            <marker id="mmBridgeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--active-beacon)" />
+            </marker>
+          </defs>
+
+          <!-- Nhãn cột Part 1 & Part 2 -->
+          <text x="20" y="16" font-size="11.5" font-weight="800" fill="var(--mm-hoa-ink)">📘 PART 1 · SINH HỌC &amp; HOÁ HỌC CƠ BẢN</text>
+          <text x="900" y="16" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--mm-sinh-ink)">📗 PART 2 · CHUYỂN THỂ &amp; VẬT LÍ</text>
+
+          <!-- Đường nối nhánh Part 1 (Trái) -->
+          <path d="M 358 108 C 322 108, 318 54, 282 54" fill="none" stroke="var(--sci-part1)" stroke-width="2.2" stroke-opacity="0.72" />
+          <path d="M 358 114 C 322 114, 318 128, 282 128" fill="none" stroke="var(--sci-part1)" stroke-width="2.2" stroke-opacity="0.72" />
+          <path d="M 358 124 C 322 124, 318 202, 282 202" fill="none" stroke="var(--sci-part1)" stroke-width="2.2" stroke-opacity="0.72" />
+
+          <!-- Đường nối nhánh Part 2 (Phải) -->
+          <path d="M 562 108 C 598 108, 602 54, 638 54" fill="none" stroke="var(--sci-part2)" stroke-width="2.2" stroke-opacity="0.72" />
+          <path d="M 562 114 C 598 114, 602 128, 638 128" fill="none" stroke="var(--sci-part2)" stroke-width="2.2" stroke-opacity="0.72" />
+          <path d="M 562 124 C 598 124, 602 202, 638 202" fill="none" stroke="var(--sci-part2)" stroke-width="2.2" stroke-opacity="0.72" />
+
+          <!-- Đường nối xuống 2 Trung tâm Thực hành & Tổng ôn -->
+          <path d="M 420 152 C 410 218, 288 220, 268 272" fill="none" stroke="var(--sci-lab)" stroke-width="2.2" stroke-opacity="0.75" />
+          <path d="M 500 152 C 510 218, 632 220, 652 272" fill="none" stroke="var(--sci-exam)" stroke-width="2.2" stroke-opacity="0.75" />
+
+          <!-- Cầu nối nhân-quả nét đứt: 5C Gases around us ↔ 5D Changing states -->
+          <path d="M 282 210 C 406 238, 594 226, 638 64" fill="none" stroke="var(--active-beacon)" stroke-width="2.2" stroke-dasharray="6 4" marker-start="url(#mmBridgeArrow)" marker-end="url(#mmBridgeArrow)" />
+          <rect x="350" y="206" width="220" height="24" rx="12" fill="var(--mm-bg)" stroke="var(--active-beacon)" stroke-width="1.3" />
+          <text x="460" y="222" text-anchor="middle" font-size="11.5" font-weight="800" class="mm-bridge-text">Nối mạch 3 thể → Chuyển thể</text>
+
+          <!-- Ô Trung Tâm -->
+          <a href="science-tong-quan-on-thi.html" class="mm-node-group" aria-label="Science 6 Song ngữ · 6 Units · 30 Lessons">
+            <rect x="358" y="74" width="204" height="78" rx="16" class="mm-core-rect" stroke-width="2.2" />
+            <text x="460" y="108" text-anchor="middle" font-size="16" font-weight="800" class="mm-core-title">Science 6 Song ngữ</text>
+            <text x="460" y="131" text-anchor="middle" font-size="12.5" font-weight="700" class="mm-core-sub">6 Units · 30 Lessons</text>
+          </a>
+
+          <!-- Cột Trái: Part 1 (Cyan) -->
+          <a href="p1-unit-01-keeping-healthy.html" class="mm-node-group" aria-label="Unit 5A Keeping healthy">
+            <rect x="18" y="26" width="264" height="56" rx="12" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="34" y="50" font-size="13.5" font-weight="800" class="mm-hoa-title">Unit 5A · Keeping healthy</text>
+            <text x="34" y="69" font-size="11.5" font-weight="600" class="mm-hoa-sub">Diet, Tim mạch, Cơ tay &amp; Drugs</text>
+          </a>
+
+          <a href="p1-unit-02-life-cycles.html" class="mm-node-group" aria-label="Unit 5B Life cycles">
+            <rect x="18" y="100" width="264" height="56" rx="12" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="34" y="124" font-size="13.5" font-weight="800" class="mm-hoa-title">Unit 5B · Life cycles</text>
+            <text x="34" y="143" font-size="11.5" font-weight="600" class="mm-hoa-sub">Phát tán hạt, Nảy mầm &amp; Vòng đời</text>
+          </a>
+
+          <a href="p1-unit-03-gases-around-us.html" class="mm-node-group" aria-label="Unit 5C Gases around us">
+            <rect x="18" y="174" width="264" height="56" rx="12" class="mm-hoa-rect" stroke-width="1.8" />
+            <text x="34" y="198" font-size="13.5" font-weight="800" class="mm-hoa-title">Unit 5C · Gases around us</text>
+            <text x="34" y="217" font-size="11.5" font-weight="600" class="mm-hoa-sub">3 thể vật chất, Cân khí &amp; Bay hơi</text>
+          </a>
+
+          <!-- Cột Phải: Part 2 (Emerald) -->
+          <a href="p2-unit-01-changing-states.html" class="mm-node-group" aria-label="Unit 5D Changing states">
+            <rect x="638" y="26" width="264" height="56" rx="12" class="mm-sinh-rect" stroke-width="1.8" />
+            <text x="654" y="50" font-size="13.5" font-weight="800" class="mm-sinh-title">Unit 5D · Changing states</text>
+            <text x="654" y="69" font-size="11.5" font-weight="600" class="mm-sinh-sub">Bay hơi, Ngưng tụ &amp; Vòng nước</text>
+          </a>
+
+          <a href="p2-unit-02-earth-sun-moon.html" class="mm-node-group" aria-label="Unit 5E Earth Sun and Moon">
+            <rect x="638" y="100" width="264" height="56" rx="12" class="mm-sinh-rect" stroke-width="1.8" />
+            <text x="654" y="124" font-size="13.5" font-weight="800" class="mm-sinh-title">Unit 5E · Earth, Sun &amp; Moon</text>
+            <text x="654" y="143" font-size="11.5" font-weight="600" class="mm-sinh-sub">Quay 24h, 4 Mùa &amp; Pha Mặt Trăng</text>
+          </a>
+
+          <a href="p2-unit-03-changing-sounds.html" class="mm-node-group" aria-label="Unit 5F Changing sounds">
+            <rect x="638" y="174" width="264" height="56" rx="12" class="mm-sinh-rect" stroke-width="1.8" />
+            <text x="654" y="198" font-size="13.5" font-weight="800" class="mm-sinh-title">Unit 5F · Changing sounds</text>
+            <text x="654" y="217" font-size="11.5" font-weight="600" class="mm-sinh-sub">Dao động, Pitch &amp; Cột không khí</text>
+          </a>
+
+          <!-- 2 Trạm Đáy: 6 Phòng Lab SVG (Violet) & Đấu trường Tổng ôn (Amber) -->
+          <a href="p1-unit-01-keeping-healthy.html#lab" class="mm-node-group" aria-label="6 Phòng Lab SVG Tương tác">
+            <rect x="114" y="272" width="308" height="62" rx="14" class="mm-tv-rect" stroke-width="1.8" />
+            <text x="268" y="299" text-anchor="middle" font-size="14" font-weight="800" class="mm-tv-title">🧪 6 Phòng Lab SVG Tương tác</text>
+            <text x="268" y="320" text-anchor="middle" font-size="12" font-weight="600" class="mm-tv-sub">Kéo · Bấm · Quan sát biến đổi ngay lập tức</text>
+          </a>
+
+          <a href="science-tong-quan-on-thi.html" class="mm-node-group" aria-label="Đấu trường Tổng ôn Song ngữ 10 điểm">
+            <rect x="498" y="272" width="308" height="62" rx="14" class="mm-ly-rect" stroke-width="1.8" />
+            <text x="652" y="299" text-anchor="middle" font-size="14" font-weight="800" class="mm-ly-title">🏆 Đấu trường Tổng ôn 10đ</text>
+            <text x="652" y="320" text-anchor="middle" font-size="12" font-weight="600" class="mm-ly-sub">Phản xạ 60s · Flashcard EN–VI · Thi thử 20 câu</text>
+          </a>
+        </svg>
+        <p class="text-base khtn-muted text-center mt-3">Mẹo học: Unit 5C và Unit 5D nối liền mạch từ tính chất 3 thể sang quá trình chuyển thể. Chạm từng ô trên bản đồ hoặc chọn Unit ở 2 khối bên dưới.</p>
+      </div>
+    </section>
+
+    <!-- 3. Khối Part 1 (Cyan) -->
+    <section class="space-y-3" aria-label="Part 1: Sinh học và Hoá học cơ bản">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-xl font-extrabold flex items-center gap-2">
+          <span aria-hidden="true">📘</span>
+          <span>Part 1 · Sinh học &amp; Hoá học cơ bản</span>
+        </h2>
+        <span class="text-sm font-semibold khtn-muted">Units 5A · 5B · 5C (SGK tr. 4–41)</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Unit 5A -->
+        <article class="khtn-surface home-unit-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--sci-part1);">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-extrabold">Unit 5A · Keeping healthy</h3>
+            </div>
+            <div class="text-sm font-semibold" style="color: var(--sci-part1);">Biology · SGK tr. 4–17</div>
+            <p class="text-base khtn-muted">Chế độ ăn cân bằng, tim bơm máu, cặp cơ đối kháng và tránh chất độc hại.</p>
+          </div>
+          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border);">
+            <div id="unitProg-p1-u01" class="text-sm font-bold khtn-nums" style="color: var(--ink);">⭐ 0/5 · 0/5 bài ✓</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="p1-unit-01-keeping-healthy.html" class="khtn-cta home-unit-btn flex-1 min-h-[44px] text-sm font-bold">📖 Vào học Unit</a>
+              <a href="p1-unit-01-keeping-healthy.html#lab" class="khtn-cta-subtle home-unit-btn shrink-0 min-h-[44px] text-sm font-bold">🧪 Lab SVG</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 5B -->
+        <article class="khtn-surface home-unit-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--sci-part1);">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-extrabold">Unit 5B · Life cycles</h3>
+            </div>
+            <div class="text-sm font-semibold" style="color: var(--sci-part1);">Biology · SGK tr. 18–29</div>
+            <p class="text-base khtn-muted">5 cách phát tán hạt, điều kiện nảy mầm, thụ phấn–thụ tinh và vòng đời sinh vật.</p>
+          </div>
+          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border);">
+            <div id="unitProg-p1-u02" class="text-sm font-bold khtn-nums" style="color: var(--ink);">⭐ 0/5 · 0/5 bài ✓</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="p1-unit-02-life-cycles.html" class="khtn-cta home-unit-btn flex-1 min-h-[44px] text-sm font-bold">📖 Vào học Unit</a>
+              <a href="p1-unit-02-life-cycles.html#lab" class="khtn-cta-subtle home-unit-btn shrink-0 min-h-[44px] text-sm font-bold">🧪 Lab SVG</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 5C -->
+        <article class="khtn-surface home-unit-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--sci-part1);">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-extrabold">Unit 5C · Gases around us</h3>
+            </div>
+            <div class="text-sm font-semibold" style="color: var(--sci-part1);">Chemistry · SGK tr. 30–41</div>
+            <p class="text-base khtn-muted">Tính chất 3 thể vật chất, bằng chứng không khí có khối lượng, khuếch tán và bay hơi.</p>
+          </div>
+          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border);">
+            <div id="unitProg-p1-u03" class="text-sm font-bold khtn-nums" style="color: var(--ink);">⭐ 0/5 · 0/5 bài ✓</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="p1-unit-03-gases-around-us.html" class="khtn-cta home-unit-btn flex-1 min-h-[44px] text-sm font-bold">📖 Vào học Unit</a>
+              <a href="p1-unit-03-gases-around-us.html#lab" class="khtn-cta-subtle home-unit-btn shrink-0 min-h-[44px] text-sm font-bold">🧪 Lab SVG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Khối Part 2 (Emerald) -->
+    <section class="space-y-3" aria-label="Part 2: Hoá học chuyển thể và Vật lí">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-xl font-extrabold flex items-center gap-2">
+          <span aria-hidden="true">📗</span>
+          <span>Part 2 · Hoá học chuyển thể &amp; Vật lí</span>
+        </h2>
+        <span class="text-sm font-semibold khtn-muted">Units 5D · 5E · 5F (SGK tr. 42–77)</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Unit 5D -->
+        <article class="khtn-surface home-unit-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--sci-part2);">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-extrabold">Unit 5D · Changing states</h3>
+            </div>
+            <div class="text-sm font-semibold" style="color: var(--sci-part2);">Chemistry · SGK tr. 42–53</div>
+            <p class="text-base khtn-muted">Bay hơi, ngưng tụ, hai mốc 0 °C &amp; 100 °C, vòng tuần hoàn nước và mưa địa hình.</p>
+          </div>
+          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border);">
+            <div id="unitProg-p2-u01" class="text-sm font-bold khtn-nums" style="color: var(--ink);">⭐ 0/5 · 0/5 bài ✓</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="p2-unit-01-changing-states.html" class="khtn-cta home-cta-part2 home-unit-btn flex-1 min-h-[44px] text-sm font-bold">📖 Vào học Unit</a>
+              <a href="p2-unit-01-changing-states.html#lab" class="khtn-cta-subtle home-unit-btn shrink-0 min-h-[44px] text-sm font-bold">🧪 Lab SVG</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 5E -->
+        <article class="khtn-surface home-unit-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--sci-part2);">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-extrabold">Unit 5E · Earth, Sun &amp; Moon</h3>
+            </div>
+            <div class="text-sm font-semibold" style="color: var(--sci-part2);">Physics · SGK tr. 54–65</div>
+            <p class="text-base khtn-muted">Trái Đất hình cầu, tự quay 24 giờ, quỹ đạo 365¼ ngày, 4 mùa và 28 ngày Mặt Trăng.</p>
+          </div>
+          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border);">
+            <div id="unitProg-p2-u02" class="text-sm font-bold khtn-nums" style="color: var(--ink);">⭐ 0/5 · 0/5 bài ✓</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="p2-unit-02-earth-sun-moon.html" class="khtn-cta home-cta-part2 home-unit-btn flex-1 min-h-[44px] text-sm font-bold">📖 Vào học Unit</a>
+              <a href="p2-unit-02-earth-sun-moon.html#lab" class="khtn-cta-subtle home-unit-btn shrink-0 min-h-[44px] text-sm font-bold">🧪 Lab SVG</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 5F -->
+        <article class="khtn-surface home-unit-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--sci-part2);">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-extrabold">Unit 5F · Changing sounds</h3>
+            </div>
+            <div class="text-sm font-semibold" style="color: var(--sci-part2);">Physics · SGK tr. 66–77</div>
+            <p class="text-base khtn-muted">Dao động tạo âm, truyền âm qua 3 thể, phân biệt độ cao Pitch và cột không khí.</p>
+          </div>
+          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border);">
+            <div id="unitProg-p2-u03" class="text-sm font-bold khtn-nums" style="color: var(--ink);">⭐ 0/5 · 0/5 bài ✓</div>
+            <div class="flex flex-wrap gap-2">
+              <a href="p2-unit-03-changing-sounds.html" class="khtn-cta home-cta-part2 home-unit-btn flex-1 min-h-[44px] text-sm font-bold">📖 Vào học Unit</a>
+              <a href="p2-unit-03-changing-sounds.html#lab" class="khtn-cta-subtle home-unit-btn shrink-0 min-h-[44px] text-sm font-bold">🧪 Lab SVG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Khối Nổi Bật: Đấu Trường Tổng Ôn Song Ngữ 10 Điểm -->
+    <section class="khtn-surface p-5 sm:p-6 space-y-4" style="border-top: 3px solid var(--sci-exam); border-left: 3px solid var(--sci-lab);" aria-label="Đấu trường Tổng ôn Song ngữ 10 điểm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-extrabold">🏆 Đấu Trường Tổng Ôn Song Ngữ 10 Điểm</h2>
+          <p class="text-base khtn-muted khtn-prose">Luyện phản xạ 60 giây giữ chuỗi Combo, lật Flashcard thuật ngữ Anh–Việt và làm đề thi thử 20 câu tổng hợp cả 6 Units.</p>
+        </div>
+        <div class="px-4 py-2.5 rounded-xl border shrink-0" style="border-color: var(--border); background: var(--surface-soft);">
+          <div id="homeArenaRank" class="text-base font-extrabold" style="color: var(--sci-exam);">🧭 Tân binh</div>
+          <div id="homeArenaBest" class="text-sm font-semibold khtn-muted khtn-nums">Thi thử cao nhất: Chưa thi</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a href="science-tong-quan-on-thi.html#chien-luoc" class="home-arena-link min-h-[44px]">
+          <span class="text-base font-extrabold">⚡ Phản xạ 60s</span>
+          <span class="text-sm khtn-muted">Combo Streak siêu tốc phủ đủ 6 Units</span>
+        </a>
+        <a href="science-tong-quan-on-thi.html#flashcard" class="home-arena-link min-h-[44px]">
+          <span class="text-base font-extrabold">🃏 Flashcard EN–VI</span>
+          <span class="text-sm khtn-muted">Lật thẻ phát âm &amp; bảng Che ô tự kiểm</span>
+        </a>
+        <a href="science-tong-quan-on-thi.html#thi-thu" class="home-arena-link home-arena-link-primary min-h-[44px]">
+          <span class="text-base font-extrabold">📝 Thi thử 20 câu</span>
+          <span class="text-sm font-semibold opacity-90">Chấm điểm 10 &amp; lọc làm lại câu sai</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var UNIT_IDS = ['p1-u01', 'p1-u02', 'p1-u03', 'p2-u01', 'p2-u02', 'p2-u03'];
+
+      function resolveRank(pct) {
+        if (pct >= 85) return '👑 Huyền thoại 10 Điểm';
+        if (pct >= 55) return '🛡️ Chuyên gia 9+';
+        if (pct >= 20) return '⚔️ Thám hiểm';
+        return '🧭 Tân binh';
+      }
+
+      function renderHomeDashboard() {
+        var api = window.SubjectProgress;
+        if (!api || !api.getAll) return;
+
+        var all = api.getAll();
+        var lessonsMap = all.lessons || {};
+        var tasksMap = all.hk1Tasks || {};
+
+        var totalStars = 0;
+        var totalLessonsDone = 0;
+
+        UNIT_IDS.forEach(function (uid) {
+          var rec = api.getLessonStars ? api.getLessonStars(uid) : lessonsMap[uid];
+          var unitStars = Math.min(5, Math.max(0, Number((rec && rec.stars) || 0)));
+          var unitDone = 0;
+          for (var i = 0; i < 5; i++) {
+            if (tasksMap['lesson-' + uid + '-' + i]) unitDone += 1;
+          }
+          totalStars += unitStars;
+          totalLessonsDone += unitDone;
+
+          var progEl = document.getElementById('unitProg-' + uid);
+          if (progEl) {
+            progEl.textContent = '⭐ ' + unitStars + '/5 · ' + unitDone + '/5 bài ✓';
+          }
+        });
+
+        var bestExam = api.getBestScore ? api.getBestScore('final') : null;
+        if (!bestExam && all.exams && all.exams.hk1) {
+          bestExam = all.exams.hk1;
+        }
+        var bestScoreNum = bestExam && typeof bestExam.best === 'number' ? bestExam.best : null;
+
+        var masteryPct = Math.round(
+          (totalStars / 30) * 40 +
+          (totalLessonsDone / 30) * 35 +
+          ((bestScoreNum !== null ? bestScoreNum : 0) / 10) * 25
+        );
+        masteryPct = Math.max(0, Math.min(100, masteryPct));
+        var rankLabel = resolveRank(masteryPct);
+
+        var elStars = document.getElementById('homeTotalStars');
+        var elDone = document.getElementById('homeLessonsDone');
+        var elExam = document.getElementById('homeBestExam');
+        var elPct = document.getElementById('homeMasteryPct');
+        var elBar = document.getElementById('homeMasteryBar');
+        var elBarWrap = document.getElementById('homeMasteryBarWrap');
+        var elRank = document.getElementById('homeMasteryRank');
+        var elArenaRank = document.getElementById('homeArenaRank');
+        var elArenaBest = document.getElementById('homeArenaBest');
+
+        if (elStars) elStars.textContent = totalStars + ' / 30';
+        if (elDone) elDone.textContent = totalLessonsDone + ' / 30';
+        if (elExam) elExam.textContent = bestScoreNum !== null ? (bestScoreNum + ' / 10') : 'Chưa thi';
+        if (elPct) elPct.textContent = masteryPct + '%';
+        if (elBar) elBar.style.width = masteryPct + '%';
+        if (elBarWrap) elBarWrap.setAttribute('aria-valuenow', String(masteryPct));
+        if (elRank) elRank.textContent = rankLabel;
+        if (elArenaRank) elArenaRank.textContent = rankLabel;
+        if (elArenaBest) {
+          elArenaBest.textContent = bestScoreNum !== null
+            ? ('Thi thử cao nhất: ' + bestScoreNum + ' / 10')
+            : 'Thi thử cao nhất: Chưa thi';
+        }
+
+        var last = api.getLastVisited ? api.getLastVisited() : all.lastVisited;
+        var contLink = document.getElementById('homeContinueLink');
+        var contTitle = document.getElementById('homeContinueTitle');
+        var contPath = document.getElementById('homeContinuePath');
+        if (contLink && contTitle && contPath) {
+          if (last && last.href && last.href !== 'index.html') {
+            contLink.setAttribute('href', last.href);
+            contTitle.textContent = 'Học tiếp: ' + (last.title || 'Bài đang học dở');
+            contPath.textContent = last.path || 'Vị trí gần nhất bạn đã mở';
+          } else {
+            contLink.setAttribute('href', 'p1-unit-01-keeping-healthy.html');
+            contTitle.textContent = 'Học tiếp: Unit 5A · Keeping healthy';
+            contPath.textContent = '📘 Part 1 › Bắt đầu từ Unit đầu tiên';
+          }
+        }
+      }
+
+      function bindQuickPicker() {
+        var btn = document.getElementById('homeOpenPickerBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var pickerBtn = document.getElementById('atlasLessonPickerBtn');
+          if (pickerBtn) {
+            pickerBtn.click();
+            return;
+          }
+          var searchBtn = document.getElementById('atlasSearchBtn');
+          if (searchBtn) searchBtn.click();
+        });
+      }
+
+      function init() {
+        renderHomeDashboard();
+        bindQuickPicker();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+      window.addEventListener('storage', renderHomeDashboard);
+    })();
+  </script>
+</body>
+</html>
