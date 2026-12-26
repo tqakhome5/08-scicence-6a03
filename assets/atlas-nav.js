@@ -1006,6 +1006,17 @@
         searchBtn.innerHTML = SVG_SEARCH + '<span class="khtn-btn-text">Tìm bài</span>';
         actions.insertBefore(searchBtn, actions.firstChild);
         searchBtn.addEventListener('click', openSearchModal);
+
+        if (window.RewardEngine) {
+          var vaultBtn = document.createElement('button');
+          vaultBtn.type = 'button';
+          vaultBtn.id = 'atlasVaultBtn';
+          vaultBtn.className = 'khtn-vault-btn khtn-nums';
+          vaultBtn.setAttribute('aria-label', 'Mở Kho Báu Sao và Vật phẩm 6A03');
+          vaultBtn.setAttribute('title', 'Xem Sao, Cấp bậc và Vật phẩm sưu tầm 6A03');
+          actions.insertBefore(vaultBtn, searchBtn);
+          vaultBtn.addEventListener('click', openVaultModal);
+        }
       }
 
       menuBtn.addEventListener('click', function () {
@@ -1571,6 +1582,163 @@
       else openSubjectLauncher(source);
     }
 
+    /* =====================================================================
+     * KHO BÁU 6A03 — MODAL SAO, XP, STREAK & BỘ SƯU TẬP VẬT PHẨM (v5.0)
+     * ===================================================================== */
+    function updateVaultBtnLabel() {
+      var btn = document.getElementById('atlasVaultBtn');
+      if (!btn || !window.RewardEngine) return;
+      var RE = window.RewardEngine;
+      var curSub = ECOSYSTEM_6A03.filter(isCurrentEcoSubject)[0];
+      var shownStars = RE.getSubjectStars(CURRENT_SUBJECT_SLUG, curSub && curSub.progKey);
+      var itemStat = RE.getSubjectItemsCount(CURRENT_SUBJECT_SLUG);
+      var itemText = itemStat.total > 0 ? (' · 🎒 ' + itemStat.unlocked + '/' + itemStat.total) : (' · 🎒 ' + itemStat.unlocked);
+      btn.innerHTML = '<span>⭐ ' + shownStars + '</span><span class="hidden sm:inline">' + itemText + '</span>';
+    }
+
+    function closeVaultModal() {
+      var modal = document.getElementById('khtnVaultModal');
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    function renderVaultModalBody() {
+      var body = document.getElementById('khtnVaultBody');
+      var soundBtn = document.getElementById('khtnVaultSoundBtn');
+      if (!body || !window.RewardEngine) return;
+      var RE = window.RewardEngine;
+      var v = RE.getVault();
+      var lv = RE.getLevelInfo();
+      var cat = RE.getCatalog(CURRENT_SUBJECT_SLUG);
+
+      if (soundBtn) {
+        soundBtn.textContent = RE.isSoundOn() ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+      }
+
+      var ecoStars = 0;
+      ECOSYSTEM_6A03.forEach(function (sub) {
+        ecoStars += RE.getSubjectStars(sub.slug, sub.progKey);
+      });
+      var grandStars = Math.max(RE.getTotalStarsAll(), ecoStars);
+
+      var rarityLabel = { common: 'Phổ thông', rare: 'Hiếm', epic: 'Huyền thoại' };
+      var itemsHtml = cat.length
+        ? cat.map(function (it) {
+            var owned = !!(v.items && v.items[it.id]);
+            var r = it.rarity || 'common';
+            if (owned) {
+              return (
+                '<article class="khtn-vault-card is-unlocked rarity-' + escapeHtml(r) + '">' +
+                  '<div class="flex items-center justify-between gap-2">' +
+                    '<span class="khtn-vault-ico" aria-hidden="true">' + escapeHtml(it.icon || '🏅') + '</span>' +
+                    '<span class="text-sm font-extrabold" style="color: var(--ok);">✅ Đã nhận</span>' +
+                  '</div>' +
+                  '<div class="text-base font-extrabold leading-snug">' + escapeHtml(it.name) + '</div>' +
+                  '<p class="text-sm khtn-muted leading-snug">' + escapeHtml(it.desc || '') + '</p>' +
+                  '<div class="text-sm font-bold" style="color: var(--page-accent);">Hạng: ' + escapeHtml(rarityLabel[r] || 'Phổ thông') + '</div>' +
+                '</article>'
+              );
+            }
+            return (
+              '<article class="khtn-vault-card is-locked">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="khtn-vault-ico" aria-hidden="true">' + escapeHtml(it.icon || '🎁') + '</span>' +
+                  '<span class="text-sm font-bold khtn-muted">🔒 Chưa mở</span>' +
+                '</div>' +
+                '<div class="text-base font-extrabold leading-snug">??? Vật phẩm bí ẩn</div>' +
+                '<p class="text-sm khtn-muted leading-snug">' + escapeHtml(it.hint || 'Hoàn thành bài học để mở khóa!') + '</p>' +
+              '</article>'
+            );
+          }).join('')
+        : '<div class="khtn-surface-soft p-4 text-base khtn-muted">Hoàn thành các bài học và thử thách để mở khóa vật phẩm sưu tầm đầu tiên nhé!</div>';
+
+      var ecoHtml = ECOSYSTEM_6A03.map(function (sub) {
+        var st = RE.getSubjectStars(sub.slug, sub.progKey);
+        var ic = RE.getSubjectItemsCount(sub.slug);
+        var isCur = isCurrentEcoSubject(sub);
+        return (
+          '<a href="' + escapeHtml(isCur ? 'index.html' : sub.href) + '" class="khtn-surface-soft p-3 rounded-xl border flex items-center justify-between gap-2 text-sm font-bold" style="border-color: ' + (isCur ? 'var(--page-accent)' : 'var(--border)') + '; color: var(--ink); text-decoration: none;">' +
+            '<span class="truncate">' + escapeHtml(sub.icon + ' ' + sub.title) + '</span>' +
+            '<span class="khtn-nums shrink-0" style="color: var(--sci-exam);">⭐ ' + st + (ic.unlocked > 0 ? (' · 🎒' + ic.unlocked) : '') + '</span>' +
+          '</a>'
+        );
+      }).join('');
+
+      body.innerHTML =
+        '<div class="khtn-vault-hero">' +
+          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Cấp bậc hiện tại</span><span class="text-base font-extrabold">Lv.' + lv.level + ' · ' + escapeHtml(lv.rank) + '</span></div>' +
+          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Tổng Sao 9 Môn</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-exam);">⭐ ' + grandStars + '</span></div>' +
+          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Vật phẩm đã săn</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--sci-part1);">🎒 ' + lv.totalItems + '</span></div>' +
+          '<div class="khtn-vault-stat"><span class="text-sm khtn-muted font-semibold">Chuỗi ngày học</span><span class="text-xl font-extrabold khtn-nums" style="color: var(--active-beacon);">🔥 ' + lv.streak + ' ngày</span></div>' +
+        '</div>' +
+        '<div class="space-y-2">' +
+          '<div class="flex items-center justify-between text-sm font-bold"><span class="khtn-muted">Điểm kinh nghiệm (XP) lên cấp tiếp theo</span><span class="khtn-nums" style="color: var(--page-accent);">' + lv.xp + ' / ' + lv.nextXp + ' XP</span></div>' +
+          '<div class="h-2.5 w-full rounded-full overflow-hidden" style="background: var(--surface-soft); border: 1px solid var(--border);"><div class="h-full rounded-full" style="width:' + lv.pct + '%; background: var(--page-accent);"></div></div>' +
+        '</div>' +
+        '<div class="space-y-2.5">' +
+          '<h3 class="text-lg font-extrabold">🎁 Tủ Vật Phẩm ' + escapeHtml(SUBJECT_SHORT) + '</h3>' +
+          '<div class="khtn-vault-grid">' + itemsHtml + '</div>' +
+        '</div>' +
+        '<div class="space-y-2.5">' +
+          '<h3 class="text-lg font-extrabold">🌍 Tổng Sao Xuyên Suốt 9 Môn 6A03</h3>' +
+          '<div class="grid sm:grid-cols-3 gap-2">' + ecoHtml + '</div>' +
+        '</div>';
+    }
+
+    function openVaultModal() {
+      if (!window.RewardEngine) return;
+      closeSearchModal();
+      closeLessonPicker();
+      closeSubjectLauncher();
+      toggleMobileDrawer(false);
+      var modal = document.getElementById('khtnVaultModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'khtnVaultModal';
+        modal.className = 'khtn-vault-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-label', 'Kho Báu Sao và Vật phẩm lớp 6A03');
+        modal.innerHTML =
+          '<div class="khtn-vault-backdrop" data-close-vault="1"></div>' +
+          '<div class="khtn-vault-panel">' +
+            '<div class="khtn-vault-head">' +
+              '<div class="flex items-center gap-2 text-lg font-extrabold"><span aria-hidden="true">🎒</span><span>Kho Báu ' + escapeHtml(SUBJECT_CLASS) + '</span></div>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" id="khtnVaultSoundBtn" class="khtn-cta-subtle min-h-[40px] text-sm font-bold">🔊 Âm thanh: Bật</button>' +
+                '<button type="button" id="khtnVaultClose" class="khtn-sidebar-icon-btn" aria-label="Đóng Kho Báu">' + SVG_CLOSE + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="khtnVaultBody" class="khtn-vault-body"></div>' +
+          '</div>';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal || (e.target && e.target.closest('[data-close-vault]'))) closeVaultModal();
+        });
+        var cBtn = document.getElementById('khtnVaultClose');
+        if (cBtn) cBtn.addEventListener('click', closeVaultModal);
+        var sBtn = document.getElementById('khtnVaultSoundBtn');
+        if (sBtn) sBtn.addEventListener('click', function () {
+          window.RewardEngine.toggleSound();
+          renderVaultModalBody();
+        });
+      }
+      renderVaultModalBody();
+      modal.classList.add('is-open');
+    }
+
+    if (CFG.vaultCatalog && window.RewardEngine && window.RewardEngine.registerCatalog) {
+      window.RewardEngine.registerCatalog(CURRENT_SUBJECT_SLUG, CFG.vaultCatalog);
+    }
+    updateVaultBtnLabel();
+    window.addEventListener('khai6a03:vault-change', function () {
+      updateVaultBtnLabel();
+      var m = document.getElementById('khtnVaultModal');
+      if (m && m.classList.contains('is-open')) renderVaultModalBody();
+    });
+    window.addEventListener('storage', function (ev) {
+      if (ev && ev.key === 'khai_6a03_vault_v1') updateVaultBtnLabel();
+    });
+
     setCollapsed(startCollapsed, false);
 
     function bindSidebarEvents() {
@@ -1656,7 +1824,7 @@
         e.preventDefault();
         toggleSubjectLauncher();
       } else if (e.key === 'Escape') {
-        closeSearchModal(); closeLessonPicker(); closeSubjectLauncher(); toggleMobileDrawer(false);
+        closeSearchModal(); closeLessonPicker(); closeSubjectLauncher(); closeVaultModal(); toggleMobileDrawer(false);
       }
     });
 
@@ -1665,6 +1833,7 @@
       openSearch: openSearchModal,
       openLessonPicker: openLessonPicker,
       openSubjectLauncher: openSubjectLauncher,
+      openVault: openVaultModal,
       toggleSidebar: function () { setCollapsed(!shell.classList.contains('is-collapsed'), true); },
       setRoute: function (hash, opts) {
         var curFile = getCurrentFile();

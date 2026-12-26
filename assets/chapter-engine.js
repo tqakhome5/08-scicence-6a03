@@ -27,7 +27,10 @@
     quizGraded: false,
     activeQuizIdxList: [],
     activeLessonIdx: -1,
-    focusedLessonIdx: -1
+    focusedLessonIdx: -1,
+    seenHotspots: {},
+    activeHotspot: {},
+    deepOpenAll: false
   };
 
   function esc(s) {
@@ -206,40 +209,135 @@
     );
   }
 
+  function getLessonStarInfo(idx) {
+    if (window.RewardEngine && state.cfg) {
+      return window.RewardEngine.getLessonStarState(null, state.cfg.id, idx);
+    }
+    var d = isLessonDone(idx);
+    return { explore: d, example: d, quiz: d, count: d ? 3 : 0 };
+  }
+
   function renderLessonStudioHtml(cfg, idx) {
     var lessons = cfg.lessons || [];
     var ls = lessons[idx];
     var done = isLessonDone(idx);
+    var starInfo = getLessonStarInfo(idx);
     var letters = ['A', 'B', 'C', 'D'];
+    var hasItem = !!(ls.rewardItem && window.RewardEngine && window.RewardEngine.hasItem(ls.rewardItem.id));
 
-    /* Mảnh 1: Bản chất 1 câu + Trực quan hóa SVG */
+    /* Thanh Nhiệm Vụ 3 Sao Mastery-Gated ngay đầu bài */
+    var missionBarHtml =
+      '<div class="sci-mission-bar" role="region" aria-label="Nhiệm vụ 3 sao của bài học">' +
+        '<div class="sci-mission-step' + (starInfo.explore ? ' is-done' : '') + '">' +
+          '<span aria-hidden="true">' + (starInfo.explore ? '⭐' : '☆') + '</span>' +
+          '<span>1. Khám phá tranh &amp; bản chất</span>' +
+        '</div>' +
+        '<div class="sci-mission-step' + (starInfo.example ? ' is-done' : '') + '">' +
+          '<span aria-hidden="true">' + (starInfo.example ? '⭐' : '☆') + '</span>' +
+          '<span>2. Thử ví dụ mẫu từng bước</span>' +
+        '</div>' +
+        '<div class="sci-mission-step' + (starInfo.quiz ? ' is-done' : '') + '">' +
+          '<span aria-hidden="true">' + (starInfo.quiz ? '⭐' : '☆') + '</span>' +
+          '<span>3. Thắng 3/3 câu' + (ls.rewardItem ? (' → ' + esc(ls.rewardItem.icon)) : '') + '</span>' +
+        '</div>' +
+      '</div>';
+
+    /* Mảnh 1: Tranh Minh Họa Text-Free + Điểm Nóng (hoặc SVG) + Câu chuyện & Fun Fact */
     var hookText = ls.hook || ls.core;
     var hookEnHtml = ls.hookEn ? '<div class="sci-en-line"><strong>Core idea (EN):</strong> ' + ls.hookEn + '</div>' : '';
-    var piece1 = ls.visualSvg
-      ? (
-        '<div class="grid lg:grid-cols-12 gap-4 items-center">' +
-          '<div class="lg:col-span-7 space-y-2.5">' +
-            '<div class="text-sm font-extrabold" style="color: var(--page-accent);">1️⃣ Bản chất cần nhớ nhất trong 1 câu</div>' +
-            '<p class="text-base leading-relaxed">' + hookText + '</p>' +
-            hookEnHtml +
-            (ls.whenUsed ? '<div class="khtn-surface-soft p-3 text-base"><strong>🎯 Khi làm phiếu gặp dạng nào?</strong> ' + ls.whenUsed + '</div>' : '') +
+    var funFactHtml = ls.funFact ? '<div class="sci-funfact-box"><strong>💡 Sự thật thú vị:</strong> ' + ls.funFact + '</div>' : '';
+    var historyHtml = ls.historyFact ? '<div class="sci-history-box"><strong>⏳ Góc lịch sử:</strong> ' + ls.historyFact + '</div>' : '';
+
+    var visualColHtml = '';
+    if (ls.heroImg) {
+      var hsList = ls.hotspots || [];
+      var activeHsIdx = state.activeHotspot[idx];
+      if (activeHsIdx === undefined && hsList.length) activeHsIdx = 0;
+      var seenMap = state.seenHotspots[idx] || {};
+      var pinsHtml = hsList.map(function (hs, hi) {
+        var isAct = activeHsIdx === hi;
+        var isSeen = !!seenMap[hi];
+        return '<button type="button" class="sci-hotspot-pin' + (isAct ? ' is-active' : '') + (isSeen ? ' is-seen' : '') + '" style="left:' + hs.x + '%;top:' + hs.y + '%;" data-hs-idx="' + hi + '" aria-label="Xem điểm ' + (hi + 1) + ': ' + esc(hs.label) + '">' + (hi + 1) + '</button>';
+      }).join('');
+      var hsCardHtml = '';
+      if (hsList.length && hsList[activeHsIdx]) {
+        var curHs = hsList[activeHsIdx];
+        var seenCount = Object.keys(seenMap).length;
+        hsCardHtml =
+          '<div class="sci-hotspot-card">' +
+            '<div class="min-w-0 flex-1 space-y-1">' +
+              '<div class="text-sm font-extrabold" style="color: var(--page-accent);">Điểm ' + (activeHsIdx + 1) + '/' + hsList.length + ' · ' + esc(curHs.label) + (starInfo.explore ? ' · ⭐ Đã nhận sao Khám phá' : (' · Đã chạm ' + seenCount + '/' + hsList.length)) + '</div>' +
+              '<p class="text-base leading-snug">' + curHs.text + '</p>' +
+            '</div>' +
+            (curHs.ttsEn ? '<button type="button" data-hs-tts="' + activeHsIdx + '" class="sci-tts-btn sci-tts-en shrink-0">🔊 EN</button>' : '') +
+          '</div>';
+      }
+      visualColHtml =
+        '<div class="space-y-2.5">' +
+          '<div class="sci-hotspot-stage">' +
+            '<img src="' + esc(ls.heroImg) + '" alt="' + esc(ls.name) + '" width="800" height="450" />' +
+            pinsHtml +
           '</div>' +
-          '<div class="lg:col-span-5">' +
-            '<div class="khtn-svg-canvas ch-lesson-visual">' + ls.visualSvg + '</div>' +
+          (hsList.length
+            ? hsCardHtml
+            : '<div class="flex justify-end"><button type="button" id="chMarkExploreBtn" class="' + (starInfo.explore ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">' + (starInfo.explore ? '⭐ Đã nhận sao Khám phá' : '👀 Đã hiểu tranh &amp; bản chất (+1 ⭐)') + '</button></div>') +
+        '</div>';
+    } else if (ls.visualSvg) {
+      visualColHtml =
+        '<div class="space-y-2.5">' +
+          '<div class="khtn-svg-canvas ch-lesson-visual">' + ls.visualSvg + '</div>' +
+          '<div class="flex justify-end"><button type="button" id="chMarkExploreBtn" class="' + (starInfo.explore ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">' + (starInfo.explore ? '⭐ Đã nhận sao Khám phá' : '👀 Đã hiểu sơ đồ (+1 ⭐)') + '</button></div>' +
+        '</div>';
+    }
+
+    var piece1 = visualColHtml
+      ? (
+        '<div class="grid lg:grid-cols-12 gap-5 items-start">' +
+          '<div class="lg:col-span-7">' + visualColHtml + '</div>' +
+          '<div class="lg:col-span-5 space-y-3">' +
+            '<div class="text-sm font-extrabold" style="color: var(--page-accent);">🔑 Bản chất 1 câu dễ nhớ</div>' +
+            '<p class="text-base leading-relaxed font-medium">' + hookText + '</p>' +
+            hookEnHtml +
+            funFactHtml +
+            historyHtml +
+            (ls.whenUsed ? '<div class="khtn-surface p-3 text-base"><strong>🎯 Hay gặp trong bài tập nào?</strong> ' + ls.whenUsed + '</div>' : '') +
           '</div>' +
         '</div>'
       )
       : (
         '<div class="space-y-2.5">' +
-          '<div class="text-sm font-extrabold" style="color: var(--page-accent);">1️⃣ Bản chất cần nhớ nhất trong 1 câu</div>' +
+          '<div class="text-sm font-extrabold" style="color: var(--page-accent);">🔑 Bản chất 1 câu dễ nhớ</div>' +
           '<p class="text-base leading-relaxed">' + hookText + '</p>' +
           hookEnHtml +
-          (ls.whenUsed ? '<div class="khtn-surface-soft p-3 text-base"><strong>🎯 Khi làm phiếu gặp dạng nào?</strong> ' + ls.whenUsed + '</div>' : '') +
+          funFactHtml +
+          historyHtml +
+          (ls.whenUsed ? '<div class="khtn-surface-soft p-3 text-base"><strong>🎯 Hay gặp trong bài tập nào?</strong> ' + ls.whenUsed + '</div>' : '') +
         '</div>'
       );
 
-    /* Mảnh 2: Trọn bộ Kiến thức & Quy ước SGK */
+    /* Mảnh 2: Bóc Tầng 3 Lớp — Lớp 1 Micro-Cards siêu gọn ↔ Lớp 2 100% Chi tiết & Số liệu SGK */
+    var quickCardsHtml = (ls.quickPoints || []).map(function (qp) {
+      return (
+        '<article class="sci-micro-card">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="text-xl" aria-hidden="true">' + esc(qp.icon || '✨') + '</span>' +
+            '<h4 class="text-base font-extrabold leading-snug">' + esc(qp.title) + '</h4>' +
+          '</div>' +
+          '<p class="text-base leading-relaxed">' + qp.text + '</p>' +
+        '</article>'
+      );
+    }).join('');
+
+    var hasQuick = !!(ls.quickPoints && ls.quickPoints.length);
     var pointsHtml = (ls.points || []).map(function (pt, pi) {
+      if (hasQuick) {
+        return (
+          '<details class="sci-deep-drawer"' + (state.deepOpenAll ? ' open' : '') + '>' +
+            '<summary><span>🔍 ' + (pi + 1) + '. ' + esc(pt.label) + '</span><span class="text-sm font-bold khtn-muted shrink-0">Xem chi tiết SGK ▾</span></summary>' +
+            '<div class="sci-deep-body">' + pt.body + '</div>' +
+          '</details>'
+        );
+      }
       return (
         '<div class="ch-lesson-point">' +
           '<div class="text-base font-extrabold" style="color: var(--page-accent);">' + (pi + 1) + '. ' + esc(pt.label) + '</div>' +
@@ -337,13 +435,29 @@
       ? '<button type="button" data-studio-nav="' + (idx + 1) + '" class="khtn-cta min-h-[44px]">' + esc(lessons[idx + 1].num) + ' →</button>'
       : '';
 
+    var rewardBannerHtml = ls.rewardItem
+      ? (
+        '<div class="sci-reward-banner">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<span class="text-3xl shrink-0" aria-hidden="true">' + esc(ls.rewardItem.icon) + '</span>' +
+            '<div class="min-w-0">' +
+              '<div class="text-sm font-extrabold" style="color: var(--sci-exam);">' + (hasItem ? '🎉 Đã mở khóa vật phẩm bài này!' : '🎁 Phần thưởng khi thắng 3/3 câu chốt bài') + '</div>' +
+              '<div class="text-base font-extrabold">' + esc(ls.rewardItem.name) + '</div>' +
+              '<div class="text-sm khtn-muted">' + esc(ls.rewardItem.desc) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="chOpenVaultInline" class="khtn-cta-subtle min-h-[44px] shrink-0">🎒 Xem Kho Báu</button>' +
+        '</div>'
+      )
+      : '';
+
     return (
       '<div id="chLessonStudioTop" class="space-y-4">' +
         renderLessonJumpBar(lessons) +
         '<section class="ch-lesson-studio space-y-5" aria-label="Không gian Ôn nhanh 5 phút ' + esc(ls.num) + '">' +
           '<div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b khtn-divider">' +
             '<div class="space-y-1">' +
-              '<div class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ Ôn nhanh 5 phút · ' + esc(cfg.code) + (ls.pages ? (' · SGK ' + esc(ls.pages)) : '') + (done ? ' · ✅ Đã ôn xong' : '') + '</div>' +
+              '<div class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ ' + esc(cfg.code) + (ls.pages ? (' · SGK ' + esc(ls.pages)) : '') + ' · ' + '⭐'.repeat(starInfo.count) + '☆'.repeat(3 - starInfo.count) + ' (' + starInfo.count + '/3 sao)</div>' +
               '<h2 class="text-xl sm:text-2xl font-extrabold leading-snug">' + esc(ls.num) + '. ' + esc(ls.name) + '</h2>' +
             '</div>' +
             '<div class="flex flex-wrap gap-2 shrink-0">' +
@@ -353,14 +467,22 @@
             '</div>' +
           '</div>' +
 
+          missionBarHtml +
+
           /* Mảnh 1 */
           '<div class="khtn-surface-soft p-4 sm:p-5 rounded-2xl">' + piece1 + '</div>' +
 
           /* Mảnh 2 */
-          (pointsHtml ? (
+          ((quickCardsHtml || pointsHtml) ? (
             '<div class="space-y-3">' +
-              '<h3 class="text-lg sm:text-xl font-extrabold">2️⃣ Trọn bộ Kiến thức &amp; Quy ước SGK (100% không sót ý)</h3>' +
-              '<div class="grid md:grid-cols-2 gap-3">' + pointsHtml + '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<h3 class="text-lg sm:text-xl font-extrabold">' + (hasQuick ? '2️⃣ Hiểu nhanh trong 30 giây &amp; Chi tiết 100% SGK' : '2️⃣ Trọn bộ Kiến thức &amp; Quy ước SGK (100% không sót ý)') + '</h3>' +
+                (hasQuick ? '<button type="button" id="chToggleDeepAll" class="khtn-cta-subtle min-h-[44px] text-sm font-bold">' + (state.deepOpenAll ? '🔼 Thu gọn chi tiết SGK' : '📖 Mở toàn bộ chi tiết SGK') + '</button>' : '') +
+              '</div>' +
+              (quickCardsHtml ? '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">' + quickCardsHtml + '</div>' : '') +
+              (hasQuick
+                ? '<div class="space-y-2.5">' + pointsHtml + '</div>'
+                : '<div class="grid md:grid-cols-2 gap-3">' + pointsHtml + '</div>') +
             '</div>'
           ) : '') +
 
@@ -368,8 +490,8 @@
           (weHtml ? (
             '<div class="space-y-3">' +
               '<div>' +
-                '<h3 class="text-lg sm:text-xl font-extrabold">3️⃣ Các Dạng Bài Phiếu Tối &amp; Cách Trình Bày Mẫu</h3>' +
-                '<p class="text-base khtn-muted">Tự nghĩ hướng làm trong 5 giây rồi bấm mở từng bước chuẩn cách trình bày vở.</p>' +
+                '<h3 class="text-lg sm:text-xl font-extrabold">3️⃣ Ví dụ mẫu từng bước (+1 ⭐)</h3>' +
+                '<p class="text-base khtn-muted">Tự nghĩ hướng làm trong 5 giây rồi bấm mở từng bước để ăn trọn điểm bài tập.</p>' +
               '</div>' +
               '<div class="space-y-3">' + weHtml + '</div>' +
             '</div>'
@@ -388,11 +510,12 @@
             '<div class="space-y-3 pt-1">' +
               '<div class="flex flex-wrap items-center justify-between gap-2">' +
                 '<div>' +
-                  '<h3 class="text-lg sm:text-xl font-extrabold">5️⃣ Tự kiểm tra nhanh 1 phút (' + qcList.length + ' câu chốt bài)</h3>' +
-                  '<p class="text-base khtn-muted">Chạm đáp án để kiểm tra ngay — đúng đủ ' + qcList.length + '/' + qcList.length + ' câu tự lưu dấu ✅ Hoàn thành bài!</p>' +
+                  '<h3 class="text-lg sm:text-xl font-extrabold">5️⃣ Thử thách 3 câu chốt bài (+1 ⭐ &amp; Mở khóa Vật phẩm)</h3>' +
+                  '<p class="text-base khtn-muted">Chọn đúng đủ ' + qcList.length + '/' + qcList.length + ' câu để nhận sao cuối cùng và mở khóa vật phẩm sưu tầm!</p>' +
                 '</div>' +
                 (qcAnswered > 0 ? '<button type="button" id="chQcResetBtn" class="khtn-cta-subtle min-h-[44px]">↺ Làm lại 3 câu</button>' : '') +
               '</div>' +
+              rewardBannerHtml +
               qcBanner +
               '<div class="space-y-3">' + qcHtml + '</div>' +
             '</div>'
@@ -449,11 +572,80 @@
       });
     }
 
+    /* Hotspot pins & Explore Star (+1 ⭐ Mastery-Gated) */
+    box.querySelectorAll('[data-hs-idx]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var hi = parseInt(btn.getAttribute('data-hs-idx'), 10);
+        state.activeHotspot[idx] = hi;
+        if (!state.seenHotspots[idx]) state.seenHotspots[idx] = {};
+        state.seenHotspots[idx][hi] = true;
+        var hsList = ls.hotspots || [];
+        var seenCount = Object.keys(state.seenHotspots[idx]).length;
+        if (hsList.length > 0 && seenCount >= hsList.length && window.RewardEngine) {
+          window.RewardEngine.awardStep({
+            key: cfg.id + ':l' + idx + ':explore',
+            stars: 1,
+            xp: 10,
+            label: 'Khám phá trọn bộ tranh minh họa ' + ls.num + '!'
+          });
+        }
+        renderTheory();
+      });
+    });
+
+    box.querySelectorAll('[data-hs-tts]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var hi = parseInt(btn.getAttribute('data-hs-tts'), 10);
+        var hs = (ls.hotspots || [])[hi];
+        if (hs && hs.ttsEn && window.startTTS) {
+          window.startTTS('ch-hs-' + cfg.id + '-' + idx + '-' + hi, hs.label, hs.ttsEn, 'en-US');
+        }
+      });
+    });
+
+    var markExpBtn = document.getElementById('chMarkExploreBtn');
+    if (markExpBtn) {
+      markExpBtn.addEventListener('click', function () {
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({
+            key: cfg.id + ':l' + idx + ':explore',
+            stars: 1,
+            xp: 10,
+            label: 'Đã nắm bản chất ' + ls.num + '!'
+          });
+        }
+        renderTheory();
+      });
+    }
+
+    var toggleDeepBtn = document.getElementById('chToggleDeepAll');
+    if (toggleDeepBtn) {
+      toggleDeepBtn.addEventListener('click', function () {
+        state.deepOpenAll = !state.deepOpenAll;
+        renderTheory();
+      });
+    }
+
+    var openVaultBtn = document.getElementById('chOpenVaultInline');
+    if (openVaultBtn) {
+      openVaultBtn.addEventListener('click', function () {
+        if (window.SubjectAtlas && window.SubjectAtlas.openVault) window.SubjectAtlas.openVault();
+      });
+    }
+
     box.querySelectorAll('[data-we-next]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-we-next');
         var tot = parseInt(btn.getAttribute('data-we-total'), 10);
         state.weSteps[key] = Math.min(tot, (state.weSteps[key] || 0) + 1);
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({
+            key: cfg.id + ':l' + idx + ':example',
+            stars: 1,
+            xp: 10,
+            label: 'Hoàn thành luyện ví dụ mẫu ' + ls.num + '!'
+          });
+        }
         renderTheory();
       });
     });
@@ -461,6 +653,14 @@
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-we-all');
         state.weSteps[key] = parseInt(btn.getAttribute('data-we-total'), 10);
+        if (window.RewardEngine) {
+          window.RewardEngine.awardStep({
+            key: cfg.id + ':l' + idx + ':example',
+            stars: 1,
+            xp: 10,
+            label: 'Hoàn thành luyện ví dụ mẫu ' + ls.num + '!'
+          });
+        }
         renderTheory();
       });
     });
@@ -481,8 +681,22 @@
         var allCorrect = qcList.length > 0 && qcList.every(function (q, qi) {
           return state.qcAnswers[cfg.id + '-l' + idx + '-qc' + qi] === q.ans;
         });
-        if (allCorrect && window.SubjectProgress && window.SubjectProgress.markTaskDone) {
-          window.SubjectProgress.markTaskDone(getLessonTaskKey(idx), true);
+        if (allCorrect) {
+          if (window.SubjectProgress && window.SubjectProgress.markTaskDone) {
+            window.SubjectProgress.markTaskDone(getLessonTaskKey(idx), true);
+          }
+          if (window.RewardEngine) {
+            window.RewardEngine.awardStep({
+              key: cfg.id + ':l' + idx + ':quiz',
+              stars: 1,
+              xp: 15,
+              label: 'Chinh phục 3/3 câu chốt bài ' + ls.num + '!',
+              silent: !!ls.rewardItem
+            });
+            if (ls.rewardItem) {
+              window.RewardEngine.unlockItem(ls.rewardItem);
+            }
+          }
           if (window.SubjectAtlas && window.SubjectAtlas.refresh) window.SubjectAtlas.refresh();
         }
         renderTheory();
@@ -519,21 +733,37 @@
     var lessonsHtml = lessons.map(function (ls, idx) {
       var rich = isRichLesson(ls);
       var done = isLessonDone(idx);
+      var starInfo = getLessonStarInfo(idx);
+      var hasItem = !!(ls.rewardItem && window.RewardEngine && window.RewardEngine.hasItem(ls.rewardItem.id));
+      var thumbHtml = ls.thumbImg
+        ? (
+          '<div class="sci-lesson-thumb">' +
+            '<img src="' + esc(ls.thumbImg) + '" alt="' + esc(ls.name) + '" loading="lazy" width="800" height="450" />' +
+            '<div class="sci-thumb-overlay-bar">' +
+              '<span class="sci-star-pill khtn-nums">' + '⭐'.repeat(starInfo.count) + '☆'.repeat(3 - starInfo.count) + ' ' + starInfo.count + '/3</span>' +
+              (ls.rewardItem ? '<span class="sci-item-pill">' + (hasItem ? ('✅ ' + esc(ls.rewardItem.icon)) : ('🔒 ' + esc(ls.rewardItem.icon))) + '</span>' : '') +
+            '</div>' +
+          '</div>'
+        )
+        : '';
+
+      var teaserText = ls.teaser || ls.core;
       var richBtn = rich
         ? '<div class="pt-1 flex flex-wrap items-center justify-between gap-2">' +
-            '<span class="text-sm font-semibold khtn-muted">' + (done ? '✅ Đã ôn xong 5 mảnh' : '5 mảnh · Ví dụ mẫu · 3 câu kiểm tra') + '</span>' +
-            '<button type="button" data-open-lesson="' + idx + '" class="' + (done ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">📖 Ôn kỹ 5 phút →</button>' +
+            '<span class="text-sm font-semibold khtn-muted">' + (done ? '✅ Đã mở trọn bài' : (ls.rewardItem ? ('🎁 Thưởng: ' + esc(ls.rewardItem.icon + ' ' + ls.rewardItem.name)) : 'Tranh · Ví dụ · 3 câu săn sao')) + '</span>' +
+            '<button type="button" data-open-lesson="' + idx + '" class="' + (done ? 'khtn-cta-subtle' : 'khtn-cta') + ' min-h-[44px]">' + (done ? '📖 Xem lại bài →' : '🚀 Học &amp; Săn sao →') + '</button>' +
           '</div>'
         : '';
 
       return (
-        '<article id="ch-bai-' + idx + '" data-lesson-idx="' + idx + '" class="khtn-surface ch-lesson-card p-4 sm:p-5 space-y-2.5" style="border-top: 2.5px solid var(--page-accent);">' +
+        '<article id="ch-bai-' + idx + '" data-lesson-idx="' + idx + '" class="khtn-surface ch-lesson-card p-4 sm:p-5 space-y-3" style="border-top: 2.5px solid var(--page-accent);">' +
+          thumbHtml +
           '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
             '<h3 class="text-lg font-extrabold leading-snug"><span style="color: var(--page-accent);">' + esc(ls.num) + '.</span> ' + esc(ls.name) + (done ? ' ✅' : '') + '</h3>' +
             '<span class="text-sm font-semibold khtn-muted">' + esc(ls.pages ? ('SGK ' + ls.pages) : '') + '</span>' +
           '</div>' +
-          '<p class="text-base">' + ls.core + '</p>' +
-          '<div class="khtn-surface-soft p-3 text-base"><strong>Ví dụ mẫu:</strong> ' + ls.example + '</div>' +
+          '<p class="text-base">' + teaserText + '</p>' +
+          (!ls.thumbImg && ls.example ? '<div class="khtn-surface-soft p-3 text-base"><strong>Ví dụ mẫu:</strong> ' + ls.example + '</div>' : '') +
           richBtn +
         '</article>'
       );
@@ -1065,6 +1295,19 @@
       });
       if (window.SubjectProgress && window.SubjectProgress.saveLessonStars) {
         window.SubjectProgress.saveLessonStars(cfg.id, totalCorrectAll, cfg.quiz.length);
+      }
+      if (window.RewardEngine && totalCorrectAll > 0) {
+        window.RewardEngine.awardStep({
+          key: cfg.id + ':unit-quiz',
+          stars: totalCorrectAll,
+          xp: totalCorrectAll * 10,
+          label: 'Hoàn thành Thử thách ' + cfg.code + ' (' + totalCorrectAll + '/' + cfg.quiz.length + ' câu đúng)!',
+          chime: 'quiz',
+          silent: !!(cfg.unitRewardItem && totalCorrectAll >= Math.max(4, cfg.quiz.length - 1))
+        });
+        if (cfg.unitRewardItem && totalCorrectAll >= Math.max(4, cfg.quiz.length - 1)) {
+          window.RewardEngine.unlockItem(cfg.unitRewardItem);
+        }
       }
       if (window.SubjectAtlas && window.SubjectAtlas.refresh) {
         window.SubjectAtlas.refresh();

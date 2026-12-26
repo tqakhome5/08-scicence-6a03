@@ -548,6 +548,369 @@
   };
 
   /* =========================================================================
+   * 5. HỆ THỐNG KHO BÁU 6A03 — SAO, XP, STREAK & VẬT PHẨM XUYÊN 9 MÔN (v5.0)
+   * Dùng chung localStorage 'khai_6a03_vault_v1' trên miền tqakhome5.github.io
+   * ========================================================================= */
+  var VAULT_KEY = 'khai_6a03_vault_v1';
+
+  var LEVEL_RANKS = [
+    { minXp: 0, title: '🧭 Tân binh Khám phá' },
+    { minXp: 80, title: '🔎 Thám tử Khoa học' },
+    { minXp: 180, title: '🧪 Học giả Phòng Lab' },
+    { minXp: 320, title: '🔭 Nhà Thám Hiểm 6A03' },
+    { minXp: 500, title: '🛡️ Cao thủ Tinh thông' },
+    { minXp: 750, title: '🚀 Chuyên gia Siêu cấp' },
+    { minXp: 1100, title: '👑 Huyền thoại Tri thức' }
+  ];
+
+  function detectSubjectSlug() {
+    if (window.SUBJECT_ATLAS_CONFIG && window.SUBJECT_ATLAS_CONFIG.currentSlug) {
+      return window.SUBJECT_ATLAS_CONFIG.currentSlug;
+    }
+    var meta = document.querySelector('meta[name="subject-theme-key"]');
+    if (meta && meta.content) {
+      return meta.content.replace(/_theme$/, '').replace(/_/g, '-');
+    }
+    return 'science-6';
+  }
+
+  function readVault() {
+    try {
+      var raw = localStorage.getItem(VAULT_KEY);
+      if (raw) {
+        var v = JSON.parse(raw);
+        if (v && typeof v === 'object') {
+          v.xp = Number(v.xp) || 0;
+          v.starsByKey = v.starsByKey || {};
+          v.items = v.items || {};
+          v.catalog = v.catalog || {};
+          v.streak = v.streak || { count: 0, lastDate: '' };
+          if (typeof v.soundOn !== 'boolean') v.soundOn = true;
+          return v;
+        }
+      }
+    } catch (e) {}
+    return {
+      xp: 0,
+      starsByKey: {},
+      items: {},
+      catalog: {},
+      streak: { count: 0, lastDate: '' },
+      soundOn: true
+    };
+  }
+
+  function writeVault(v) {
+    try { localStorage.setItem(VAULT_KEY, JSON.stringify(v)); } catch (e) {}
+    try {
+      window.dispatchEvent(new CustomEvent('khai6a03:vault-change', { detail: v }));
+    } catch (e) {}
+    return v;
+  }
+
+  function todayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function touchDailyStreak(v) {
+    var today = todayIso();
+    if (!v.streak) v.streak = { count: 0, lastDate: '' };
+    if (v.streak.lastDate === today) return;
+    if (v.streak.lastDate) {
+      var prev = new Date(v.streak.lastDate + 'T00:00:00');
+      var cur = new Date(today + 'T00:00:00');
+      var diffDays = Math.round((cur - prev) / 86400000);
+      v.streak.count = diffDays === 1 ? (v.streak.count + 1) : 1;
+    } else {
+      v.streak.count = 1;
+    }
+    v.streak.lastDate = today;
+  }
+
+  var audioCtx = null;
+  function playChime(kind) {
+    var v = readVault();
+    if (!v.soundOn) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var notes = kind === 'item'
+        ? [523.25, 659.25, 783.99, 1046.5]
+        : (kind === 'quiz' ? [587.33, 739.99, 880, 1174.66] : [659.25, 880]);
+      var now = audioCtx.currentTime;
+      notes.forEach(function (freq, idx) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = kind === 'item' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.085 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.085);
+        osc.stop(now + idx * 0.085 + 0.26);
+      });
+    } catch (e) {}
+  }
+
+  function burstConfetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!document.body) return;
+    var canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var colors = ['#F59E0B', '#10B981', '#0EA5E9', '#EC4899', '#8B5CF6', '#EF4444'];
+    var parts = [];
+    for (var i = 0; i < 48; i++) {
+      var angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.3;
+      var speed = 4 + Math.random() * 6;
+      parts.push({
+        x: canvas.width * 0.5,
+        y: canvas.height * 0.36,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 3,
+        size: 5 + Math.random() * 5,
+        color: colors[i % colors.length],
+        rot: Math.random() * 6.28,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      });
+    }
+    var frame = 0;
+    function tick() {
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var alive = false;
+      parts.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.18;
+        p.rot += p.vrot;
+        p.life -= 0.017;
+        if (p.life > 0) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+          ctx.restore();
+        }
+      });
+      if (alive && frame < 85) {
+        requestAnimationFrame(tick);
+      } else if (canvas.parentNode) {
+        canvas.parentNode.removeChild(canvas);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var toastTimer = null;
+  function showRewardToast(icon, title, sub, isRare) {
+    if (!document.body) return;
+    var el = document.getElementById('khtnRewardToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'khtnRewardToast';
+      el.className = 'khtn-reward-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.classList.toggle('is-rare', !!isRare);
+    el.innerHTML =
+      '<span class="khtn-reward-toast-ico" aria-hidden="true">' + icon + '</span>' +
+      '<div class="min-w-0 flex-1">' +
+        '<div class="text-base font-extrabold leading-snug">' + title + '</div>' +
+        (sub ? '<div class="text-sm khtn-muted leading-snug">' + sub + '</div>' : '') +
+      '</div>';
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('is-show');
+    }, isRare ? 4200 : 2800);
+  }
+
+  var RewardEngine = {
+    VAULT_KEY: VAULT_KEY,
+    getVault: readVault,
+    getSubjectSlug: detectSubjectSlug,
+    registerCatalog: function (subjectSlug, items) {
+      if (!subjectSlug || !Array.isArray(items)) return;
+      var v = readVault();
+      v.catalog[subjectSlug] = items;
+      writeVault(v);
+    },
+    getCatalog: function (subjectSlug) {
+      var v = readVault();
+      return (v.catalog && v.catalog[subjectSlug || detectSubjectSlug()]) || [];
+    },
+    getSubjectStars: function (subjectSlug, progKey) {
+      var slug = subjectSlug || detectSubjectSlug();
+      var v = readVault();
+      var prefix = slug + ':';
+      var nonQuizSum = 0;
+      var quizByUnit = {};
+      Object.keys(v.starsByKey).forEach(function (k) {
+        if (k.indexOf(prefix) !== 0) return;
+        var val = Number(v.starsByKey[k]) || 0;
+        var rest = k.slice(prefix.length);
+        var qm = rest.match(/^([^:]+):unit-quiz$/);
+        if (qm) {
+          quizByUnit[qm[1]] = Math.max(quizByUnit[qm[1]] || 0, val);
+        } else {
+          nonQuizSum += val;
+        }
+      });
+      var legacyKey = progKey || (slug === detectSubjectSlug() ? PROG_KEY : null);
+      if (legacyKey) {
+        try {
+          var raw = localStorage.getItem(legacyKey);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.lessons) {
+              Object.keys(parsed.lessons).forEach(function (uid) {
+                var ls = Number(parsed.lessons[uid] && parsed.lessons[uid].stars) || 0;
+                quizByUnit[uid] = Math.max(quizByUnit[uid] || 0, ls);
+              });
+            }
+          }
+        } catch (e) {}
+      }
+      var quizSum = 0;
+      Object.keys(quizByUnit).forEach(function (u) { quizSum += quizByUnit[u]; });
+      return nonQuizSum + quizSum;
+    },
+    getTotalStarsAll: function () {
+      var v = readVault();
+      var sum = 0;
+      Object.keys(v.starsByKey).forEach(function (k) {
+        sum += Number(v.starsByKey[k]) || 0;
+      });
+      return sum;
+    },
+    getLessonStarState: function (subjectSlug, chapterId, lessonIdx) {
+      var slug = subjectSlug || detectSubjectSlug();
+      var base = slug + ':' + chapterId + ':l' + lessonIdx + ':';
+      var v = readVault();
+      var explore = !!(v.starsByKey[base + 'explore']);
+      var example = !!(v.starsByKey[base + 'example']);
+      var quiz = !!(v.starsByKey[base + 'quiz']);
+      return {
+        explore: explore,
+        example: example,
+        quiz: quiz,
+        count: (explore ? 1 : 0) + (example ? 1 : 0) + (quiz ? 1 : 0)
+      };
+    },
+    awardStep: function (opts) {
+      if (!opts || !opts.key) return false;
+      var slug = opts.subject || detectSubjectSlug();
+      var fullKey = opts.key.indexOf(slug + ':') === 0 ? opts.key : (slug + ':' + opts.key);
+      var v = readVault();
+      var addStars = Number(opts.stars) || 1;
+      var prevStars = Number(v.starsByKey[fullKey]) || 0;
+      if (prevStars >= addStars) return false;
+      var deltaStars = addStars - prevStars;
+      v.starsByKey[fullKey] = addStars;
+      var addXp = Number(opts.xp) || (deltaStars * 10);
+      v.xp += addXp;
+      touchDailyStreak(v);
+      writeVault(v);
+      if (!opts.silent) {
+        playChime(opts.chime || 'step');
+        showRewardToast('⭐', '+' + deltaStars + ' Sao' + (addXp ? (' · +' + addXp + ' XP') : ''), opts.label || 'Tiến bộ mới đã lưu vào Kho Báu 6A03!', false);
+      }
+      return true;
+    },
+    unlockItem: function (opts) {
+      if (!opts || !opts.id) return false;
+      var slug = opts.subject || detectSubjectSlug();
+      var v = readVault();
+      if (v.items[opts.id]) return false;
+      v.items[opts.id] = {
+        id: opts.id,
+        subject: slug,
+        icon: opts.icon || '🏅',
+        name: opts.name || 'Vật phẩm Tri thức',
+        rarity: opts.rarity || 'common',
+        desc: opts.desc || '',
+        unlockedAt: Date.now()
+      };
+      var bonusXp = opts.rarity === 'epic' ? 50 : (opts.rarity === 'rare' ? 35 : 20);
+      v.xp += bonusXp;
+      touchDailyStreak(v);
+      writeVault(v);
+      playChime('item');
+      burstConfetti();
+      showRewardToast(
+        opts.icon || '🎁',
+        'Mở khóa vật phẩm: ' + (opts.name || 'Mới!'),
+        '+' + bonusXp + ' XP · Đã cất vào 🎒 Kho Báu 6A03',
+        true
+      );
+      return true;
+    },
+    hasItem: function (itemId) {
+      var v = readVault();
+      return !!(v.items && v.items[itemId]);
+    },
+    getSubjectItemsCount: function (subjectSlug) {
+      var slug = subjectSlug || detectSubjectSlug();
+      var v = readVault();
+      var cat = (v.catalog && v.catalog[slug]) || [];
+      var unlocked = 0;
+      Object.keys(v.items || {}).forEach(function (id) {
+        if (v.items[id] && v.items[id].subject === slug) unlocked++;
+      });
+      return { unlocked: unlocked, total: Math.max(cat.length, unlocked) };
+    },
+    getLevelInfo: function () {
+      var v = readVault();
+      var xp = v.xp || 0;
+      var level = Math.min(20, Math.floor(xp / 50) + 1);
+      var curInLevel = xp % 50;
+      var pct = Math.min(100, Math.round((curInLevel / 50) * 100));
+      var rank = LEVEL_RANKS[0].title;
+      LEVEL_RANKS.forEach(function (r) { if (xp >= r.minXp) rank = r.title; });
+      return {
+        level: level,
+        xp: xp,
+        pct: pct,
+        nextXp: level * 50,
+        rank: rank,
+        streak: (v.streak && v.streak.count) || 0,
+        totalItems: Object.keys(v.items || {}).length
+      };
+    },
+    isSoundOn: function () {
+      return readVault().soundOn !== false;
+    },
+    toggleSound: function () {
+      var v = readVault();
+      v.soundOn = !v.soundOn;
+      writeVault(v);
+      if (v.soundOn) playChime('step');
+      return v.soundOn;
+    },
+    playChime: playChime,
+    burstConfetti: burstConfetti,
+    showToast: showRewardToast
+  };
+
+  /* =========================================================================
    * KHỞI TẠO & XUẤT HÀM TOÀN CỤC
    * ========================================================================= */
   window.applyTheme = applyTheme;
@@ -558,6 +921,7 @@
   window.setTTSRate = setTTSRate;
   window.copyShareLink = copyShareLink;
   window.SubjectProgress = SubjectProgress;
+  window.RewardEngine = RewardEngine;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {

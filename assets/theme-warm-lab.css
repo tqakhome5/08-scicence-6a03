@@ -3198,7 +3198,483 @@ html.dark .khtn-launcher-star {
   .khtn-sb-ico-rest,
   .khtn-sb-ico-hover,
   .khtn-launcher-tile,
-  .khtn-launcher-trigger {
+  .khtn-launcher-trigger,
+  .khtn-vault-btn,
+  .khtn-vault-card,
+  .khtn-reward-toast,
+  .sci-hotspot-pin,
+  .sci-lesson-thumb img {
     transition: none;
+    animation: none;
   }
+}
+
+/* ==========================================================================
+ * v5.0 — KHO BÁU 6A03 (REWARD VAULT), TRANH MINH HỌA TEXT-FREE & BÓC TẦNG 3 LỚP
+ * ========================================================================== */
+
+/* Nút Kho Báu gọn trên Top Bar */
+.khtn-vault-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(217, 119, 6, 0.36);
+  background: #FFFBEB;
+  color: #92400E;
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.khtn-vault-btn:hover {
+  transform: translateY(-1px);
+  background: #FEF3C7;
+  border-color: #D97706;
+}
+
+html.dark .khtn-vault-btn {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #FDE68A;
+}
+
+html.dark .khtn-vault-btn:hover {
+  background: rgba(251, 191, 36, 0.25);
+}
+
+/* Toast ăn mừng thưởng tức thì */
+.khtn-reward-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.25rem;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(92vw, 390px);
+  padding: 0.85rem 1.05rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.khtn-reward-toast.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.khtn-reward-toast.is-rare {
+  border-color: #F59E0B;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 60%);
+}
+
+html.dark .khtn-reward-toast.is-rare {
+  border-color: #FBBF24;
+  background: linear-gradient(135deg, #2C2111 0%, #151E28 65%);
+}
+
+.khtn-reward-toast-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #FEF3C7;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+html.dark .khtn-reward-toast-ico {
+  background: rgba(251, 191, 36, 0.2);
+}
+
+/* Modal Kho Báu 6A03 */
+.khtn-vault-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.khtn-vault-modal.is-open {
+  display: flex;
+}
+
+.khtn-vault-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.khtn-vault-panel {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 96vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.36);
+  overflow: hidden;
+}
+
+.khtn-vault-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.khtn-vault-body {
+  padding: 1.15rem 1.25rem 1.35rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.khtn-vault-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.khtn-vault-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.khtn-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.75rem;
+}
+
+.khtn-vault-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.khtn-vault-card.is-unlocked:hover {
+  transform: translateY(-2px);
+}
+
+.khtn-vault-card.is-unlocked.rarity-common {
+  border-color: var(--sci-part1);
+  background: var(--sci-part1-soft);
+}
+
+.khtn-vault-card.is-unlocked.rarity-rare {
+  border-color: var(--sci-lab);
+  background: var(--sci-lab-soft);
+}
+
+.khtn-vault-card.is-unlocked.rarity-epic {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+html.dark .khtn-vault-card.is-unlocked.rarity-epic {
+  border-color: #FBBF24;
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.khtn-vault-card.is-locked {
+  border-style: dashed;
+  background: var(--surface-soft);
+  opacity: 0.88;
+}
+
+.khtn-vault-ico {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.khtn-vault-card.is-locked .khtn-vault-ico {
+  filter: grayscale(1) opacity(0.35);
+}
+
+/* Tranh bìa 16:9 cho Thẻ Unit (index.html) & Thẻ Bài (Tổng quan) */
+.sci-unit-thumb,
+.sci-lesson-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.sci-unit-thumb img,
+.sci-lesson-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms var(--ease-out);
+}
+
+.ch-lesson-card:hover .sci-lesson-thumb img,
+.sci-unit-card:hover .sci-unit-thumb img {
+  transform: scale(1.03);
+}
+
+.sci-thumb-overlay-bar {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.sci-star-pill,
+.sci-item-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.25;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111827;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+html.dark .sci-star-pill,
+html.dark .sci-item-pill {
+  background: rgba(15, 23, 42, 0.9);
+  color: #F8FAFC;
+  border-color: rgba(248, 250, 252, 0.2);
+}
+
+/* Thanh Nhiệm vụ 3 Sao trong Studio 1 Bài */
+.sci-mission-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+@media (max-width: 639px) {
+  .sci-mission-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sci-mission-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sci-mission-step.is-done {
+  border-color: var(--ok);
+  background: var(--sci-part2-soft);
+  color: var(--ink);
+}
+
+/* Sân khấu Tranh Minh Họa Text-Free + Điểm Nóng Tương Tác (Hotspots) */
+.sci-hotspot-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+
+.sci-hotspot-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sci-hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 2.5px solid #FFFFFF;
+  background: var(--active-beacon);
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.34);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.sci-hotspot-pin:hover,
+.sci-hotspot-pin.is-active {
+  transform: translate(-50%, -50%) scale(1.16);
+  background: var(--page-accent);
+}
+
+.sci-hotspot-pin.is-seen {
+  background: var(--ok);
+}
+
+.sci-hotspot-card {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--page-accent);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Hộp Fun Fact (!) & Góc Lịch sử (⏳) chuẩn Exploring Science */
+.sci-funfact-box {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #F59E0B;
+  background: #FFFBEB;
+  color: #78350F;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html.dark .sci-funfact-box {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.14);
+  color: #FEF3C7;
+}
+
+.sci-history-box {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--sci-lab);
+  background: var(--sci-lab-soft);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Bóc tầng 3 lớp: Micro-Card Lớp 1 & Ngăn Chi Tiết 100% SGK Lớp 2 */
+.sci-micro-card {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--page-accent);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sci-deep-drawer {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.sci-deep-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.9rem 1.05rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.sci-deep-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sci-deep-drawer[open] > summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--page-accent);
+}
+
+.sci-deep-body {
+  padding: 0.95rem 1.05rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.sci-reward-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  border: 2px solid #D97706;
+  background: #FFFBEB;
+  color: var(--ink);
+}
+
+html.dark .sci-reward-banner {
+  border-color: #FBBF24;
+  background: rgba(251, 191, 36, 0.14);
 }

@@ -207,6 +207,22 @@ window.SUBJECT_ATLAS_CONFIG = {
     'p2-unit-03-changing-sounds.html': { label: 'Về đích: 🏆 Đấu trường Tổng ôn 10đ', href: 'science-tong-quan-on-thi.html' }
   },
 
+  /* Bộ Sưu Tập Vật Phẩm Science 6 (Kho Báu 6A03 · v5.0) */
+  vaultCatalog: [
+    { id: 'sci-u5a-l1', icon: '🍋', name: 'Quả Chanh Vàng của James Lind', rarity: 'common', desc: 'Cứu thủy thủ khỏi bệnh Scurvy nhờ Vitamin C.', hint: 'Hoàn thành 3/3 câu Lesson 1 (Unit 5A) để mở khóa!' },
+    { id: 'sci-u5a-l2', icon: '❤️', name: 'Chiếc Bơm Tim Thép', rarity: 'common', desc: 'Bơm đều đặn 3 lít máu mỗi phút đi nuôi cơ thể.', hint: 'Hoàn thành 3/3 câu Lesson 2 (Unit 5A) để mở khóa!' },
+    { id: 'sci-u5a-l3', icon: '⏱️', name: 'Đồng Hồ Bắt Mạch Siêu Tốc', rarity: 'common', desc: 'Đo chuẩn nhịp mạch bpm và làm Fair test cực công bằng.', hint: 'Hoàn thành 3/3 câu Lesson 3 (Unit 5A) để mở khóa!' },
+    { id: 'sci-u5a-l4', icon: '💪', name: 'Cặp Cơ Đối Kháng', rarity: 'common', desc: 'Biceps và Triceps phối hợp kéo xương nhịp nhàng.', hint: 'Hoàn thành 3/3 câu Lesson 4 (Unit 5A) để mở khóa!' },
+    { id: 'sci-u5a-l5', icon: '🛡️', name: 'Khiên An Toàn Y Khoa', rarity: 'common', desc: 'Phân biệt rạch ròi thuốc chữa bệnh với chất gây hại.', hint: 'Hoàn thành 3/3 câu Lesson 5 (Unit 5A) để mở khóa!' },
+    { id: 'sci-u5a-lab', icon: '🩺', name: 'Ống Nghe Bác Sĩ Phòng Lab', rarity: 'rare', desc: 'Hoàn thành thí nghiệm Tim mạch & Cơ cánh tay Unit 5A.', hint: 'Vào Phòng Lab SVG Unit 5A và thử tương tác để mở khóa!' },
+    { id: 'sci-u5a-badge', icon: '🏆', name: 'Huy Chương Bác Sĩ Nhí 5A', rarity: 'epic', desc: 'Chinh phục xuất sắc Thử thách cuối Unit 5A.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5A để mở khóa!' },
+    { id: 'sci-u5b-badge', icon: '🌱', name: 'Hạt Mầm Thần Kỳ 5B', rarity: 'rare', desc: 'Làm chủ vòng đời thực vật và động vật Unit 5B.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5B để mở khóa!' },
+    { id: 'sci-u5c-badge', icon: '🎈', name: 'Cân Không Khí 5C', rarity: 'rare', desc: 'Chứng minh không khí có khối lượng và 3 thể vật chất.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5C để mở khóa!' },
+    { id: 'sci-u5d-badge', icon: '💧', name: 'Đám Mây Vòng Nước 5D', rarity: 'rare', desc: 'Làm chủ bay hơi, ngưng tụ và vòng tuần hoàn nước.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5D để mở khóa!' },
+    { id: 'sci-u5e-badge', icon: '🔭', name: 'Kính Thiên Văn 5E', rarity: 'epic', desc: 'Khám phá Trái Đất, Mặt Trời và 8 pha Mặt Trăng.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5E để mở khóa!' },
+    { id: 'sci-u5f-badge', icon: '🎸', name: 'Dây Đàn Siêu Âm 5F', rarity: 'epic', desc: 'Điều khiển độ cao Pitch và cột không khí tạo nhạc.', hint: 'Đạt từ 4/5 sao ở Thử thách cuối Unit 5F để mở khóa!' }
+  ],
+
   autoCollapsePages: [],
   legacyHashMap: {}
 };

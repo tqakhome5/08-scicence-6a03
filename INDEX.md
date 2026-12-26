@@ -9,15 +9,15 @@
 
 | STT | Chủ đề / Phân môn | Tên sản phẩm / Bài học | File nguồn | Trạng thái | Ghi chú |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| 1 | Hạ tầng | Cổng Học Tập Science 6 Song ngữ | [index.html](index.html) | ✅ Đạt đủ 3 Cổng · LIVE | `571` dòng · Mindmap 6 Units + Thẻ `▶️ Học tiếp` + tiến độ sống |
-| 2 | Hạ tầng | CSS nền Warm Interactive Lab v4.3 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Light/Dark WCAG AA, bảng màu Science 6 + `.sci-tts-btn` / `.sci-term` |
-| 3 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS Anh/Việt + Progress) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `science_6_theme`, TTS `en-US`/`vi-VN`, `SubjectProgress` |
-| 4 | Hạ tầng | Dữ liệu Cây Tri Thức Science 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Đủ 6 Units · 30 Lessons | 3 Nhánh Sống · `Part 1` (15 Lessons) + `Part 2` (15 Lessons) + 4 neo Tổng ôn |
-| 5 | Hạ tầng | Động cơ Cây Tri Thức Atlas v4.3 | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Sidebar liền mạch kéo giãn `256–390px` + 7 môn `ECOSYSTEM_6A03` |
-| 6 | Hạ tầng | Động cơ Trang Chương dùng chung v4.3 | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | Song ngữ `VI/EN` TTS + 4 chặng `#ly-thuyet` · `#lab` · `#tu-luan` · `#quiz` |
+| 1 | Hạ tầng | Cổng Học Tập Science 6 Song ngữ (v5.0 Visual-First + Kho Báu) | [index.html](index.html) | ✅ Đạt đủ 3 Cổng · LIVE | `637` dòng · 6 tranh bìa Unit + Mindmap + Kho Báu 6A03 |
+| 2 | Hạ tầng | CSS nền Warm Interactive Lab v5.0 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | Light/Dark WCAG AA, Visual-First Cards, Hotspots & Modal Kho Báu |
+| 3 | Hạ tầng | Thư viện dùng chung v5.0 (Dark Mode + TTS + `RewardEngine` xuyên 9 môn) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `science_6_theme`, `SubjectProgress` + `khai_6a03_vault_v1` |
+| 4 | Hạ tầng | Dữ liệu Cây Tri Thức & Danh mục 12 Vật phẩm Science 6 | [assets/atlas-data.js](assets/atlas-data.js) | ✅ Đủ 6 Units · 30 Lessons | 3 Nhánh Sống + `vaultCatalog` 12 vật phẩm sưu tầm |
+| 5 | Hạ tầng | Động cơ Cây Tri Thức Atlas v5.0 + Modal `🎒 Kho Báu 6A03` | [assets/atlas-nav.js](assets/atlas-nav.js) | ✅ Sẵn sàng | Sidebar kéo giãn `256–390px` + Top Bar `⭐/🎒` + Tủ sách 9 môn |
+| 6 | Hạ tầng | Động cơ Trang Chương dùng chung v5.0 | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | Tranh Text-Free + Điểm nóng + Bóc tầng 3 lớp + 3 ⭐/bài & Vật phẩm |
 | 7 | Hạ tầng | Quy tắc Fast-Path, Song ngữ & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | Chuẩn `sgk-to-web` v4.3 & 9 Luật Thép |
 | 8 | Thiết kế 5 Tầng | Bản đồ Bóc tách Tri thức Science 6 (5 Tầng + 30 `lessonsIndex`) | [00-mo-dau/CURRICULUM-MAP.md](00-mo-dau/CURRICULUM-MAP.md) | ✅ Hoàn tất | Cục bộ (chặn bởi `.gitignore`), phục vụ dựng web |
-| 9 | 📘 Part 1 (Biology) | Unit 5A · Keeping healthy (5 Lessons + Heart & Arm Muscle Lab) | [p1-unit-01-keeping-healthy.html](p1-unit-01-keeping-healthy.html) | ✅ Đạt đủ 3 Cổng · LIVE | `249` dòng · data tại [p1-u01-data.js](assets/data/p1-u01-data.js) |
+| 9 | 📘 Part 1 (Biology) | Unit 5A · Keeping healthy (Pilot v5.0: 5 tranh Text-Free + Điểm nóng + 7 Vật phẩm) | [p1-unit-01-keeping-healthy.html](p1-unit-01-keeping-healthy.html) | ✅ Chuẩn v5.0 Pilot | `267` dòng · data tại [p1-u01-data.js](assets/data/p1-u01-data.js) + 5 ảnh `assets/img/u5a-*.jpg` |
 | 10 | 📘 Part 1 (Biology) | Unit 5B · Life cycles (5 Lessons + Flower & Germination Lab) | [p1-unit-02-life-cycles.html](p1-unit-02-life-cycles.html) | ✅ Đạt đủ 3 Cổng · LIVE | `214` dòng · data tại [p1-u02-data.js](assets/data/p1-u02-data.js) |
 | 11 | 📘 Part 1 (Chemistry) | Unit 5C · Gases around us (5 Lessons + Syringe & Balance Lab) | [p1-unit-03-gases-around-us.html](p1-unit-03-gases-around-us.html) | ✅ Đạt đủ 3 Cổng · LIVE | `230` dòng · data tại [p1-u03-data.js](assets/data/p1-u03-data.js) |
 | 12 | 📗 Part 2 (Chemistry) | Unit 5D · Changing states (5 Lessons + Heating Curve & Water Cycle Lab) | [p2-unit-01-changing-states.html](p2-unit-01-changing-states.html) | ✅ Đạt đủ 3 Cổng · LIVE | `226` dòng · data tại [p2-u01-data.js](assets/data/p2-u01-data.js) |
